@@ -288,14 +288,14 @@ The following decisions guide implementation:
 
 ## 14. Related Documentation
 
-- [[Product Vision and Scope](https://chatgpt.com/c/Product-Vision-and-Scope)](Product-Vision-and-Scope)
-- [[Functional Requirements](https://chatgpt.com/c/Functional-Requirements)](Functional-Requirements)
-- [[Stakeholders and User Roles](https://chatgpt.com/c/Stakeholders-and-User-Roles)](Stakeholders-and-User-Roles)
-- [[Database Design](https://chatgpt.com/c/Database-Design)](Database-Design)
-- [[Entity Relationship Diagram](https://chatgpt.com/c/Entity-Relationship-Diagram)](Entity-Relationship-Diagram)
-- [[Security and Privacy](https://chatgpt.com/c/Security-and-Privacy)](Security-and-Privacy)
-- [[Testing Strategy](https://chatgpt.com/c/Testing-Strategy)](Testing-Strategy)
-- [[Deployment Guide](https://chatgpt.com/c/Deployment-Guide)](Deployment-Guide)
+- [Product Vision and Scope](https://github.com/personalProjectsDeltaG8109/saludvital/wiki/Product-Vision-and-Scope)
+- [Functional Requirements](https://github.com/personalProjectsDeltaG8109/saludvital/wiki/Functional-Requirements)
+- [Stakeholders and User Roles](https://github.com/personalProjectsDeltaG8109/saludvital/wiki/Stakeholders-and-User-Roles)
+- [Database Design](https://github.com/personalProjectsDeltaG8109/saludvital/wiki/Database-Design)
+- [Entity Relationship Diagram](https://github.com/personalProjectsDeltaG8109/saludvital/wiki/Entity-Relationship-Diagram)
+- [Security and Privacy](https://github.com/personalProjectsDeltaG8109/saludvital/wiki/Security-and-Privacy)
+- [Testing Strategy](https://github.com/personalProjectsDeltaG8109/saludvital/wiki/Testing-Strategy)
+- [Deployment Guide](https://github.com/personalProjectsDeltaG8109/saludvital/wiki/Deployment-Guide)
 
 ## 15. Maintenance
 
