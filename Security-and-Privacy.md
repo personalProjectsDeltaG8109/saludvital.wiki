@@ -103,3 +103,53 @@ Public registration shall not allow users to assign themselves the doctor or adm
 - Stakeholders and User Roles.
 - Database Design.
 - Testing Strategy.
+
+
+
+## Shared Login and Role-Based Access
+
+### 1. Single Login Entry Point
+
+SaludVital shall provide a single login page for all three primary user roles: Patient, Doctor, and Administrator.
+
+All users shall authenticate using their registered email address and password.
+
+The login form shall not allow users to select or assign their own role. The system shall determine the user's role from the validated account information stored in the database.
+
+### 2. Role-Based Redirection
+
+After successful authentication, the backend shall identify the authenticated user's role and redirect the user to the appropriate interface:
+
+- Patient: Patient dashboard.
+- Doctor: Doctor dashboard.
+- Administrator: Administration dashboard.
+
+The backend shall enforce role-based authorization for all protected operations. Hiding a page or menu item shall not replace server-side permission checks.
+
+### 3. Patient Account Registration
+
+Patients may create their own accounts through the public registration form, subject to the defined registration validation rules.
+
+Patient registration shall assign the Patient role through the application's trusted registration process. Users shall not be able to assign themselves the Doctor or Administrator role.
+
+### 4. Doctor Account Creation
+
+Doctors shall not register themselves through the public registration form.
+
+An authorized administrator shall create and manage doctor records through the administration module.
+
+Doctor login credentials shall be provisioned through an authorized account creation process. The doctor shall use the shared login page to access the system.
+
+### 5. Administrator Account Creation
+
+Administrator accounts shall be created or provisioned through an authorized administrative process.
+
+The public registration form shall not allow a user to create an Administrator account or assign themselves the Administrator role.
+
+### 6. Account and Role Validation
+
+The system shall verify that the account exists, the credentials are valid, and the account is permitted to access the application.
+
+The system shall enforce the permissions associated with the authenticated role on the backend.
+
+Unauthorized access attempts shall be rejected and handled securely.
