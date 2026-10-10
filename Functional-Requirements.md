@@ -2,92 +2,90 @@
 
 ### 1. General Validation Requirements
 
-The patient registration form shall require all fields to be completed.
+All registration fields shall be required.
 
-The frontend and backend shall validate all submitted data. The backend shall reject invalid data even if frontend validation is bypassed.
+The frontend and backend shall validate every submitted value. Backend validation shall remain mandatory even if frontend validation is bypassed.
 
-The system shall enforce maximum input lengths, validate data formats, normalize input where appropriate, and use parameterized database operations to prevent malformed requests and SQL injection.
+The system shall enforce input length limits, validate formats, and reject invalid values before creating an account.
 
-Validation errors shall be displayed in Spanish, clearly identifying the field that requires correction.
+Validation messages shall be displayed in Spanish.
 
 ### 2. First Name
 
 - Required field.
-- Must contain only letters and numbers.
-- Must reject special characters and invalid symbols.
 - Maximum length: 50 characters.
-- Leading and trailing whitespace shall be rejected or removed before validation.
+- Must contain only letters and numbers.
+- Must support Spanish letters, including accented vowels and `ñ` and `Ñ`.
+- Must not contain spaces.
+- Must reject punctuation and unsupported special characters.
 
 ### 3. Last Name
 
 - Required field.
-- Must contain only letters and numbers.
-- Must not contain spaces.
-- Must reject special characters and invalid symbols.
 - Maximum length: 50 characters.
+- Must contain only letters and numbers.
+- Must support Spanish letters, including accented vowels and `ñ` and `Ñ`.
+- Must not contain spaces.
+- Must reject punctuation and unsupported special characters.
 
 ### 4. Email Address
 
 - Required field.
+- Maximum length: 80 characters.
 - Must follow a valid email address format.
-- Must not exceed 254 characters.
 - Must be unique according to the application's account registration rules.
-- The system shall reject malformed email addresses.
-- Email addresses shall be normalized consistently before uniqueness checks.
+- The system shall normalize email addresses consistently before checking uniqueness.
 
 ### 5. Phone Number
 
 - Required field.
-- The input shall accept numeric digits only.
-- Alphabetic characters and other unsupported characters shall be rejected.
+- Must contain numeric digits only.
 - Maximum length: 15 digits.
-- The backend shall validate the submitted value independently of the frontend input type.
-
-Phone numbers shall be stored and processed consistently so that leading zeros are not lost.
+- Must reject alphabetic characters and unsupported symbols.
+- Must be validated by both the frontend and backend.
+- Must be stored in a way that preserves leading zeros when applicable.
 
 ### 6. Date of Birth
 
 - Required field.
-- Must use a valid date value.
-- The date must not be later than the current date.
+- Must be a valid date.
+- Must not be later than the current date.
 - Invalid or impossible dates shall be rejected.
 
 ### 7. Document Type
 
-- Required field.
-- The document type shall be selected from a dropdown list.
-- The available options shall be:
-  - CC — Cédula de ciudadanía.
-  - CE — Cédula de extranjería.
-  - TI — Tarjeta de identidad.
-  - PA — Pasaporte.
+The document type shall be a required dropdown field with the following options:
 
-The system shall not accept arbitrary document types outside the configured list.
+- CC — Cédula de ciudadanía.
+- CE — Cédula de extranjería.
+- TI — Tarjeta de identidad.
+
+Passport (PA) shall not be included in the initial version of SaludVital.
+
+The backend shall reject document types that are not included in the configured list.
 
 ### 8. Document Number
 
 - Required field.
-- Must contain numeric digits only under the initial registration rules.
-- Maximum length shall depend on the selected document type, with a maximum of 14 digits.
-- The system shall reject empty values, alphabetic characters, unsupported symbols, and values exceeding the applicable length limit.
-- Duplicate document numbers shall be prevented according to the application's uniqueness rules.
-
-Document-specific length limits shall be confirmed before implementation, particularly for CC, CE, TI, and PA.
+- Must contain numeric digits only.
+- Maximum length: 15 digits.
+- Must reject alphabetic characters, unsupported symbols, and values exceeding the maximum length.
+- Must be unique according to the application's document identification rules.
 
 ### 9. Residential Department
 
 - Required field.
-- The department shall be selected from a predefined dropdown list containing the supported Colombian departments.
-- The user shall not be able to submit an arbitrary department value.
+- Must be selected from a predefined list of supported Colombian departments.
+- Arbitrary department values shall not be accepted.
 - The selected department shall determine the available municipalities.
 
 ### 10. Residential City or Municipality
 
 - Required field.
-- The municipality dropdown shall initially remain disabled until a department is selected.
-- When a department is selected, the system shall display only the municipalities associated with that department.
-- When the selected department changes, the municipality selection shall be cleared and the available municipalities shall be refreshed.
-- The backend shall verify that the selected municipality belongs to the selected department.
+- The municipality dropdown shall remain disabled until a department is selected.
+- The system shall display only municipalities associated with the selected department.
+- Changing the department shall clear the previous municipality selection.
+- The backend shall validate that the municipality belongs to the selected department.
 
 ### 11. Password
 
@@ -97,50 +95,54 @@ Document-specific length limits shall be confirmed before implementation, partic
 - Must contain at least one numeric digit.
 - Must contain at least one special character.
 - Must comply with the configured password length limits.
-- Passwords shall never be stored in plain text and shall be hashed using a secure password-hashing algorithm.
+- Must be securely hashed before storage.
 
 ### 12. Confirm Password
 
 - Required field.
-- Must comply with the same password validation rules.
+- Must satisfy the same password validation rules.
 - Must exactly match the password field.
-- The form shall display an appropriate validation message when the passwords do not match.
+- Must not be stored as a separate account credential.
 
-The confirmation password shall not be stored separately as an account credential.
-
-### 13. Form Submission
+### 13. Registration Submission
 
 The registration form shall include a "Create account" button.
 
 Before creating the account, the system shall verify that:
 
-- Every required field is completed.
-- All values comply with their validation rules.
-- The email address and document number do not conflict with existing records.
+- All required fields are completed.
+- First name and last name satisfy their character and length restrictions.
+- The email address has a valid format and does not conflict with an existing account.
+- The phone number and document number contain only numeric digits and respect their maximum lengths.
+- The date of birth is valid and not in the future.
+- The selected document type is CC, CE, or TI.
 - The selected municipality belongs to the selected department.
-- The password satisfies the configured security policy.
+- The password satisfies all configured complexity requirements.
 - The password and confirmation password match.
-
-If any validation fails, the system shall reject the registration and display appropriate error messages in Spanish.
+- The submitted data satisfies all backend validation rules.
 
 The account shall only be created after all required validations succeed.
 
-### 14. Validation Testing
+### 14. Registration Validation Tests
 
-The registration workflow shall be tested for:
+Automated tests shall verify:
 
 - Empty required fields.
-- Invalid first and last names.
-- Inputs exceeding maximum lengths.
-- Invalid email formats.
-- Duplicate email addresses and document numbers.
-- Non-numeric phone and document number inputs.
+- Names containing Spanish accented letters and `ñ`.
+- Names exceeding 50 characters.
+- Names and surnames containing spaces.
+- Names and surnames containing unsupported symbols.
+- Email addresses exceeding 80 characters.
+- Invalid email formats and duplicate email addresses.
+- Phone numbers containing letters or exceeding 15 digits.
 - Invalid or future dates of birth.
-- Unsupported document types.
+- Unsupported document types, including PA.
+- Document numbers containing letters or exceeding 15 digits.
+- Duplicate document numbers.
 - Invalid department and municipality combinations.
 - Passwords missing any required character category.
 - Password confirmation mismatches.
 - Attempts to bypass frontend validation.
-- Successful registration with valid data.
+- Successful registration using valid data.
 
 Both frontend and backend validation shall be covered by automated tests.
