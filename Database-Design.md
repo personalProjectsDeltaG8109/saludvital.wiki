@@ -939,6 +939,87 @@ Every functional requirement must be verified individually against the final dat
 
 
 
+
+
+
+## Foreign Key Relationships and Deletion Policies
+
+### 1. General Policy
+
+SaludVital must preserve appointment history, clinical records, and auditability. Deactivating an account must not automatically delete its related records.
+
+All foreign keys must define an explicit deletion policy. The application must not rely on database defaults for critical relationships.
+
+### 2. Foreign Key Deletion Rules
+
+| Relationship | Deletion Policy | Reason |
+|---|---|---|
+| `users` → `roles` | `RESTRICT` | A role cannot be removed while users reference it. |
+| `patients` → `users` | `RESTRICT` | Prevent deleting a user while a patient profile references it. |
+| `doctors` → `users` | `RESTRICT` | Preserve the doctor profile and its historical relationships. |
+| `doctors` → `specialties` | `RESTRICT` | A specialty cannot be removed while doctors reference it. |
+| `doctor_availability` → `doctors` | `RESTRICT` | Preserve schedule records; deactivate or close their validity instead. |
+| `doctor_schedule_exceptions` → `doctors` | `RESTRICT` | Preserve schedule exception history. |
+| `doctor_schedule_exceptions` → `users` (`created_by`) | `SET NULL` | Preserve the exception if the originating user reference is removed; retain the actor snapshot. |
+| `appointments` → `patients` | `RESTRICT` | Preserve appointment history. |
+| `appointments` → `doctors` | `RESTRICT` | Preserve the historical doctor relationship. |
+| `appointments` → `specialties` | `RESTRICT` | Preserve the specialty recorded for the appointment. |
+| `appointments` → `appointment_statuses` | `RESTRICT` | Prevent removing a status that existing appointments use. |
+| `appointment_history` → `appointments` | `RESTRICT` | Appointment history must not disappear when an appointment is retained. |
+| `appointment_history` → `users` (`actor_user_id`) | `SET NULL` | Preserve the event and actor snapshot without requiring an active user record. |
+| `consultations` → `appointments` | `RESTRICT` | Preserve the clinical encounter associated with the appointment. |
+| `consultations` → `doctors` | `RESTRICT` | Preserve clinical authorship and accountability. |
+| `diagnoses` → `consultations` | `RESTRICT` | Prevent accidental deletion of clinical records. |
+| `prescriptions` → `consultations` | `RESTRICT` | Preserve prescriptions and their clinical context. |
+| `prescription_items` → `prescriptions` | `RESTRICT` | Prevent accidental loss of prescribed medication details. |
+| `notification_preferences` → `patients` | `RESTRICT` | Preferences belong to the patient profile; update or deactivate them according to the privacy policy. |
+| `notifications` → `patients` | `RESTRICT` | Preserve notification delivery records. |
+| `notifications` → `appointments` | `SET NULL` | Allow delivery records to remain if an appointment reference is legitimately removed. Appointment deletion remains restricted when historical records depend on it. |
+| `audit_logs` → `users` (`actor_user_id`) | `SET NULL` | Preserve the audit record and actor snapshot. |
+| `emergency_contacts` → `patients` | `RESTRICT` | Remove or anonymize contacts through an explicit application operation before removing a patient, if removal is legally permitted. |
+| `password_reset_tokens` → `users` | `CASCADE` | Reset tokens are temporary security records and must not outlive their account. |
+| `whatsapp_conversations` → `patients` | `SET NULL` | Preserve necessary conversation metadata if the patient association is legitimately removed, subject to retention rules. |
+| `whatsapp_messages` → `whatsapp_conversations` | `RESTRICT` | Apply explicit message-retention and cleanup rules before removing a conversation. |
+| `whatsapp_verifications` → `patients` | `CASCADE` | Verification records are temporary and must not outlive the patient record. |
+| `whatsapp_appointment_requests` → `patients` | `RESTRICT` | Preserve request history and prevent accidental loss of booking records. |
+| `whatsapp_appointment_requests` → `whatsapp_conversations` | `RESTRICT` | Preserve the conversation context for a retained request. |
+| `whatsapp_appointment_requests` → `appointments` | `SET NULL` | Preserve the request record if its linked appointment reference is legitimately removed. |
+
+### 3. Deactivation and Historical Records
+
+- User, patient, doctor, and specialty records should normally be deactivated instead of physically deleted when historical records depend on them.
+- Deactivating a doctor must prevent new bookings and trigger the defined process for affected future appointments.
+- Deactivating a user must not automatically erase appointments, consultations, diagnoses, prescriptions, or audit history.
+- Physical deletion and anonymization must follow approved legal, privacy, and retention requirements.
+- Temporary security and messaging data must have explicit cleanup rules.
+- Database constraints do not replace authorization checks, application validation, or transactional business rules.
+
+### 4. Implementation Requirements
+
+Before creating migrations, verify that:
+
+1. Every foreign key has an explicit `ON DELETE` policy.
+2. All referenced columns have compatible data types and signedness.
+3. Composite foreign keys are supported by matching unique keys.
+4. Indexes support foreign-key lookups and common queries.
+5. Retained clinical and audit records cannot be deleted through ordinary application workflows.
+6. Automated cleanup jobs respect retention rules and do not remove records required for traceability.
+7. Deletion, deactivation, and anonymization operations are covered by automated tests.
+
+These policies must be reviewed against applicable healthcare, privacy, and data-retention requirements before production deployment.
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Business Hours and Time Zone Policy
 
 ### General Business Hours
