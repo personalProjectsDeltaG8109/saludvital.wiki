@@ -70,7 +70,6 @@ The `user_id` column must remain unique so that one user account cannot be assoc
 ### Doctor-Specialty Referential Integrity
 
 
-The `doctors` entity must define a composite unique key on `(id, specialty_id)` to support the corresponding composite foreign key.
 
 The `appointments` entity must define a composite foreign key on `(doctor_id, specialty_id)` referencing `doctors(id, specialty_id)`.
 
@@ -446,8 +445,6 @@ Provider conversation identifiers must follow the provider's documented uniquene
 
 Define a unique constraint on `(provider_name, provider_account_id, provider_message_id)` when `provider_message_id` is not null. Confirm that this scope matches the provider's documented identifier guarantees. Repeated delivery of the same provider event must not create duplicate messages or repeat the associated business operation.
 
-Define a unique constraint on `(provider_name, provider_account_id, provider_message_id)` when `provider_message_id` is not null. Confirm that this scope matches the provider's documented identifier guarantees. Repeated delivery of the same provider event must not create duplicate messages or repeat the associated business operation.
-
 ### `whatsapp_verifications`
 
 | Column | MySQL Type | Constraints |
@@ -479,8 +476,9 @@ Codes must expire, have a limited number of attempts, and be invalidated after s
 | `status` | `ENUM('Pending', 'Confirmed', 'Rejected', 'Cancelled', 'Expired')` | Not null, default `Pending` |
 | `created_at` | `DATETIME` | Not null, UTC convention |
 | `updated_at` | `DATETIME` | Not null, UTC convention |
-| `idempotency_key` | `VARCHAR(191)` | unique |
+| `idempotency_key` | `VARCHAR(191)` |  Not null, unique |
 
+The `idempotency_key` must be generated and reused for retries of the same logical appointment-request operation. Its uniqueness scope is global within `whatsapp_appointment_requests`. The backend must reuse the original key when retrying an operation and must not create a second appointment if the operation has already succeeded.
 
 ### Notification and Messaging Retention
 
