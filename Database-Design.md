@@ -371,7 +371,7 @@ A patient must have at most one preference record for each notification channel 
 | `created_at` | `DATETIME` | Not null, UTC convention |
 | `updated_at` | `DATETIME` | Not null, UTC convention |
 
-A notification may target a registered user or a patient without a web account. The recipient address must be captured when the notification is created so that later contact-detail changes do not silently redirect an already queued message.
+Notifications are patient-directed in the initial version. Every notification must reference a patient profile, regardless of whether the patient has a web account. The `patient_id` column is mandatory, and no `user_id` column is required. Notifications intended for doctors or administrators are outside the scope of this model.
 
 The backend must validate the destination, channel, applicable preferences, and authorization before scheduling a notification. Appointment reminders should be scheduled according to the configured reminder policy, initially 24 hours before the appointment when applicable.
 
@@ -479,7 +479,7 @@ Codes must expire, have a limited number of attempts, and be invalidated after s
 | `status` | `ENUM('Pending', 'Confirmed', 'Rejected', 'Cancelled', 'Expired')` | Not null, default `Pending` |
 | `created_at` | `DATETIME` | Not null, UTC convention |
 | `updated_at` | `DATETIME` | Not null, UTC convention |
-| `idempotency_key` | `VARCHAR(191)` | Not null, unique |
+| `idempotency_key` | `VARCHAR(191)` | unique |
 
 
 ### Notification and Messaging Retention
@@ -704,7 +704,7 @@ The system must handle duplicate deliveries without repeating the associated bus
 
 Add:
 
-- `idempotency_key VARCHAR(191) NOT NULL`.
+- `idempotency_key VARCHAR(191) unique`.
 - A unique constraint on `idempotency_key`.
 
 The same logical appointment-request operation must reuse its original idempotency key on retries. A new key must not be generated simply because an operation is retried.
@@ -856,6 +856,8 @@ All foreign keys must define an explicit deletion policy. The application must n
 | `whatsapp_appointment_requests.patient_id` → `patients.id` | `RESTRICT` | Preserve request history and prevent accidental loss of booking records. |
 | `whatsapp_appointment_requests.conversation_id` → `whatsapp_conversations.id` | `RESTRICT` | Preserve the conversation context for a retained request. |
 | `whatsapp_appointment_requests.appointment_id` → `appointments.id` | `SET NULL` | Preserve the request if its linked appointment reference is legitimately removed. |
+| `whatsapp_appointment_requests.requested_specialty_id` → `specialties.id` | `SET NULL` | Preserve the WhatsApp appointment request if the requested specialty reference is removed. This requires the column to allow `NULL`. |
+| `whatsapp_appointment_requests.requested_doctor_id` → `doctors.id` | `SET NULL` | Preserve the WhatsApp appointment request if the requested doctor reference is removed. This requires the column to allow `NULL`. |
 
 ### 3. Deactivation and Historical Records
 
