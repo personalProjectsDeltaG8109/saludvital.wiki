@@ -63,9 +63,12 @@ A patient record may exist without a web account. When `user_id` is not null, it
 | `created_at` | `DATETIME` | Not null |
 | `updated_at` | `DATETIME` | Not null |
 
+**Required constraint:** `UNIQUE (id, specialty_id)`, to support the composite foreign key from `appointments(doctor_id, specialty_id)`.
+
+The `user_id` column must remain unique so that one user account cannot be associated with multiple doctor profiles.
+
 ### Doctor-Specialty Referential Integrity
 
-The `doctors` entity must define a composite unique key on `(id, specialty_id)` to support referential integrity with appointments.
 
 The `doctors` entity must define a composite unique key on `(id, specialty_id)` to support the corresponding composite foreign key.
 
@@ -196,7 +199,9 @@ The application must validate allowed state transitions. A cancelled appointment
 | `created_at` | `DATETIME` | Not null, UTC convention |
 | `updated_at` | `DATETIME` | Not null, UTC convention |
 
-The `appointments` entity must define a composite foreign key on `(doctor_id, specialty_id)` referencing `doctors(id, specialty_id)`. This constraint ensures that an appointment cannot combine a doctor with a specialty that is not assigned as that doctor's primary specialty.
+**Required composite foreign key:** `(doctor_id, specialty_id)` references `doctors(id, specialty_id)`.
+
+The composite foreign key must be implemented in addition to the individual foreign-key relationships where appropriate. All referenced columns must have compatible types and signedness.
 
 **Integrity and business rules**
 
@@ -249,8 +254,8 @@ History entries must be created transactionally with the corresponding appointme
 | `clinical_notes` | `TEXT` | Nullable |
 | `created_at` | `DATETIME` | Not null, UTC convention |
 | `updated_at` | `DATETIME` | Not null, UTC convention |
-| `status` | `ENUM('InProgress', 'Completed', 'Interrupted')` | No nulo, valor predeterminado `InProgress`|
-| `interruption_reason` | `VARCHAR(500)` | Puede ser nulo |
+| `status` | `ENUM('InProgress', 'Completed', 'Interrupted')` | Not null, default InProgress |
+| `interruption_reason` | `VARCHAR(500)` | Nullable |
 
 Each appointment may have at most one consultation. A consultation must reference the doctor assigned to its appointment.
 
@@ -343,21 +348,28 @@ All foreign-key deletion policies must be chosen explicitly. Clinical records an
 | `created_at` | `DATETIME` | Not null, UTC convention |
 | `updated_at` | `DATETIME` | Not null, UTC convention |
 
+**Required unique constraint:** `UNIQUE (patient_id, channel, event_type)`.
+
+A patient must have at most one preference record for each notification channel and event type.
+
 ### `notifications`
 
 | Column | MySQL Type | Constraints |
 |---|---|---|
-| `id_paciente` | `UNSIGNED INT` | Not null, foreign key to `pacientes.id` |
-| `id_cita_cita` | `UNSIGNED INT` | Nullable, foreign key to `appointments.id` |
-| `canal` | `ENUM('Correo electrónico', 'SMS', 'WhatsApp')` | Not null |
-| `dirección_destinataria` | `VARCHAR(255)` | Not null |
-| `tipo_evento` | `VARCHAR(50)` | Not null |
-| `estado` | `ENUM('Pendiente', 'Procesando', 'Enviado', 'Error', 'Cancelado')` | Not null, default value `Pendiente` |
-| `programado_en` | `DATETIME` | Not null, UTC format |
-| `enviado_at` | `DATETIME` | Nullable, UTC format |
-| `recuento_intento` | `UNSIGNED INT` | Not null, default value `0` |
-| `proveedor_message_id` | `VARCHAR(191)` | Nullable |
-| `último_error` | `TEXT` | Nullable, sanitized technical details only |
+| `id` | `INT UNSIGNED` | Primary key, auto-increment |
+| `patient_id` | `INT UNSIGNED` | Not null, foreign key to `patients.id` |
+| `appointment_id` | `INT UNSIGNED` | Nullable, foreign key to `appointments.id` |
+| `channel` | `ENUM('Email', 'SMS', 'WhatsApp')` | Not null |
+| `recipient_address` | `VARCHAR(255)` | Not null |
+| `event_type` | `VARCHAR(50)` | Not null |
+| `status` | `ENUM('Pending', 'Processing', 'Sent', 'Failed', 'Cancelled')` | Not null, default `Pending` |
+| `scheduled_at` | `DATETIME` | Not null, UTC convention |
+| `sent_at` | `DATETIME` | Nullable, UTC convention |
+| `attempt_count` | `INT UNSIGNED` | Not null, default `0` |
+| `provider_message_id` | `VARCHAR(191)` | Nullable |
+| `last_error` | `TEXT` | Nullable, sanitized technical details only |
+| `created_at` | `DATETIME` | Not null, UTC convention |
+| `updated_at` | `DATETIME` | Not null, UTC convention |
 
 A notification may target a registered user or a patient without a web account. The recipient address must be captured when the notification is created so that later contact-detail changes do not silently redirect an already queued message.
 
@@ -431,9 +443,10 @@ Provider conversation identifiers must follow the provider's documented uniquene
 | `created_at` | `DATETIME` | Not null, UTC convention |
 | `provider_name` | `VARCHAR(50)` | Not null |
 | `provider_account_id` | `VARCHAR(100)` | Not null |
-| `provider_message_id` | `VARCHAR(191)` | Nullable only when the provider does not supply an identifier |
 
+Define a unique constraint on `(provider_name, provider_account_id, provider_message_id)` when `provider_message_id` is not null. Confirm that this scope matches the provider's documented identifier guarantees. Repeated delivery of the same provider event must not create duplicate messages or repeat the associated business operation.
 
+Define a unique constraint on `(provider_name, provider_account_id, provider_message_id)` when `provider_message_id` is not null. Confirm that this scope matches the provider's documented identifier guarantees. Repeated delivery of the same provider event must not create duplicate messages or repeat the associated business operation.
 
 ### `whatsapp_verifications`
 
@@ -499,32 +512,6 @@ Foreign-key deletion policies, unique constraints, indexes, and retention behavi
 
 ## Model Consistency and Integrity Rules
 
-### Notification Recipients
-
-The `notifications` entity must support recipients with and without web accounts.
-
-The following columns are proposed:
-
-- `user_id`: nullable foreign key to `users.id`.
-- `patient_id`: nullable foreign key to `patients.id`.
-- `appointment_id`: nullable foreign key to `appointments.id`.
-- `recipient_address`: destination required by the selected delivery channel.
-- `channel`: `Email`, `SMS`, or `WhatsApp`.
-- `event_type`: notification event identifier.
-- `status`: delivery workflow status.
-
-### Appointment Source
-
-The `appointments` entity must include:
-
-| Column | MySQL Type | Constraints |
-|---|---|---|
-| `source` | `ENUM('Web', 'WhatsApp', 'Admin')` | Not null |
-
-The source identifies the channel through which the appointment was created. It does not replace the actor information recorded in the audit log.
-
-
-
 ### Role and Profile Consistency
 
 - Patient profiles associated with web accounts must reference accounts with the `Patient` role.
@@ -578,8 +565,7 @@ This matrix provides a preliminary mapping between functional requirements and t
 2. **External event idempotency:** record a provider event or operation identifier within its documented uniqueness scope to prevent duplicate processing. Idempotency does not replace authentication or authorization.
 3. **Doctor metrics:** calculate active patients as unique patients with at least one completed consultation during the preceding rolling 12-month period.
 4. **Schedule changes:** identify only future appointments made incompatible by the change, preserve unaffected appointments, and record the actor, reason, timestamp, and affected appointments.
-5. **Pending policy decisions:** retention and anonymization, editable profile fields, report catalogue, and handling of in-progress consultations must be explicitly resolved or documented as pending before implementation.
-
+5. **Remaining policy decisions:** finalize the report catalogue and obtain approval for data-retention and anonymization policies before production. Patient identity-document changes and interrupted consultation handling are defined in the final integrity and business rule decisions.
 
 
 
@@ -968,33 +954,3 @@ The production integration will use the WhatsApp Business Cloud API. A mock or s
 All appointment operations initiated by WhatsApp must pass through the same backend business rules used by the web application.
 
 The system must record relevant appointment lifecycle changes, administrative actions, and security events without logging passwords, verification codes, access tokens, or unnecessary clinical information.
-
-## WhatsApp Message Retention Policy
-
-The initial retention policy for WhatsApp data is:
-
-- **Message content:** retain for 30 days, then delete or anonymize the content.
-- **Technical message metadata:** retain for 90 days, then delete when no longer necessary.
-- **Verification codes:** retain only as long as required for verification; invalidate and remove expired verification records according to the cleanup policy.
-- **Appointment requests and appointment history:** follow their own retention policies.
-- **Audit records:** follow a separate retention policy based on operational, security, and applicable legal requirements.
-
-These retention periods are initial design decisions and must be reviewed against applicable data protection and record-retention requirements before production deployment.
-
-The `whatsapp_messages` entity must separate temporary message content from technical metadata so content can be deleted without unnecessarily losing delivery and processing traceability.
-
-A scheduled cleanup process must enforce retention rules. Passwords, access tokens, and verification codes must never be stored in plaintext or unnecessarily included in application logs.
-
-## Date and Time Storage Policy
-
-SaludVital uses `America/Bogota` as its business time zone.
-
-- Recurring weekly availability uses MySQL `TIME` columns, interpreted as local time in `America/Bogota`.
-- Appointment timestamps, schedule exceptions, and consultation timestamps use MySQL `DATETIME` columns with an explicit UTC storage convention.
-- The application must explicitly convert between UTC and `America/Bogota` when storing, retrieving, displaying, and validating timestamps.
-- The five-hour booking advance requirement and the 24-hour patient cancellation and rescheduling requirement are calculated using elapsed time.
-- The general appointment window is 07:00–19:00 local time.
-- Standard appointments last 30 minutes. The latest standard appointment start time is 18:30 when the appointment must finish by 19:00.
-- Database and application time-zone settings must be configured consistently to prevent unintended conversions.
-
-MySQL `DATETIME` does not store time-zone information. The application must enforce the documented UTC storage convention and explicitly convert timestamps to and from `America/Bogota` when validating and displaying local appointment times.
