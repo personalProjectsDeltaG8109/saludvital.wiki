@@ -37,7 +37,7 @@ Each account must have exactly one role. The application must update `last_login
 | `last_name` | `VARCHAR(50)` | Not null |
 | `phone` | `VARCHAR(15)` | Not null |
 | `date_of_birth` | `DATE` | Not null |
-| `document_type` | `VARCHAR(20)` | Not null |
+| `document_type` | `ENUM('CC', 'CE')` | Not null |
 | `document_number` | `VARCHAR(15)` | Not null |
 | `department` | `VARCHAR(100)` | Not null |
 | `municipality` | `VARCHAR(100)` | Not null |
