@@ -69,7 +69,6 @@ The `user_id` column must remain unique so that one user account cannot be assoc
 
 ### Doctor-Specialty Referential Integrity
 
-### Doctor-Specialty Referential Integrity
 
 The `doctors.specialty_id` field identifies the doctor's current primary specialty. A doctor may change their primary specialty without losing or invalidating existing appointments or clinical records.
 
@@ -192,6 +191,7 @@ The application must validate allowed state transitions. A cancelled appointment
 | `source` | `ENUM('Web', 'WhatsApp', 'Admin')` | Not null |
 | `created_at` | `DATETIME` | Not null, UTC convention |
 | `updated_at` | `DATETIME` | Not null, UTC convention |
+
 **Doctor and Specialty Integrity Rules**
 
 - Every appointment must reference an existing doctor and an existing specialty through separate foreign keys.
@@ -200,6 +200,7 @@ The application must validate allowed state transitions. A cancelled appointment
 - New appointments must validate that the selected specialty is active and compatible with the doctor's current professional configuration.
 - Changing a doctor's primary specialty must not alter existing appointment or clinical records.
 - Historical appointments and clinical records must remain accessible according to the applicable authorization and retention policies.
+
 ### `appointment_history`
 
 | Column | MySQL Type | Constraints |
@@ -685,10 +686,7 @@ The system must handle duplicate deliveries without repeating the associated bus
 
 #### `whatsapp_appointment_requests`
 
-Add:
-
-- `idempotency_key VARCHAR(191) unique`.
-- A unique constraint on `idempotency_key`.
+The entity must define `idempotency_key VARCHAR(191) NOT NULL UNIQUE`.
 
 The same logical appointment-request operation must reuse its original idempotency key on retries. A new key must not be generated simply because an operation is retried.
 
@@ -857,7 +855,7 @@ Before creating migrations, verify that:
 
 1. Every foreign key has an explicit `ON DELETE` policy.
 2. All referenced columns have compatible data types and signedness.
-3. Composite foreign keys are supported by matching unique keys.
+3. Every foreign key must reference an existing primary or unique key with compatible column types and signedness.
 4. Indexes support foreign-key lookups and common queries.
 5. Retained clinical and audit records cannot be deleted through ordinary application workflows.
 6. Automated cleanup jobs respect retention rules and do not remove records required for traceability.
