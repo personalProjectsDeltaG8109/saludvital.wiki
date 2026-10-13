@@ -432,6 +432,7 @@ Provider conversation identifiers must follow the provider's documented uniquene
 The database must enforce a composite unique constraint on `(provider_name, provider_account_id, provider_message_id)`. Because `provider_message_id` is nullable, messages without a provider identifier may be stored without that identifier. When an identifier is present, the database must reject duplicate identifiers within the same provider and account scope.
 
 The implementation must confirm that this scope matches the provider's documented identifier guarantees. Repeated delivery of the same provider event must not create duplicate messages or repeat the associated business operation.
+
 ### `whatsapp_verifications`
 
 | Column | MySQL Type | Constraints |
