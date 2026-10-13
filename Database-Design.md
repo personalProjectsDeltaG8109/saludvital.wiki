@@ -63,7 +63,15 @@ A patient record may exist without a web account. When `user_id` is not null, it
 | `created_at` | `DATETIME` | Not null |
 | `updated_at` | `DATETIME` | Not null |
 
-Each doctor profile must reference an account with the `Doctor` role. The initial model supports one primary specialty per doctor.
+### Doctor-Specialty Referential Integrity
+
+The `doctors` entity must define a composite unique key on `(id, specialty_id)` to support the corresponding composite foreign key.
+
+The `appointments` entity must define a composite foreign key on `(doctor_id, specialty_id)` referencing `doctors(id, specialty_id)`.
+
+This constraint ensures that an appointment cannot reference a specialty that is not assigned as the doctor's primary specialty. The backend must also verify that the specialty is active when creating a new appointment.
+
+If multiple specialties per doctor are introduced in the future, replace the single-primary-specialty design with a dedicated doctor-specialty association entity.
 
 ### Integrity Rules
 
@@ -123,9 +131,13 @@ The effective availability must account for the applicable date range, active st
 | `end_at` | `DATETIME` | Not null, UTC convention |
 | `exception_type` | `ENUM('Unavailable', 'AdditionalAvailability')` | Not null |
 | `reason` | `VARCHAR(255)` | Not null |
-| `created_by` | `INT UNSIGNED` | Not null, foreign key to `users.id` |
-| `created_at` | `DATETIME` | Not null |
+| `created_by` | `INT UNSIGNED` | Nullable, foreign key to `users.id` |
+| `actor_snapshot` | `VARCHAR(100)` | Not null |
+| `created_at` | `DATETIME` | Not null, UTC convention |
 
+`actor_snapshot` identifies the human actor or automated process responsible for creating the exception. Human-created exceptions must reference the responsible user. Automated exceptions may use a null `created_by` and must identify the responsible process in `actor_snapshot`.
+
+`end_at` must be later than `start_at`. Schedule changes must identify affected future appointments and preserve appointments that remain compatible with the updated schedule.
 An `Unavailable` exception blocks appointments during its interval. An `AdditionalAvailability` exception represents additional availability subject to the general business-hours policy.
 
 ### Availability and Integrity Rules
@@ -233,6 +245,8 @@ History entries must be created transactionally with the corresponding appointme
 | `clinical_notes` | `TEXT` | Nullable |
 | `created_at` | `DATETIME` | Not null, UTC convention |
 | `updated_at` | `DATETIME` | Not null, UTC convention |
+| `status` | `ENUM('InProgress', 'Completed', 'Interrupted')` | No nulo, valor predeterminado `InProgress`|
+| `interruption_reason` | `VARCHAR(500)` | Puede ser nulo |
 
 Each appointment may have at most one consultation. A consultation must reference the doctor assigned to its appointment.
 
@@ -318,39 +332,28 @@ All foreign-key deletion policies must be chosen explicitly. Clinical records an
 | Column | MySQL Type | Constraints |
 |---|---|---|
 | `id` | `INT UNSIGNED` | Primary key, auto-increment |
-| `user_id` | `INT UNSIGNED` | Nullable, foreign key to `users.id` |
-| `patient_id` | `INT UNSIGNED` | Nullable, foreign key to `patients.id` |
+| `patient_id` | `INT UNSIGNED` | Not null, foreign key to `patients.id` |
 | `channel` | `ENUM('Email', 'SMS', 'WhatsApp')` | Not null |
 | `event_type` | `VARCHAR(50)` | Not null |
 | `is_enabled` | `BOOLEAN` | Not null, default `TRUE` |
 | `created_at` | `DATETIME` | Not null, UTC convention |
 | `updated_at` | `DATETIME` | Not null, UTC convention |
 
-A preference may belong to a registered user or to a patient without a web account. Exactly one of `user_id` or `patient_id` must be populated.
-
-A unique constraint must prevent duplicate preferences for the same owner, channel, and event type. Because MySQL unique constraints permit multiple null values, the implementation must use an appropriate strategy to enforce uniqueness for both owner types.
-
-The application must validate that a user-linked preference belongs to the corresponding patient when it concerns patient notifications. Preferences must not grant access to patient records or bypass authorization.
-
 ### `notifications`
 
-| Column | MySQL Type | Constraints |
+| Columna | Tipo MySQL | Restricciones |
 |---|---|---|
-| `id` | `INT UNSIGNED` | Primary key, auto-increment |
-| `user_id` | `INT UNSIGNED` | Nullable, foreign key to `users.id` |
-| `patient_id` | `INT UNSIGNED` | Nullable, foreign key to `patients.id` |
-| `appointment_id` | `INT UNSIGNED` | Nullable, foreign key to `appointments.id` |
-| `channel` | `ENUM('Email', 'SMS', 'WhatsApp')` | Not null |
-| `recipient_address` | `VARCHAR(255)` | Not null |
-| `event_type` | `VARCHAR(50)` | Not null |
-| `status` | `ENUM('Pending', 'Processing', 'Sent', 'Failed', 'Cancelled')` | Not null, default `Pending` |
-| `scheduled_at` | `DATETIME` | Not null, UTC convention |
-| `sent_at` | `DATETIME` | Nullable, UTC convention |
-| `attempt_count` | `INT UNSIGNED` | Not null, default `0` |
-| `provider_message_id` | `VARCHAR(191)` | Nullable |
-| `last_error` | `TEXT` | Nullable, sanitized technical details only |
-| `created_at` | `DATETIME` | Not null, UTC convention |
-| `updated_at` | `DATETIME` | Not null, UTC convention |
+| `patient_id` | `INT UNSIGNED` | No nulo, clave foránea a `patients.id` |
+| `appointment_id` | `INT UNSIGNED` | Puede ser nulo, clave foránea a `appointments.id` |
+| `channel` | `ENUM('Email', 'SMS', 'WhatsApp')` | No nulo |
+| `recipient_address` | `VARCHAR(255)` | No nulo |
+| `event_type` | `VARCHAR(50)` | No nulo |
+| `status` | `ENUM('Pending', 'Processing', 'Sent', 'Failed', 'Cancelled')` | No nulo, valor predeterminado `Pending` |
+| `scheduled_at` | `DATETIME` | No nulo, formato UTC |
+| `sent_at` | `DATETIME` | Puede ser nulo, formato UTC |
+| `attempt_count` | `INT UNSIGNED` | No nulo, valor predeterminado `0` |
+| `provider_message_id` | `VARCHAR(191)` | Puede ser nulo |
+| `last_error` | `TEXT` | Puede ser nulo, solo detalles técnicos saneados |
 
 A notification may target a registered user or a patient without a web account. The recipient address must be captured when the notification is created so that later contact-detail changes do not silently redirect an already queued message.
 
@@ -422,12 +425,11 @@ Provider conversation identifiers must follow the provider's documented uniquene
 | `processed_at` | `DATETIME` | Nullable, UTC convention |
 | `content_expires_at` | `DATETIME` | Nullable, UTC convention |
 | `created_at` | `DATETIME` | Not null, UTC convention |
+| `provider_name` | `VARCHAR(50)` | Not null |
+| `provider_account_id` | `VARCHAR(100)` | Not null |
+| `provider_message_id` | `VARCHAR(191)` | Nullable only when the provider does not supply an identifier |
 
-Provider message identifiers must be deduplicated within the provider's documented uniqueness scope. Reprocessing the same inbound event must not create duplicate appointments, requests, or other business operations.
 
-Message content must be limited to what is needed to process the conversation. The initial retention proposal is to delete or anonymize content after 30 days and retain technical metadata for up to 90 days when justified. These periods require privacy and legal review before production.
-
-Verification codes and other short-lived secrets must not be retained as readable message content beyond the period strictly required for processing. Delivery status and processing status must remain separate because a successfully processed message may still fail to be delivered.
 
 ### `whatsapp_verifications`
 
@@ -460,14 +462,8 @@ Codes must expire, have a limited number of attempts, and be invalidated after s
 | `status` | `ENUM('Pending', 'Confirmed', 'Rejected', 'Cancelled', 'Expired')` | Not null, default `Pending` |
 | `created_at` | `DATETIME` | Not null, UTC convention |
 | `updated_at` | `DATETIME` | Not null, UTC convention |
+| `idempotency_key` | `VARCHAR(191)` | Not null, unique |
 
-A request is not an appointment. It becomes `Confirmed` only after the backend validates identity, authorization, specialty, doctor availability, advance-booking rules, and slot availability, and the appointment is created successfully.
-
-The appointment creation and request confirmation must be performed transactionally. If the requested slot is unavailable, the request must not create an appointment and the bot must guide the patient toward another available slot.
-
-The system must retain a reliable idempotency key associated with the inbound provider event or request operation. Reprocessing the same operation must return or reuse the existing result rather than creating a second appointment. The uniqueness scope and retention period of idempotency keys must be documented.
-
-The WhatsApp bot must use the same business rules and backend services as the web application. Development environments may use a simulator; production must use the approved WhatsApp Business integration.
 
 ### Notification and Messaging Retention
 
