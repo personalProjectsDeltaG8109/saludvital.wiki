@@ -311,42 +311,123 @@ All foreign-key deletion policies must be chosen explicitly. Clinical records an
 
 
 
-
-## Notifications, WhatsApp, and Audit Entities
+## Notifications, Audit Logs, and WhatsApp Integration
 
 ### `notification_preferences`
 
 | Column | MySQL Type | Constraints |
 |---|---|---|
 | `id` | `INT UNSIGNED` | Primary key, auto-increment |
-| `user_id` | `INT UNSIGNED` | Not null, foreign key to `users.id` |
+| `user_id` | `INT UNSIGNED` | Nullable, foreign key to `users.id` |
+| `patient_id` | `INT UNSIGNED` | Nullable, foreign key to `patients.id` |
 | `channel` | `ENUM('Email', 'SMS', 'WhatsApp')` | Not null |
-| `event_type` | `VARCHAR(40)` | Not null |
+| `event_type` | `VARCHAR(50)` | Not null |
 | `is_enabled` | `BOOLEAN` | Not null, default `TRUE` |
-| `created_at` | `DATETIME` | Not null |
-| `updated_at` | `DATETIME` | Not null |
+| `created_at` | `DATETIME` | Not null, UTC convention |
+| `updated_at` | `DATETIME` | Not null, UTC convention |
 
-A unique composite constraint must be defined on `(user_id, channel, event_type)`.
+A preference may belong to a registered user or to a patient without a web account. Exactly one of `user_id` or `patient_id` must be populated.
+
+A unique constraint must prevent duplicate preferences for the same owner, channel, and event type. Because MySQL unique constraints permit multiple null values, the implementation must use an appropriate strategy to enforce uniqueness for both owner types.
+
+The application must validate that a user-linked preference belongs to the corresponding patient when it concerns patient notifications. Preferences must not grant access to patient records or bypass authorization.
 
 ### `notifications`
 
 | Column | MySQL Type | Constraints |
 |---|---|---|
 | `id` | `INT UNSIGNED` | Primary key, auto-increment |
-| `user_id` | `INT UNSIGNED` | Not null, foreign key to `users.id` |
+| `user_id` | `INT UNSIGNED` | Nullable, foreign key to `users.id` |
+| `patient_id` | `INT UNSIGNED` | Nullable, foreign key to `patients.id` |
 | `appointment_id` | `INT UNSIGNED` | Nullable, foreign key to `appointments.id` |
 | `channel` | `ENUM('Email', 'SMS', 'WhatsApp')` | Not null |
-| `event_type` | `VARCHAR(40)` | Not null |
-| `status` | `ENUM('Pending', 'Processing', 'Sent', 'Failed', 'Cancelled')` | Not null |
+| `recipient_address` | `VARCHAR(255)` | Not null |
+| `event_type` | `VARCHAR(50)` | Not null |
+| `status` | `ENUM('Pending', 'Processing', 'Sent', 'Failed', 'Cancelled')` | Not null, default `Pending` |
 | `scheduled_at` | `DATETIME` | Not null, UTC convention |
 | `sent_at` | `DATETIME` | Nullable, UTC convention |
 | `attempt_count` | `INT UNSIGNED` | Not null, default `0` |
-| `provider_message_id` | `VARCHAR(255)` | Nullable |
-| `last_error` | `VARCHAR(500)` | Nullable |
-| `created_at` | `DATETIME` | Not null |
-| `updated_at` | `DATETIME` | Not null |
+| `provider_message_id` | `VARCHAR(191)` | Nullable |
+| `last_error` | `TEXT` | Nullable, sanitized technical details only |
+| `created_at` | `DATETIME` | Not null, UTC convention |
+| `updated_at` | `DATETIME` | Not null, UTC convention |
 
-Notification delivery must support controlled retries and idempotency. Provider acceptance and confirmed delivery must be represented accurately according to the channel's available status information.
+A notification may target a registered user or a patient without a web account. The recipient address must be captured when the notification is created so that later contact-detail changes do not silently redirect an already queued message.
+
+The backend must validate the destination, channel, applicable preferences, and authorization before scheduling a notification. Appointment reminders should be scheduled according to the configured reminder policy, initially 24 hours before the appointment when applicable.
+
+Failed notifications may be retried with controlled backoff and a maximum attempt policy. Retries must not duplicate the underlying appointment operation. `Sent` means that the provider accepted or reported the message as sent; it does not necessarily mean that the recipient received or read it.
+
+Sensitive clinical information must not be included in WhatsApp messages. Error fields must not store credentials, tokens, verification codes, or unnecessary personal or clinical data.
+
+Provider message identifiers must be unique within the provider's documented uniqueness scope. If multiple providers or accounts are supported, the provider/account scope must be included in the uniqueness design.
+
+### `audit_logs`
+
+| Column | MySQL Type | Constraints |
+|---|---|---|
+| `id` | `INT UNSIGNED` | Primary key, auto-increment |
+| `actor_user_id` | `INT UNSIGNED` | Nullable, foreign key to `users.id` |
+| `actor_snapshot` | `VARCHAR(100)` | Not null |
+| `action` | `VARCHAR(60)` | Not null |
+| `target_type` | `VARCHAR(60)` | Not null |
+| `target_id` | `VARCHAR(100)` | Nullable |
+| `target_description` | `VARCHAR(255)` | Nullable |
+| `changes` | `JSON` | Nullable |
+| `reason` | `VARCHAR(500)` | Nullable |
+| `result` | `ENUM('Success', 'Failure')` | Not null |
+| `occurred_at` | `DATETIME` | Not null, UTC convention |
+
+`audit_logs` records relevant administrative, security, and system actions, including changes to users, roles, specialties, medical schedules, and other protected resources.
+
+The record must identify the actor, action, affected target, timestamp, outcome, and reason when applicable. The `changes` field may contain before-and-after values, but passwords, authentication tokens, verification codes, and unnecessary clinical information must never be recorded.
+
+`actor_user_id` may be null for automated processes. `actor_snapshot` must identify the actual process or service, such as `SystemScheduler` or `WhatsAppBot`, rather than attributing the action to a human who did not perform it.
+
+Audit records must be protected from ordinary application-level modification or deletion. Foreign-key deletion rules must preserve audit records even when an account is deactivated or otherwise removed under an approved retention policy.
+
+`appointment_history` remains responsible for appointment lifecycle events. `audit_logs` is responsible for broader system, administrative, and security traceability. A single business operation may create both records when both forms of traceability are required.
+
+### `whatsapp_conversations`
+
+| Column | MySQL Type | Constraints |
+|---|---|---|
+| `id` | `INT UNSIGNED` | Primary key, auto-increment |
+| `patient_id` | `INT UNSIGNED` | Nullable, foreign key to `patients.id` |
+| `provider_conversation_id` | `VARCHAR(191)` | Nullable |
+| `status` | `ENUM('Active', 'Completed', 'Expired', 'Blocked')` | Not null, default `Active` |
+| `started_at` | `DATETIME` | Not null, UTC convention |
+| `last_activity_at` | `DATETIME` | Not null, UTC convention |
+| `ended_at` | `DATETIME` | Nullable, UTC convention |
+| `created_at` | `DATETIME` | Not null, UTC convention |
+| `updated_at` | `DATETIME` | Not null, UTC convention |
+
+A conversation may begin before the patient has been identified. `patient_id` may be populated only after the identity-verification process succeeds.
+
+Provider conversation identifiers must follow the provider's documented uniqueness scope. An active conversation must expire or close according to the configured session policy.
+
+### `whatsapp_messages`
+
+| Column | MySQL Type | Constraints |
+|---|---|---|
+| `id` | `INT UNSIGNED` | Primary key, auto-increment |
+| `conversation_id` | `INT UNSIGNED` | Not null, foreign key to `whatsapp_conversations.id` |
+| `provider_message_id` | `VARCHAR(191)` | Nullable |
+| `direction` | `ENUM('Inbound', 'Outbound')` | Not null |
+| `message_type` | `VARCHAR(40)` | Not null |
+| `content` | `TEXT` | Nullable, temporary content subject to retention policy |
+| `processing_status` | `ENUM('Received', 'Processing', 'Processed', 'Failed')` | Not null |
+| `delivery_status` | `VARCHAR(30)` | Nullable |
+| `received_at` | `DATETIME` | Nullable, UTC convention |
+| `processed_at` | `DATETIME` | Nullable, UTC convention |
+| `content_expires_at` | `DATETIME` | Nullable, UTC convention |
+| `created_at` | `DATETIME` | Not null, UTC convention |
+
+Provider message identifiers must be deduplicated within the provider's documented uniqueness scope. Reprocessing the same inbound event must not create duplicate appointments, requests, or other business operations.
+
+Message content must be limited to what is needed to process the conversation. The initial retention proposal is to delete or anonymize content after 30 days and retain technical metadata for up to 90 days when justified. These periods require privacy and legal review before production.
+
+Verification codes and other short-lived secrets must not be retained as readable message content beyond the period strictly required for processing. Delivery status and processing status must remain separate because a successfully processed message may still fail to be delivered.
 
 ### `whatsapp_verifications`
 
@@ -359,97 +440,57 @@ Notification delivery must support controlled retries and idempotency. Provider 
 | `attempt_count` | `INT UNSIGNED` | Not null, default `0` |
 | `verified_at` | `DATETIME` | Nullable, UTC convention |
 | `invalidated_at` | `DATETIME` | Nullable, UTC convention |
-| `created_at` | `DATETIME` | Not null |
+| `created_at` | `DATETIME` | Not null, UTC convention |
 
-Verification codes must expire, have attempt limits, and be protected against brute-force attempts. The code must not be stored in plaintext. Verification messages must be sent only to the previously registered and verified WhatsApp number.
+Verification must use the patient's previously registered or verified WhatsApp number and the agreed identity-verification procedure. A document number alone must not be treated as proof of possession of the WhatsApp account.
 
-### `whatsapp_conversations`
-
-| Column | MySQL Type | Constraints |
-|---|---|---|
-| `id` | `INT UNSIGNED` | Primary key, auto-increment |
-| `patient_id` | `INT UNSIGNED` | Nullable, foreign key to `patients.id` |
-| `provider_conversation_id` | `VARCHAR(255)` | Nullable |
-| `status` | `ENUM('Active', 'Completed', 'Expired', 'Blocked')` | Not null |
-| `started_at` | `DATETIME` | Not null, UTC convention |
-| `last_activity_at` | `DATETIME` | Not null, UTC convention |
-| `ended_at` | `DATETIME` | Nullable, UTC convention |
-| `created_at` | `DATETIME` | Not null |
-| `updated_at` | `DATETIME` | Not null |
-
-Conversations may begin without an identified patient. A patient association may be established only after the required identity verification succeeds.
-
-### `whatsapp_messages`
-
-| Column | MySQL Type | Constraints |
-|---|---|---|
-| `id` | `INT UNSIGNED` | Primary key, auto-increment |
-| `conversation_id` | `INT UNSIGNED` | Not null, foreign key to `whatsapp_conversations.id` |
-| `provider_message_id` | `VARCHAR(255)` | Nullable |
-| `direction` | `ENUM('Inbound', 'Outbound')` | Not null |
-| `message_type` | `VARCHAR(30)` | Not null |
-| `content` | `TEXT` | Nullable, temporary |
-| `processing_status` | `ENUM('Received', 'Processing', 'Processed', 'Failed')` | Not null |
-| `delivery_status` | `VARCHAR(30)` | Nullable |
-| `received_at` | `DATETIME` | Nullable, UTC convention |
-| `processed_at` | `DATETIME` | Nullable, UTC convention |
-| `content_expires_at` | `DATETIME` | Nullable, UTC convention |
-| `created_at` | `DATETIME` | Not null |
-
-The initial retention policy is 30 days for message content and 90 days for technical metadata, subject to legal and privacy review before production deployment.
-
-Message content must be deleted or anonymized after its retention period. A scheduled cleanup process must enforce this policy. Message metadata must be retained only as long as necessary for processing, delivery traceability, and troubleshooting.
-
-Provider message identifiers must be unique within their documented uniqueness scope when present. Incoming messages must be processed idempotently to prevent duplicate operations.
+Codes must expire, have a limited number of attempts, and be invalidated after successful verification or replacement. Verification requests must be rate-limited. Because short numeric codes have low entropy, their protection must be appropriate to their threat model; a plain fast hash alone may be insufficient.
 
 ### `whatsapp_appointment_requests`
 
 | Column | MySQL Type | Constraints |
 |---|---|---|
 | `id` | `INT UNSIGNED` | Primary key, auto-increment |
-| `patient_id` | `INT UNSIGNED` | Not null for a valid appointment request, foreign key to `patients.id` |
+| `patient_id` | `INT UNSIGNED` | Not null, foreign key to `patients.id` |
 | `conversation_id` | `INT UNSIGNED` | Not null, foreign key to `whatsapp_conversations.id` |
 | `requested_specialty_id` | `INT UNSIGNED` | Nullable, foreign key to `specialties.id` |
 | `requested_doctor_id` | `INT UNSIGNED` | Nullable, foreign key to `doctors.id` |
 | `requested_start_at` | `DATETIME` | Nullable, UTC convention |
 | `appointment_id` | `INT UNSIGNED` | Nullable, foreign key to `appointments.id` |
-| `status` | `ENUM('Pending', 'Confirmed', 'Rejected', 'Cancelled', 'Expired')` | Not null |
+| `status` | `ENUM('Pending', 'Confirmed', 'Rejected', 'Cancelled', 'Expired')` | Not null, default `Pending` |
 | `created_at` | `DATETIME` | Not null, UTC convention |
 | `updated_at` | `DATETIME` | Not null, UTC convention |
 
-A WhatsApp appointment request is not a confirmed appointment. Identity verification, authorization, doctor availability, advance booking, and appointment integrity rules must be validated before confirmation.
+A request is not an appointment. It becomes `Confirmed` only after the backend validates identity, authorization, specialty, doctor availability, advance-booking rules, and slot availability, and the appointment is created successfully.
 
-Appointment creation and request confirmation must be handled consistently. Repeated provider events must not create duplicate appointments.
+The appointment creation and request confirmation must be performed transactionally. If the requested slot is unavailable, the request must not create an appointment and the bot must guide the patient toward another available slot.
 
-### `audit_logs`
+The system must retain a reliable idempotency key associated with the inbound provider event or request operation. Reprocessing the same operation must return or reuse the existing result rather than creating a second appointment. The uniqueness scope and retention period of idempotency keys must be documented.
 
-| Column | MySQL Type | Constraints |
-|---|---|---|
-| `id` | `INT UNSIGNED` | Primary key, auto-increment |
-| `actor_user_id` | `INT UNSIGNED` | Nullable, foreign key to `users.id` |
-| `actor_snapshot` | `VARCHAR(100)` | Nullable |
-| `action` | `VARCHAR(60)` | Not null |
-| `target_type` | `VARCHAR(60)` | Not null |
-| `target_id` | `VARCHAR(100)` | Nullable |
-| `target_description` | `VARCHAR(255)` | Nullable |
-| `changes` | `JSON` | Nullable |
-| `reason` | `VARCHAR(500)` | Nullable |
-| `result` | `ENUM('Success', 'Failure')` | Not null |
-| `occurred_at` | `DATETIME` | Not null, UTC convention |
+The WhatsApp bot must use the same business rules and backend services as the web application. Development environments may use a simulator; production must use the approved WhatsApp Business integration.
 
-Audit records must identify relevant administrative, automated, and security actions. Automated actions must not be falsely attributed to human users.
+### Notification and Messaging Retention
 
-Audit logs must be protected from ordinary modification and deletion. Passwords, verification codes, access tokens, and unnecessary clinical data must not be included in audit records.
+- Verification secrets must be invalidated and removed when no longer required.
+- WhatsApp message content follows the initial 30-day retention proposal, subject to legal and privacy review.
+- Technical messaging metadata follows the initial 90-day proposal, subject to necessity and legal requirements.
+- Appointment, clinical, and audit records follow their own retention policies; deleting message content must not delete those records.
+- Retention jobs must be auditable and must not remove records subject to a legitimate preservation requirement.
 
-### Cross-Entity Rules
+### Relationships Summary
 
-- Notification preferences must not override authorization or mandatory security communications.
-- Notifications must be checked against current appointment status before sending.
-- WhatsApp conversations and messages must not be the authoritative source of appointment or clinical history.
-- Appointment requests must be validated by the backend before an appointment is created.
-- Message retention and appointment-history retention must remain separate policies.
-- Audit retention must be defined independently according to operational, security, privacy, and applicable legal requirements.
+- One user may have many notification preferences.
+- One patient may have many notification preferences.
+- One patient may receive many notifications, including without a web account.
+- One appointment may be associated with many notifications.
+- One user may generate many audit records; automated actions may have no user account.
+- One patient may have many WhatsApp conversations.
+- One conversation may contain many WhatsApp messages.
+- One patient may have many verification records over time.
+- One conversation may produce many appointment requests.
+- One confirmed appointment request may reference one appointment; an appointment must not be created more than once for the same successfully processed request operation.
 
+Foreign-key deletion policies, unique constraints, indexes, and retention behavior must be specified before implementation.
 
 
 
