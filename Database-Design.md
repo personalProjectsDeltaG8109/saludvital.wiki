@@ -825,7 +825,6 @@ All foreign keys must define an explicit deletion policy. The application must n
 | `appointments.doctor_id` → `doctors.id` | `RESTRICT` | Preserve the historical doctor relationship and prevent deletion of a doctor referenced by appointments. |
 | `appointments.specialty_id` → `specialties.id` | `RESTRICT` | Preserve the specialty recorded for the appointment and prevent deletion of a specialty referenced by historical appointments. |
 | `appointments.status_id` → `appointment_statuses.id` | `RESTRICT` | Prevent deleting a status referenced by existing appointments. |
-
 | `appointment_history.appointment_id` → `appointments.id` | `RESTRICT` | Appointment history must remain available while its appointment is retained. |
 | `appointment_history.actor_user_id` → `users.id` | `SET NULL` | Preserve the event and actor snapshot without requiring the user record to remain. |
 | `consultations.appointment_id` → `appointments.id` | `RESTRICT` | Preserve the clinical encounter associated with the appointment. |
@@ -861,13 +860,13 @@ All foreign keys must define an explicit deletion policy. The application must n
 
 Before creating migrations, verify that:
 
-1. Every foreign key has an explicit `ON DELETE` policy.
-2. All referenced columns have compatible data types and signedness.
-3. Every foreign key must reference an existing primary or unique key with compatible column types and signedness.
-4. Indexes support foreign-key lookups and common queries.
-5. Retained clinical and audit records cannot be deleted through ordinary application workflows.
-6. Automated cleanup jobs respect retention rules and do not remove records required for traceability.
-7. Deletion, deactivation, and anonymization operations are covered by automated tests.
+
+1. All referenced columns have compatible data types and signedness.
+2. Every foreign key must reference an existing primary or unique key with compatible column types and signedness.
+3. Indexes support foreign-key lookups and common queries.
+4. Retained clinical and audit records cannot be deleted through ordinary application workflows.
+5. Automated cleanup jobs respect retention rules and do not remove records required for traceability.
+6. Deletion, deactivation, and anonymization operations are covered by automated tests.
 
 These policies must be reviewed against applicable healthcare, privacy, and data-retention requirements before production deployment.
 
