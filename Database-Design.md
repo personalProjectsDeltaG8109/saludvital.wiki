@@ -666,6 +666,276 @@ Expired and used token records must be cleaned up according to the security and 
 
 
 
+## Final Integrity and Business Rule Decisions
+
+### Appointment Concurrency and Overlap Prevention
+
+The backend must prevent overlapping active appointments for the same doctor. Appointment intervals use the half-open interval convention `[start_at, end_at)`, allowing one appointment to begin exactly when another ends.
+
+A simple unique constraint on `(doctor_id, start_at)` is insufficient to prevent all overlaps. The implementation must use transactional concurrency control to serialize conflicting booking operations and validate availability before committing the appointment.
+
+Appointment creation, rescheduling, status updates, and corresponding history entries must be transactionally consistent.
+
+### Doctor and Specialty Consistency
+
+Each doctor has one primary specialty in the initial model. The application must ensure that an appointment's `doctor_id` and `specialty_id` refer to a compatible doctor-specialty combination.
+
+Where feasible, the database should enforce this using a composite unique key on `doctors(id, specialty_id)` and a composite foreign key from `appointments(doctor_id, specialty_id)`.
+
+Deactivating a specialty must not invalidate historical appointments.
+
+### Notification Preference Ownership
+
+Patient notification preferences belong to `patients`, regardless of whether the patient has a web account.
+
+The `notification_preferences` entity must use a non-null `patient_id` and a unique constraint on `(patient_id, channel, event_type)`. A patient's preferences must remain associated with the same patient profile when a web account is created or linked after identity verification.
+
+Notifications directed to patients must identify the patient and capture the intended recipient destination. If notifications are also sent directly to doctors or administrators, their recipient model must be defined explicitly rather than relying on ambiguous nullable foreign keys.
+
+### WhatsApp Idempotency
+
+Inbound provider messages must be deduplicated using the provider's documented uniqueness scope. `whatsapp_messages` must store sufficient provider and account scope information to enforce message identifier uniqueness when an identifier is available.
+
+Each WhatsApp appointment-request operation must have a stable, non-null idempotency key protected by a unique constraint. Retries of the same operation must reuse the same key and return or reuse the existing result.
+
+Message deduplication and appointment-operation idempotency are separate controls. Both must be enforced.
+
+### Automated Schedule Exceptions
+
+`doctor_schedule_exceptions.created_by` must be nullable to support automated actions. An `actor_snapshot` field must identify the human actor or automated process responsible for creating the exception.
+
+The system must record the reason and timestamp and identify future appointments affected by the schedule change. Only appointments made incompatible by the change may be cancelled.
+
+### Consultation Lifecycle
+
+The `consultations` entity must have an explicit lifecycle status: `InProgress`, `Completed`, or `Interrupted`.
+
+The consultation lifecycle is separate from the appointment lifecycle. Completing a consultation and completing its appointment must occur transactionally. An interrupted consultation must not automatically mark the appointment as completed.
+
+The initial model permits at most one consultation per appointment. Any future resumption policy must preserve the consultation's history and must not create duplicate consultations.
+
+### Clinical Data and Vital Signs
+
+The `consultations.vital_signs` JSON field will be retained in the initial model. Its schema must define supported measurements, numeric validation, units, and timestamps where applicable.
+
+Access to clinical notes, symptoms, vital signs, diagnoses, and prescriptions must be authorized and auditable. A separate vital-sign measurement entity may be introduced if independent historical queries or reporting become necessary.
+
+### Foreign-Key Deletion Policy
+
+Foreign-key deletion behavior must be explicitly defined for every relationship.
+
+- Appointment and clinical history must not be deleted through indiscriminate cascading deletes.
+- Audit records must remain traceable if a user account is deactivated or legitimately removed.
+- Where permitted by the approved retention policy, deleted actor accounts may leave `actor_user_id` null while preserving `actor_snapshot`.
+- Temporary messages and notifications may be cleaned up according to their retention policies without deleting appointment or clinical records.
+
+### Retention and Privacy Review
+
+The proposed 30-day WhatsApp content-retention period and 90-day technical metadata-retention period remain provisional until reviewed against applicable privacy, security, and record-retention requirements.
+
+Clinical records, appointments, audit logs, message content, and technical metadata must have separate documented retention rules.
+
+### Profile Changes and Identity Verification
+
+Patients may update permitted contact and address fields subject to application validation. Changes to identity-document fields require a controlled correction and identity-verification process.
+
+Clinical information must be editable only by authorized roles and according to documented clinical-record rules. Relevant changes must be recorded in the audit trail without logging credentials, verification codes, or unnecessary sensitive information.
+
+### Outstanding Implementation Requirements
+
+Before database implementation, the design must specify the required indexes, foreign-key deletion rules, unique constraints, transaction boundaries, and concurrency tests. Every functional requirement must be verified individually against the final model.
+
+
+
+## Final Integrity and Business Rule Decisions
+
+### 1. Appointment Concurrency and Overlap Prevention
+
+The backend and database must prevent overlapping active appointments for the same doctor.
+
+Appointment intervals follow the half-open interval convention `[start_at, end_at)`. An appointment ending at 10:30 and another starting at 10:30 do not overlap.
+
+The booking workflow must:
+
+1. Begin a database transaction.
+2. Acquire an appropriate lock to serialize conflicting booking operations for the selected doctor.
+3. Revalidate the doctor's effective availability, schedule exceptions, booking advance rules, and existing active appointments.
+4. Reject the booking if an overlapping appointment exists.
+5. Create the appointment and its initial `appointment_history` entry in the same transaction.
+6. Commit only if all operations succeed; otherwise, roll back.
+
+For the initial MySQL implementation, locking the selected doctor row with an appropriate transactional locking read is an acceptable strategy, provided every booking and rescheduling operation follows the same locking protocol. The implementation must recheck overlaps after acquiring the lock.
+
+A unique constraint on `(doctor_id, start_at)` is insufficient because it does not prevent appointments with different start times from overlapping.
+
+Concurrent booking and rescheduling scenarios must be covered by automated integration tests.
+
+### 2. Doctor and Specialty Consistency
+
+The initial model supports one primary specialty per doctor.
+
+The `doctors` entity must enforce a unique composite key on `(id, specialty_id)`. The `appointments` entity must enforce a composite foreign key from `(doctor_id, specialty_id)` to `(doctors.id, doctors.specialty_id)`.
+
+This prevents an appointment from combining a doctor with a specialty that does not belong to that doctor.
+
+The backend must also validate that the specialty is active when creating a new appointment. Deactivating a specialty must not invalidate historical appointments.
+
+If doctors are allowed to have multiple specialties in a future version, the model must be revised to use a doctor-specialty association entity.
+
+### 3. Notifications for Patients With and Without Web Accounts
+
+Patient notification preferences must belong to `patients`, regardless of whether the patient has a web account.
+
+The `notification_preferences` entity must use:
+
+- `patient_id INT UNSIGNED NOT NULL`, foreign key to `patients.id`.
+- `channel ENUM('Email', 'SMS', 'WhatsApp') NOT NULL`.
+- `event_type VARCHAR(50) NOT NULL`.
+- `is_enabled BOOLEAN NOT NULL DEFAULT TRUE`.
+
+A unique constraint must enforce uniqueness on `(patient_id, channel, event_type)`.
+
+The `user_id` column must be removed from `notification_preferences`. Account creation or association must not require transferring preferences because they remain linked to the patient profile.
+
+Patients without web accounts may receive notifications through WhatsApp or SMS. The backend must verify that the selected destination is valid and, where required, verified. It must honor the applicable preferences and consent requirements.
+
+### 4. Notification Recipient Model
+
+The `notifications` entity represents patient-directed notifications in the initial version.
+
+The `patient_id` column must be `NOT NULL`. The `user_id` column must be removed from this entity to avoid ambiguity between an account and its patient profile.
+
+The entity must retain `appointment_id` as nullable because some notifications may concern account verification or other patient events unrelated to an appointment.
+
+`recipient_address` must capture the intended destination when the notification is scheduled. Changes to a patient's contact details must not silently redirect an already queued notification.
+
+The backend must validate the patient, destination, channel, applicable preferences, and authorization rules before sending.
+
+Direct notifications to doctors or administrators are outside this initial patient-notification model. If later required, they must be designed explicitly rather than introducing ambiguous nullable recipient references.
+
+### 5. WhatsApp Message Deduplication and Operation Idempotency
+
+WhatsApp message deduplication and appointment-operation idempotency are separate requirements.
+
+#### `whatsapp_messages`
+
+The entity must store:
+
+- `provider_name VARCHAR(50) NOT NULL`.
+- `provider_account_id VARCHAR(100) NOT NULL`, or an equivalent documented provider/account scope.
+- `provider_message_id VARCHAR(191)`, nullable only when the provider does not supply an identifier.
+
+When a provider message identifier exists, the database must enforce uniqueness within the provider's documented uniqueness scope, using a unique constraint that includes the relevant provider/account identifiers and message ID.
+
+The system must handle duplicate deliveries without repeating the associated business operation.
+
+#### `whatsapp_appointment_requests`
+
+Add:
+
+- `idempotency_key VARCHAR(191) NOT NULL`.
+- A unique constraint on `idempotency_key`.
+
+The same logical appointment-request operation must reuse its original idempotency key on retries. A new key must not be generated simply because an operation is retried.
+
+The appointment creation, request confirmation, and appointment history entry must be transactionally consistent. If the operation has already succeeded, a retry must return or reuse the existing result rather than creating a second appointment.
+
+The implementation must define the key-generation strategy, uniqueness scope, and retention period.
+
+### 6. Automated Schedule Exceptions
+
+In `doctor_schedule_exceptions`:
+
+- Change `created_by` to `INT UNSIGNED NULL`, retaining its foreign key to `users.id`.
+- Add `actor_snapshot VARCHAR(100) NOT NULL`.
+
+Human-created exceptions must reference the responsible user. Automated exceptions may have a null `created_by` and must identify the responsible process in `actor_snapshot`.
+
+The system must record the reason and timestamp and identify only future appointments made incompatible by a schedule change. Unaffected appointments must remain unchanged.
+
+Changes to schedules, affected appointments, and corresponding audit records must be transactionally consistent where applicable. If notification delivery subsequently fails, the schedule change must not be reverted; failed notifications must be retried separately.
+
+### 7. Consultation Lifecycle
+
+Add the following column to `consultations`:
+
+`status ENUM('InProgress', 'Completed', 'Interrupted') NOT NULL DEFAULT 'InProgress'`.
+
+The consultation lifecycle is separate from the appointment lifecycle.
+
+- A consultation may start only when the appointment is in an eligible state and the assigned doctor is authorized to attend it.
+- The consultation and appointment status must be updated transactionally.
+- Completing the consultation must set the appointment status to `Completed` and create the corresponding appointment history entry in the same transaction.
+- An interrupted consultation must not automatically mark the appointment as completed.
+- When a consultation is interrupted, the system must record its end timestamp and the reason for interruption.
+- The initial model permits at most one consultation per appointment. A resumption must preserve the existing consultation record rather than creating a duplicate.
+
+The system must prevent a doctor from having more than one active consultation at the same time through appropriate transactional concurrency control.
+
+### 8. Patient Identity Changes
+
+The patient profile must not allow patients to edit their identity-document type or document number directly.
+
+The following rules apply:
+
+- `document_type` remains `ENUM('CC', 'CE') NOT NULL`.
+- `document_number` remains `VARCHAR(15) NOT NULL`.
+- A unique composite constraint must remain in place on `(document_type, document_number)`.
+- The patient interface must display these fields as read-only.
+- If a correction or legitimate identity change is required, the patient must contact an administrator through the approved support process.
+- The administrator must verify the patient's identity, validate the requested correction, and record the actor, reason, timestamp, and relevant before-and-after values in `audit_logs`.
+- The change must preserve the integrity of existing appointments, consultations, and clinical history.
+- The change must be performed transactionally and must reject any document identity that conflicts with another patient record.
+
+Changing an identity document must not automatically transfer a patient profile or its history to another person.
+
+### 9. Clinical Data and Vital Signs
+
+Retain `consultations.vital_signs JSON` in the initial model.
+
+Before implementation, document a schema that defines the supported measurements, numeric validation, units, and measurement timestamps where applicable. For example, blood pressure may use mmHg and body temperature may use degrees Celsius.
+
+Clinical information must be accessible only to authorized roles. Relevant clinical-record changes must be traceable without recording passwords, verification codes, access tokens, or unnecessary sensitive information in audit logs.
+
+A separate vital-sign measurement entity may be introduced if individual measurement history, detailed reporting, or longitudinal clinical analysis becomes necessary.
+
+### 10. Foreign-Key Deletion and Retention Policies
+
+Foreign-key deletion behavior must be explicitly specified for all relationships.
+
+- Appointments and appointment history must not be removed through indiscriminate cascading deletes.
+- Consultations, diagnoses, prescriptions, and prescription items must preserve clinical-record integrity.
+- Audit records must remain traceable if a user account is deactivated or legitimately removed under an approved retention policy.
+- Where permitted, deleting an actor account may set `actor_user_id` to `NULL` while retaining `actor_snapshot`.
+- User accounts with records that must be retained must be deactivated instead of physically deleted.
+- Temporary message content and eligible technical records may be cleaned up according to their retention policies without deleting appointment or clinical records.
+
+Retention and deletion must follow the approved privacy, security, and applicable legal requirements. Account deactivation alone does not authorize indefinite retention of every personal-data field.
+
+### 11. Retention Policy Review
+
+The initial proposal retains WhatsApp message content for 30 days and technical messaging metadata for up to 90 days. These periods remain provisional until reviewed against applicable data-protection and record-retention requirements.
+
+Appointment records, clinical records, audit logs, message content, and technical metadata must have separate documented retention rules.
+
+The cleanup process must be auditable and must preserve records subject to an applicable preservation requirement.
+
+### 12. Final Implementation Requirements
+
+Before database implementation, the design must specify:
+
+- Primary keys, foreign keys, unique constraints, and required indexes.
+- Referential actions for deletion and updates.
+- Transaction boundaries for appointment creation, rescheduling, consultation completion, and schedule changes.
+- Concurrency-control strategies for bookings and active consultations.
+- WhatsApp provider-event deduplication and operation idempotency.
+- Authorization and audit requirements for sensitive patient and clinical data.
+- Automated tests for all integrity constraints and critical business rules.
+
+Every functional requirement must be verified individually against the final database model before the database-design issue is considered complete.
+
+
+
 
 
 
