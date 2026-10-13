@@ -145,6 +145,423 @@ An `Unavailable` exception blocks appointments during its interval. An `Addition
 
 
 
+
+
+
+
+
+## Appointment Management and History
+
+### `appointment_statuses`
+
+| Column | MySQL Type | Constraints |
+|---|---|---|
+| `id` | `INT UNSIGNED` | Primary key, auto-increment |
+| `name` | `VARCHAR(30)` | Not null, unique |
+| `description` | `VARCHAR(255)` | Nullable |
+| `created_at` | `DATETIME` | Not null |
+| `updated_at` | `DATETIME` | Not null |
+
+The initial appointment statuses are `Pending`, `In Progress`, `Completed`, and `Cancelled`.
+
+### `appointments`
+
+| Column | MySQL Type | Constraints |
+|---|---|---|
+| `id` | `INT UNSIGNED` | Primary key, auto-increment |
+| `patient_id` | `INT UNSIGNED` | Not null, foreign key to `patients.id` |
+| `doctor_id` | `INT UNSIGNED` | Not null, foreign key to `doctors.id` |
+| `specialty_id` | `INT UNSIGNED` | Not null, foreign key to `specialties.id` |
+| `status_id` | `INT UNSIGNED` | Not null, foreign key to `appointment_statuses.id` |
+| `start_at` | `DATETIME` | Not null, UTC convention |
+| `end_at` | `DATETIME` | Not null, UTC convention |
+| `reason` | `VARCHAR(500)` | Nullable |
+| `created_at` | `DATETIME` | Not null |
+| `updated_at` | `DATETIME` | Not null |
+
+The specialty reference preserves the specialty selected when the appointment was created.
+
+### `appointment_history`
+
+| Column | MySQL Type | Constraints |
+|---|---|---|
+| `id` | `INT UNSIGNED` | Primary key, auto-increment |
+| `appointment_id` | `INT UNSIGNED` | Not null, foreign key to `appointments.id` |
+| `actor_user_id` | `INT UNSIGNED` | Nullable, foreign key to `users.id` |
+| `event_type` | `VARCHAR(40)` | Not null |
+| `previous_values` | `JSON` | Nullable |
+| `new_values` | `JSON` | Nullable |
+| `reason` | `VARCHAR(500)` | Nullable |
+| `occurred_at` | `DATETIME` | Not null, UTC convention |
+
+A null `actor_user_id` may represent an automated system action. Automated events must be identifiable without falsely attributing them to a human user.
+
+### Appointment Integrity and Concurrency Rules
+
+- Appointment end timestamps must be later than start timestamps.
+- Standard appointments last 30 minutes.
+- Appointments must comply with the general business-hours window, the doctor's effective availability, and schedule exceptions.
+- Booking requests must satisfy the five-hour minimum advance requirement.
+- Patient cancellation and rescheduling must satisfy the 24-hour minimum notice requirement.
+- Patient rescheduling must preserve the same doctor and revalidate the new slot.
+- Overlapping active appointments for the same doctor must be prevented, including concurrent booking attempts.
+- Availability checks and appointment creation or rescheduling must use appropriate transactions and concurrency controls.
+- Appointment changes and their corresponding history events must be recorded atomically.
+- Appointment history must not be editable or deletable through ordinary application operations.
+- Historical appointment and clinical records must be preserved when users, doctors, or specialties are deactivated.
+
+### Appointment Status Transitions
+
+- `Pending` may transition to `In Progress` when the doctor starts the consultation.
+- `In Progress` may transition to `Completed` when the consultation is finalized.
+- `Pending` may transition to `Cancelled` following an authorized cancellation.
+- A pending appointment may remain `Pending` when rescheduled; the change must be recorded in appointment history.
+- Cancelled appointments must not be reactivated through a direct status update. A new booking is required.
+- Rules for appointments or consultations already in progress when a doctor becomes inactive or a schedule changes must be explicitly defined before implementation.
+
+
+
+
+
+
+
+
+
+
+
+
+## Clinical Records
+
+### `consultations`
+
+| Column | MySQL Type | Constraints |
+|---|---|---|
+| `id` | `INT UNSIGNED` | Primary key, auto-increment |
+| `appointment_id` | `INT UNSIGNED` | Not null, unique foreign key to `appointments.id` |
+| `doctor_id` | `INT UNSIGNED` | Not null, foreign key to `doctors.id` |
+| `started_at` | `DATETIME` | Not null, UTC convention |
+| `ended_at` | `DATETIME` | Nullable until completion, UTC convention |
+| `duration_seconds` | `INT UNSIGNED` | Nullable until completion |
+| `symptoms` | `TEXT` | Nullable |
+| `patient_feeling` | `TEXT` | Nullable |
+| `vital_signs` | `JSON` | Nullable |
+| `clinical_notes` | `TEXT` | Nullable |
+| `created_at` | `DATETIME` | Not null |
+| `updated_at` | `DATETIME` | Not null |
+
+Each appointment may have at most one consultation. The responsible doctor must match the doctor assigned to the appointment.
+
+When a consultation is finalized, the application must record the end timestamp, calculate the duration in seconds, update the appointment status, and record the relevant appointment-history event consistently.
+
+### `diagnoses`
+
+| Column | MySQL Type | Constraints |
+|---|---|---|
+| `id` | `INT UNSIGNED` | Primary key, auto-increment |
+| `consultation_id` | `INT UNSIGNED` | Not null, foreign key to `consultations.id` |
+| `diagnosis` | `TEXT` | Not null |
+| `treatment` | `TEXT` | Nullable |
+| `notes` | `TEXT` | Nullable |
+| `created_at` | `DATETIME` | Not null |
+| `updated_at` | `DATETIME` | Not null |
+
+A consultation may contain multiple diagnoses. Each diagnosis is associated with its consultation, allowing the patient and responsible doctor to be identified through the related records.
+
+### `prescriptions`
+
+| Column | MySQL Type | Constraints |
+|---|---|---|
+| `id` | `INT UNSIGNED` | Primary key, auto-increment |
+| `consultation_id` | `INT UNSIGNED` | Not null, foreign key to `consultations.id` |
+| `issued_at` | `DATETIME` | Not null, UTC convention |
+| `notes` | `TEXT` | Nullable |
+| `created_at` | `DATETIME` | Not null |
+| `updated_at` | `DATETIME` | Not null |
+
+A consultation may have multiple prescriptions unless a later approved business rule restricts this relationship.
+
+### `prescription_items`
+
+| Column | MySQL Type | Constraints |
+|---|---|---|
+| `id` | `INT UNSIGNED` | Primary key, auto-increment |
+| `prescription_id` | `INT UNSIGNED` | Not null, foreign key to `prescriptions.id` |
+| `medication_name` | `VARCHAR(150)` | Not null |
+| `dosage` | `VARCHAR(100)` | Not null |
+| `frequency` | `VARCHAR(100)` | Not null |
+| `duration` | `VARCHAR(100)` | Not null |
+| `instructions` | `TEXT` | Nullable |
+| `created_at` | `DATETIME` | Not null |
+| `updated_at` | `DATETIME` | Not null |
+
+Each prescription may contain multiple medication items. Each item has its own dosage, frequency, duration, and instructions.
+
+### Clinical Integrity and Access Rules
+
+- A consultation must reference an existing appointment and its responsible doctor.
+- The consultation doctor must match the appointment doctor.
+- A consultation end timestamp must be later than its start timestamp.
+- Consultation duration must be calculated from the recorded timestamps.
+- Consultation finalization, appointment completion, and appointment-history recording must be handled consistently.
+- The application must prevent a doctor from starting multiple consultations simultaneously.
+- Only authorized users may create or modify clinical records.
+- Administrative clinical access is read-only when authorized.
+- Account or doctor deactivation must not automatically delete clinical records.
+- Relevant clinical modifications must be auditable without unnecessarily duplicating sensitive medical information.
+- The exact policy for consultations already in progress when a doctor becomes inactive must be approved before implementation.
+
+
+
+
+
+
+
+
+
+
+
+## Notifications, WhatsApp, and Audit Entities
+
+### `notification_preferences`
+
+| Column | MySQL Type | Constraints |
+|---|---|---|
+| `id` | `INT UNSIGNED` | Primary key, auto-increment |
+| `user_id` | `INT UNSIGNED` | Not null, foreign key to `users.id` |
+| `channel` | `ENUM('Email', 'SMS', 'WhatsApp')` | Not null |
+| `event_type` | `VARCHAR(40)` | Not null |
+| `is_enabled` | `BOOLEAN` | Not null, default `TRUE` |
+| `created_at` | `DATETIME` | Not null |
+| `updated_at` | `DATETIME` | Not null |
+
+A unique composite constraint must be defined on `(user_id, channel, event_type)`.
+
+### `notifications`
+
+| Column | MySQL Type | Constraints |
+|---|---|---|
+| `id` | `INT UNSIGNED` | Primary key, auto-increment |
+| `user_id` | `INT UNSIGNED` | Not null, foreign key to `users.id` |
+| `appointment_id` | `INT UNSIGNED` | Nullable, foreign key to `appointments.id` |
+| `channel` | `ENUM('Email', 'SMS', 'WhatsApp')` | Not null |
+| `event_type` | `VARCHAR(40)` | Not null |
+| `status` | `ENUM('Pending', 'Processing', 'Sent', 'Failed', 'Cancelled')` | Not null |
+| `scheduled_at` | `DATETIME` | Not null, UTC convention |
+| `sent_at` | `DATETIME` | Nullable, UTC convention |
+| `attempt_count` | `INT UNSIGNED` | Not null, default `0` |
+| `provider_message_id` | `VARCHAR(255)` | Nullable |
+| `last_error` | `VARCHAR(500)` | Nullable |
+| `created_at` | `DATETIME` | Not null |
+| `updated_at` | `DATETIME` | Not null |
+
+Notification delivery must support controlled retries and idempotency. Provider acceptance and confirmed delivery must be represented accurately according to the channel's available status information.
+
+### `whatsapp_verifications`
+
+| Column | MySQL Type | Constraints |
+|---|---|---|
+| `id` | `INT UNSIGNED` | Primary key, auto-increment |
+| `patient_id` | `INT UNSIGNED` | Not null, foreign key to `patients.id` |
+| `code_hash` | `VARCHAR(255)` | Not null |
+| `expires_at` | `DATETIME` | Not null, UTC convention |
+| `attempt_count` | `INT UNSIGNED` | Not null, default `0` |
+| `verified_at` | `DATETIME` | Nullable, UTC convention |
+| `invalidated_at` | `DATETIME` | Nullable, UTC convention |
+| `created_at` | `DATETIME` | Not null |
+
+Verification codes must expire, have attempt limits, and be protected against brute-force attempts. The code must not be stored in plaintext. Verification messages must be sent only to the previously registered and verified WhatsApp number.
+
+### `whatsapp_conversations`
+
+| Column | MySQL Type | Constraints |
+|---|---|---|
+| `id` | `INT UNSIGNED` | Primary key, auto-increment |
+| `patient_id` | `INT UNSIGNED` | Nullable, foreign key to `patients.id` |
+| `provider_conversation_id` | `VARCHAR(255)` | Nullable |
+| `status` | `ENUM('Active', 'Completed', 'Expired', 'Blocked')` | Not null |
+| `started_at` | `DATETIME` | Not null, UTC convention |
+| `last_activity_at` | `DATETIME` | Not null, UTC convention |
+| `ended_at` | `DATETIME` | Nullable, UTC convention |
+| `created_at` | `DATETIME` | Not null |
+| `updated_at` | `DATETIME` | Not null |
+
+Conversations may begin without an identified patient. A patient association may be established only after the required identity verification succeeds.
+
+### `whatsapp_messages`
+
+| Column | MySQL Type | Constraints |
+|---|---|---|
+| `id` | `INT UNSIGNED` | Primary key, auto-increment |
+| `conversation_id` | `INT UNSIGNED` | Not null, foreign key to `whatsapp_conversations.id` |
+| `provider_message_id` | `VARCHAR(255)` | Nullable |
+| `direction` | `ENUM('Inbound', 'Outbound')` | Not null |
+| `message_type` | `VARCHAR(30)` | Not null |
+| `content` | `TEXT` | Nullable, temporary |
+| `processing_status` | `ENUM('Received', 'Processing', 'Processed', 'Failed')` | Not null |
+| `delivery_status` | `VARCHAR(30)` | Nullable |
+| `received_at` | `DATETIME` | Nullable, UTC convention |
+| `processed_at` | `DATETIME` | Nullable, UTC convention |
+| `content_expires_at` | `DATETIME` | Nullable, UTC convention |
+| `created_at` | `DATETIME` | Not null |
+
+The initial retention policy is 30 days for message content and 90 days for technical metadata, subject to legal and privacy review before production deployment.
+
+Message content must be deleted or anonymized after its retention period. A scheduled cleanup process must enforce this policy. Message metadata must be retained only as long as necessary for processing, delivery traceability, and troubleshooting.
+
+Provider message identifiers must be unique within their documented uniqueness scope when present. Incoming messages must be processed idempotently to prevent duplicate operations.
+
+### `whatsapp_appointment_requests`
+
+| Column | MySQL Type | Constraints |
+|---|---|---|
+| `id` | `INT UNSIGNED` | Primary key, auto-increment |
+| `patient_id` | `INT UNSIGNED` | Not null for a valid appointment request, foreign key to `patients.id` |
+| `conversation_id` | `INT UNSIGNED` | Not null, foreign key to `whatsapp_conversations.id` |
+| `requested_specialty_id` | `INT UNSIGNED` | Nullable, foreign key to `specialties.id` |
+| `requested_doctor_id` | `INT UNSIGNED` | Nullable, foreign key to `doctors.id` |
+| `requested_start_at` | `DATETIME` | Nullable, UTC convention |
+| `appointment_id` | `INT UNSIGNED` | Nullable, foreign key to `appointments.id` |
+| `status` | `ENUM('Pending', 'Confirmed', 'Rejected', 'Cancelled', 'Expired')` | Not null |
+| `created_at` | `DATETIME` | Not null, UTC convention |
+| `updated_at` | `DATETIME` | Not null, UTC convention |
+
+A WhatsApp appointment request is not a confirmed appointment. Identity verification, authorization, doctor availability, advance booking, and appointment integrity rules must be validated before confirmation.
+
+Appointment creation and request confirmation must be handled consistently. Repeated provider events must not create duplicate appointments.
+
+### `audit_logs`
+
+| Column | MySQL Type | Constraints |
+|---|---|---|
+| `id` | `INT UNSIGNED` | Primary key, auto-increment |
+| `actor_user_id` | `INT UNSIGNED` | Nullable, foreign key to `users.id` |
+| `actor_snapshot` | `VARCHAR(100)` | Nullable |
+| `action` | `VARCHAR(60)` | Not null |
+| `target_type` | `VARCHAR(60)` | Not null |
+| `target_id` | `VARCHAR(100)` | Nullable |
+| `target_description` | `VARCHAR(255)` | Nullable |
+| `changes` | `JSON` | Nullable |
+| `reason` | `VARCHAR(500)` | Nullable |
+| `result` | `ENUM('Success', 'Failure')` | Not null |
+| `occurred_at` | `DATETIME` | Not null, UTC convention |
+
+Audit records must identify relevant administrative, automated, and security actions. Automated actions must not be falsely attributed to human users.
+
+Audit logs must be protected from ordinary modification and deletion. Passwords, verification codes, access tokens, and unnecessary clinical data must not be included in audit records.
+
+### Cross-Entity Rules
+
+- Notification preferences must not override authorization or mandatory security communications.
+- Notifications must be checked against current appointment status before sending.
+- WhatsApp conversations and messages must not be the authoritative source of appointment or clinical history.
+- Appointment requests must be validated by the backend before an appointment is created.
+- Message retention and appointment-history retention must remain separate policies.
+- Audit retention must be defined independently according to operational, security, privacy, and applicable legal requirements.
+
+
+
+
+
+
+
+
+## Model Consistency and Integrity Rules
+
+### Notification Recipients
+
+The `notifications` entity must support recipients with and without web accounts.
+
+The following columns are proposed:
+
+- `user_id`: nullable foreign key to `users.id`.
+- `patient_id`: nullable foreign key to `patients.id`.
+- `appointment_id`: nullable foreign key to `appointments.id`.
+- `recipient_address`: destination required by the selected delivery channel.
+- `channel`: `Email`, `SMS`, or `WhatsApp`.
+- `event_type`: notification event identifier.
+- `status`: delivery workflow status.
+
+A notification must have a valid recipient and a valid destination for its delivery channel. The backend must validate the recipient, authorization, and destination before sending. Patients without web accounts must be able to receive authorized WhatsApp communications.
+
+Recipient destinations must be protected and retained only as long as necessary. Unverified destinations must not be used for operations that require identity verification.
+
+### Appointment Source
+
+The `appointments` entity must include:
+
+| Column | MySQL Type | Constraints |
+|---|---|---|
+| `source` | `ENUM('Web', 'WhatsApp', 'Admin')` | Not null |
+
+The source identifies the channel through which the appointment was created. It does not replace the actor information recorded in the audit log.
+
+### WhatsApp Idempotency
+
+Incoming WhatsApp provider events must be processed idempotently. The system must use the provider's event or message identifier within its documented uniqueness scope to detect duplicate deliveries.
+
+Appointment creation, request confirmation, and relevant history recording must be performed consistently. Reprocessing the same provider event must not create duplicate appointments or repeat an already completed business operation.
+
+### Role and Profile Consistency
+
+- Patient profiles associated with web accounts must reference accounts with the `Patient` role.
+- Doctor profiles must reference accounts with the `Doctor` role.
+- Administrator accounts do not require patient or doctor profiles.
+- Role changes must not leave incompatible profile associations.
+- Account deactivation must not automatically delete profiles, appointments, consultations, clinical records, or audit history.
+
+The backend must enforce role and profile compatibility. Database constraints should reinforce these rules where technically feasible.
+
+### Auxiliary Entities
+
+- `emergency_contacts`: stores multiple emergency contacts for a patient.
+- `password_reset_tokens`: stores protected password-reset token representations, expiration timestamps, and usage status.
+- `whatsapp_verifications`: stores protected, temporary identity-verification records.
+- `audit_logs`: records relevant administrative, automated, and security actions.
+
+All auxiliary entities must follow the system's integrity, access-control, and retention policies.
+
+
+
+
+
+
+
+
+
+
+## Functional Requirements Traceability Matrix
+
+| Functional Requirements | Functional Area | Supporting Entities and Rules |
+|---|---|---|
+| FR-001–008 | Authentication, roles, authorization, and password recovery | `users`, `roles`, `password_reset_tokens`; backend authentication and authorization rules |
+| FR-009–018 | Patient registration and patient profiles with or without web accounts | `patients`, `users`, `roles`; identity and document validation |
+| FR-019–022 | Patient profile, medical information, emergency contacts, and notification preferences | `patients`, `emergency_contacts`, `notification_preferences` |
+| FR-023–024 | Patient dashboard and clinical history | `appointments`, `consultations`, `diagnoses`, `prescriptions`, `prescription_items` |
+| FR-025–037 | Appointment discovery, booking, cancellation, rescheduling, and availability | `appointments`, `appointment_statuses`, `appointment_history`, `specialties`, `doctor_availability`, `doctor_schedule_exceptions`; transactional concurrency controls |
+| FR-038–050 | Doctor workflow, consultation management, metrics, and clinical records | `doctors`, `consultations`, `diagnoses`, `prescriptions`, `prescription_items`, `appointments` |
+| FR-051–062 | Administration, doctor and specialty management, auditability, and reporting | `users`, `roles`, `patients`, `doctors`, `specialties`, `appointments`, `audit_logs`; administrative business rules |
+| FR-063–067 | Notifications, reminders, preferences, delivery tracking, and retries | `notifications`, `notification_preferences`, `appointments`; idempotent delivery processing |
+| FR-068–073 | Automated WhatsApp bot, identity verification, and appointment requests | `whatsapp_conversations`, `whatsapp_messages`, `whatsapp_verifications`, `whatsapp_appointment_requests`, `patients`, `appointments` |
+| FR-074–076 | Data integrity, audit trail, and historical record preservation | `audit_logs`, `appointment_history`; retention and integrity policies |
+| FR-077–081 | Backend validation, security, privacy, and recovery | `users`, `password_reset_tokens`, `whatsapp_verifications`, `audit_logs`; backend security controls |
+| FR-082–085 | Spanish interface, responsive design, validation feedback, and accessibility | Frontend design and validation rules; no additional database entity is inherently required |
+
+This matrix provides a preliminary mapping between functional requirements and the proposed data model. Each individual requirement must be verified against the complete functional requirements specification before the database-design issue is considered complete.
+
+### Additional Model Review Decisions
+
+1. **Vital signs:** retain the `consultations.vital_signs` JSON field initially, with a documented schema, supported measurements, units, and validation rules. Reconsider a dedicated measurement entity if detailed historical queries or independent measurement records become necessary.
+2. **External event idempotency:** record a provider event or operation identifier within its documented uniqueness scope to prevent duplicate processing. Idempotency does not replace authentication or authorization.
+3. **Doctor metrics:** calculate active patients as unique patients with at least one completed consultation during the preceding rolling 12-month period.
+4. **Schedule changes:** identify only future appointments made incompatible by the change, preserve unaffected appointments, and record the actor, reason, timestamp, and affected appointments.
+5. **Pending policy decisions:** retention and anonymization, editable profile fields, report catalogue, and handling of in-progress consultations must be explicitly resolved or documented as pending before implementation.
+
+
+
+
+
+
+
 ### Patient Document Type
 
 The patient registration form must provide a selection control with exactly two options:
