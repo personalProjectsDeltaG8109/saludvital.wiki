@@ -63,30 +63,25 @@ A patient record may exist without a web account. When `user_id` is not null, it
 | `created_at` | `DATETIME` | Not null |
 | `updated_at` | `DATETIME` | Not null |
 
-**Required constraint:** `UNIQUE (id, specialty_id)`, to support the composite foreign key from `appointments(doctor_id, specialty_id)`.
+
 
 The `user_id` column must remain unique so that one user account cannot be associated with multiple doctor profiles.
 
 ### Doctor-Specialty Referential Integrity
 
+### Doctor-Specialty Referential Integrity
 
+The `doctors.specialty_id` field identifies the doctor's current primary specialty. A doctor may change their primary specialty without losing or invalidating existing appointments or clinical records.
 
-The `appointments` entity must define a composite foreign key on `(doctor_id, specialty_id)` referencing `doctors(id, specialty_id)`.
+The `appointments` entity must reference `doctors.id` and `specialties.id` through separate foreign keys. **Do not define a composite foreign key from `appointments(doctor_id, specialty_id)` to `doctors(id, specialty_id)`.**
 
-This constraint ensures that an appointment cannot reference a specialty that is not assigned as the doctor's primary specialty. The backend must also verify that the specialty is active when creating a new appointment.
+The `appointments.specialty_id` field records the specialty selected when the appointment was created. This value must remain unchanged when the doctor's current primary specialty changes.
 
-If multiple specialties per doctor are introduced in the future, replace the single-primary-specialty design with a dedicated doctor-specialty association entity.
+When creating a new appointment, the backend must validate that the selected specialty is active and compatible with the doctor's current professional configuration. This validation applies to new bookings and must not invalidate historical appointments.
 
-### Integrity Rules
+Changing a doctor's primary specialty must not automatically modify, cancel, or delete existing appointments, consultations, diagnoses, prescriptions, or appointment history. Any changes to future appointments must follow an explicit business workflow and must preserve historical records.
 
-- Email addresses must be normalized consistently before uniqueness validation.
-- Patient identity uniqueness is enforced by document type and document number.
-- Phone numbers and document numbers are stored as strings to preserve leading zeros.
-- A user account may be associated with at most one patient profile.
-- Each doctor profile must be associated with exactly one user account.
-- Role-to-profile compatibility must be validated by the backend.
-- Sensitive profile data must be accessible only to authorized users.
-- Account deactivation must not automatically delete patient records, doctor profiles, clinical records, or audit history.
+If doctors are allowed to have multiple specialties in the future, introduce a dedicated doctor-specialty association entity with the appropriate rules for current and historical assignments.
 
 
 ## Specialties and Doctor Availability
@@ -197,26 +192,14 @@ The application must validate allowed state transitions. A cancelled appointment
 | `source` | `ENUM('Web', 'WhatsApp', 'Admin')` | Not null |
 | `created_at` | `DATETIME` | Not null, UTC convention |
 | `updated_at` | `DATETIME` | Not null, UTC convention |
+**Doctor and Specialty Integrity Rules**
 
-**Required composite foreign key:** `(doctor_id, specialty_id)` references `doctors(id, specialty_id)`.
-
-The composite foreign key must be implemented in addition to the individual foreign-key relationships where appropriate. All referenced columns must have compatible types and signedness.
-
-**Integrity and business rules**
-
-- Every appointment must reference an existing patient, doctor, specialty, and status.
-- `end_at` must be later than `start_at`. Standard appointments must last 30 minutes.
-- The selected specialty is retained as a historical snapshot of the appointment's specialty, even if the specialty is later deactivated.
-- New bookings must satisfy the five-hour minimum advance requirement, the doctor's effective availability, the general business-hours policy, and all authorization rules.
-- Patient cancellation and rescheduling must comply with the 24-hour rule. Patient-initiated rescheduling must preserve the assigned doctor.
-- The backend must prevent overlapping active appointments for the same doctor. Concurrent booking attempts must be serialized or otherwise protected by a reliable transactional strategy.
-- A cancelled appointment must remain in the database for historical traceability.
-- Appointment creation, cancellation, rescheduling, and status changes must record the corresponding event in `appointment_history` within the same transaction.
-- The `source` field identifies the channel through which the appointment was created; it does not replace authentication, authorization, or audit records.
-- Foreign-key deletion rules must preserve appointment history and clinical integrity.
-
-The application must validate that the appointment's specialty is compatible with the assigned doctor's configured specialty. Cross-table rules that cannot be enforced by a simple foreign key must be validated by the backend and, where appropriate, transactional database logic.
-
+- Every appointment must reference an existing doctor and an existing specialty through separate foreign keys.
+- `appointments.specialty_id` records the specialty selected when the appointment was created.
+- Historical appointment specialties must not be required to match the doctor's current primary specialty.
+- New appointments must validate that the selected specialty is active and compatible with the doctor's current professional configuration.
+- Changing a doctor's primary specialty must not alter existing appointment or clinical records.
+- Historical appointments and clinical records must remain accessible according to the applicable authorization and retention policies.
 ### `appointment_history`
 
 | Column | MySQL Type | Constraints |
@@ -641,15 +624,17 @@ Concurrent booking and rescheduling scenarios must be covered by automated integ
 
 ### 2. Doctor and Specialty Consistency
 
-The initial model supports one primary specialty per doctor.
+The initial model supports one current primary specialty per doctor.
 
-The `doctors` entity must enforce a unique composite key on `(id, specialty_id)`. The `appointments` entity must enforce a composite foreign key from `(doctor_id, specialty_id)` to `(doctors.id, doctors.specialty_id)`.
+The `doctors.specialty_id` field identifies the doctor's current primary specialty. The `appointments.doctor_id` and `appointments.specialty_id` fields must reference `doctors.id` and `specialties.id` through separate foreign keys.
 
-This prevents an appointment from combining a doctor with a specialty that does not belong to that doctor.
+A composite foreign key linking `appointments(doctor_id, specialty_id)` to `doctors(id, specialty_id)` must not be created because it would couple historical appointments to the doctor's current specialty.
 
-The backend must also validate that the specialty is active when creating a new appointment. Deactivating a specialty must not invalidate historical appointments.
+The appointment's `specialty_id` is a historical record of the specialty selected at booking time. It must remain unchanged if the doctor changes their primary specialty.
 
-If doctors are allowed to have multiple specialties in a future version, the model must be revised to use a doctor-specialty association entity.
+A specialty change must not delete, rewrite, or invalidate historical appointments, consultations, diagnoses, prescriptions, or appointment history. The backend must validate specialty compatibility for new bookings. Any required changes to future appointments must be handled through an explicit, audited business workflow.
+
+Deactivating a specialty must prevent new bookings under that specialty while preserving existing historical records. Specialty records referenced by appointments must not be physically deleted without an approved preservation or anonymization process.
 
 ### 3. Notifications for Patients With and Without Web Accounts
 
@@ -831,10 +816,10 @@ All foreign keys must define an explicit deletion policy. The application must n
 | `doctor_schedule_exceptions.doctor_id` → `doctors.id` | `RESTRICT` | Preserve schedule-exception history. |
 | `doctor_schedule_exceptions.created_by` → `users.id` | `SET NULL` | Preserve the exception if its originating user reference is removed; retain an actor snapshot where required. |
 | `appointments.patient_id` → `patients.id` | `RESTRICT` | Preserve appointment history. |
-| `appointments.doctor_id` → `doctors.id` | `RESTRICT` | Preserve the historical doctor relationship. |
-| `appointments.specialty_id` → `specialties.id` | `RESTRICT` | Preserve the specialty recorded for the appointment. |
+| `appointments.doctor_id` → `doctors.id` | `RESTRICT` | Preserve the historical doctor relationship and prevent deletion of a doctor referenced by appointments. |
+| `appointments.specialty_id` → `specialties.id` | `RESTRICT` | Preserve the specialty recorded for the appointment and prevent deletion of a specialty referenced by historical appointments. |
 | `appointments.status_id` → `appointment_statuses.id` | `RESTRICT` | Prevent deleting a status referenced by existing appointments. |
-| `appointments (doctor_id, specialty_id)` → `doctors (id, specialty_id)` | `RESTRICT` | Ensure the appointment specialty matches the doctor's specialty, if this composite foreign key is used. |
+
 | `appointment_history.appointment_id` → `appointments.id` | `RESTRICT` | Appointment history must remain available while its appointment is retained. |
 | `appointment_history.actor_user_id` → `users.id` | `SET NULL` | Preserve the event and actor snapshot without requiring the user record to remain. |
 | `consultations.appointment_id` → `appointments.id` | `RESTRICT` | Preserve the clinical encounter associated with the appointment. |
