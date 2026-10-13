@@ -150,7 +150,7 @@ An `Unavailable` exception blocks appointments during its interval. An `Addition
 
 
 
-## Appointment Management and History
+## Appointment Management and Clinical Records
 
 ### `appointment_statuses`
 
@@ -162,7 +162,9 @@ An `Unavailable` exception blocks appointments during its interval. An `Addition
 | `created_at` | `DATETIME` | Not null |
 | `updated_at` | `DATETIME` | Not null |
 
-The initial appointment statuses are `Pending`, `In Progress`, `Completed`, and `Cancelled`.
+Initial status values are `Pending`, `In Progress`, `Completed`, and `Cancelled`. These values must be initialized consistently across environments.
+
+The application must validate allowed state transitions. A cancelled appointment must not be treated as an active booking, and a completed appointment must retain its clinical and historical records.
 
 ### `appointments`
 
@@ -176,10 +178,24 @@ The initial appointment statuses are `Pending`, `In Progress`, `Completed`, and 
 | `start_at` | `DATETIME` | Not null, UTC convention |
 | `end_at` | `DATETIME` | Not null, UTC convention |
 | `reason` | `VARCHAR(500)` | Nullable |
-| `created_at` | `DATETIME` | Not null |
-| `updated_at` | `DATETIME` | Not null |
+| `source` | `ENUM('Web', 'WhatsApp', 'Admin')` | Not null |
+| `created_at` | `DATETIME` | Not null, UTC convention |
+| `updated_at` | `DATETIME` | Not null, UTC convention |
 
-The specialty reference preserves the specialty selected when the appointment was created.
+**Integrity and business rules**
+
+- Every appointment must reference an existing patient, doctor, specialty, and status.
+- `end_at` must be later than `start_at`. Standard appointments must last 30 minutes.
+- The selected specialty is retained as a historical snapshot of the appointment's specialty, even if the specialty is later deactivated.
+- New bookings must satisfy the five-hour minimum advance requirement, the doctor's effective availability, the general business-hours policy, and all authorization rules.
+- Patient cancellation and rescheduling must comply with the 24-hour rule. Patient-initiated rescheduling must preserve the assigned doctor.
+- The backend must prevent overlapping active appointments for the same doctor. Concurrent booking attempts must be serialized or otherwise protected by a reliable transactional strategy.
+- A cancelled appointment must remain in the database for historical traceability.
+- Appointment creation, cancellation, rescheduling, and status changes must record the corresponding event in `appointment_history` within the same transaction.
+- The `source` field identifies the channel through which the appointment was created; it does not replace authentication, authorization, or audit records.
+- Foreign-key deletion rules must preserve appointment history and clinical integrity.
+
+The application must validate that the appointment's specialty is compatible with the assigned doctor's configured specialty. Cross-table rules that cannot be enforced by a simple foreign key must be validated by the backend and, where appropriate, transactional database logic.
 
 ### `appointment_history`
 
@@ -188,49 +204,18 @@ The specialty reference preserves the specialty selected when the appointment wa
 | `id` | `INT UNSIGNED` | Primary key, auto-increment |
 | `appointment_id` | `INT UNSIGNED` | Not null, foreign key to `appointments.id` |
 | `actor_user_id` | `INT UNSIGNED` | Nullable, foreign key to `users.id` |
-| `event_type` | `VARCHAR(40)` | Not null |
+| `actor_snapshot` | `VARCHAR(100)` | Not null |
+| `event_type` | `VARCHAR(50)` | Not null |
 | `previous_values` | `JSON` | Nullable |
 | `new_values` | `JSON` | Nullable |
 | `reason` | `VARCHAR(500)` | Nullable |
 | `occurred_at` | `DATETIME` | Not null, UTC convention |
 
-A null `actor_user_id` may represent an automated system action. Automated events must be identifiable without falsely attributing them to a human user.
+`appointment_history` records the lifecycle of an appointment, including creation, cancellation, rescheduling, and status changes.
 
-### Appointment Integrity and Concurrency Rules
+`actor_user_id` may be null for automated actions that do not originate from a user account. `actor_snapshot` must identify the responsible actor or process, such as `SystemScheduler` or `WhatsAppBot`, without falsely attributing an automated action to a person.
 
-- Appointment end timestamps must be later than start timestamps.
-- Standard appointments last 30 minutes.
-- Appointments must comply with the general business-hours window, the doctor's effective availability, and schedule exceptions.
-- Booking requests must satisfy the five-hour minimum advance requirement.
-- Patient cancellation and rescheduling must satisfy the 24-hour minimum notice requirement.
-- Patient rescheduling must preserve the same doctor and revalidate the new slot.
-- Overlapping active appointments for the same doctor must be prevented, including concurrent booking attempts.
-- Availability checks and appointment creation or rescheduling must use appropriate transactions and concurrency controls.
-- Appointment changes and their corresponding history events must be recorded atomically.
-- Appointment history must not be editable or deletable through ordinary application operations.
-- Historical appointment and clinical records must be preserved when users, doctors, or specialties are deactivated.
-
-### Appointment Status Transitions
-
-- `Pending` may transition to `In Progress` when the doctor starts the consultation.
-- `In Progress` may transition to `Completed` when the consultation is finalized.
-- `Pending` may transition to `Cancelled` following an authorized cancellation.
-- A pending appointment may remain `Pending` when rescheduled; the change must be recorded in appointment history.
-- Cancelled appointments must not be reactivated through a direct status update. A new booking is required.
-- Rules for appointments or consultations already in progress when a doctor becomes inactive or a schedule changes must be explicitly defined before implementation.
-
-
-
-
-
-
-
-
-
-
-
-
-## Clinical Records
+History entries must be created transactionally with the corresponding appointment change. Ordinary application operations must not update or delete existing history entries. The schema must not store passwords, access tokens, verification codes, or unnecessary clinical information in history snapshots.
 
 ### `consultations`
 
@@ -240,18 +225,27 @@ A null `actor_user_id` may represent an automated system action. Automated event
 | `appointment_id` | `INT UNSIGNED` | Not null, unique foreign key to `appointments.id` |
 | `doctor_id` | `INT UNSIGNED` | Not null, foreign key to `doctors.id` |
 | `started_at` | `DATETIME` | Not null, UTC convention |
-| `ended_at` | `DATETIME` | Nullable until completion, UTC convention |
-| `duration_seconds` | `INT UNSIGNED` | Nullable until completion |
+| `ended_at` | `DATETIME` | Nullable, UTC convention |
+| `duration_seconds` | `INT UNSIGNED` | Nullable |
 | `symptoms` | `TEXT` | Nullable |
 | `patient_feeling` | `TEXT` | Nullable |
 | `vital_signs` | `JSON` | Nullable |
 | `clinical_notes` | `TEXT` | Nullable |
-| `created_at` | `DATETIME` | Not null |
-| `updated_at` | `DATETIME` | Not null |
+| `created_at` | `DATETIME` | Not null, UTC convention |
+| `updated_at` | `DATETIME` | Not null, UTC convention |
 
-Each appointment may have at most one consultation. The responsible doctor must match the doctor assigned to the appointment.
+Each appointment may have at most one consultation. A consultation must reference the doctor assigned to its appointment.
 
-When a consultation is finalized, the application must record the end timestamp, calculate the duration in seconds, update the appointment status, and record the relevant appointment-history event consistently.
+**Clinical integrity rules**
+
+- A consultation may be created only for an eligible appointment and must follow the permitted appointment state transitions.
+- The application must validate that `consultations.doctor_id` matches `appointments.doctor_id`.
+- `ended_at` and `duration_seconds` remain null while the consultation is in progress. When completed, the end timestamp must be later than the start timestamp.
+- The duration must be calculated from the recorded timestamps rather than independently entered as an unrelated value.
+- Completing a consultation and updating the appointment status to `Completed` must preserve transactional consistency and create the corresponding appointment history entry.
+- The system must prevent a doctor from having more than one active consultation at the same time, using transactional concurrency control.
+- Access to symptoms, vital signs, clinical notes, diagnoses, and prescriptions must be restricted to authorized users.
+- `vital_signs` must follow a documented JSON structure with defined measurement names, units, and validation rules. A separate measurement table may be introduced later if individual measurements require independent history, queries, or reporting.
 
 ### `diagnoses`
 
@@ -260,12 +254,11 @@ When a consultation is finalized, the application must record the end timestamp,
 | `id` | `INT UNSIGNED` | Primary key, auto-increment |
 | `consultation_id` | `INT UNSIGNED` | Not null, foreign key to `consultations.id` |
 | `diagnosis` | `TEXT` | Not null |
-| `treatment` | `TEXT` | Nullable |
 | `notes` | `TEXT` | Nullable |
-| `created_at` | `DATETIME` | Not null |
-| `updated_at` | `DATETIME` | Not null |
+| `created_at` | `DATETIME` | Not null, UTC convention |
+| `updated_at` | `DATETIME` | Not null, UTC convention |
 
-A consultation may contain multiple diagnoses. Each diagnosis is associated with its consultation, allowing the patient and responsible doctor to be identified through the related records.
+A consultation may have multiple diagnoses. Each diagnosis must belong to an existing consultation. Access and changes must follow the clinical-record authorization and audit policies.
 
 ### `prescriptions`
 
@@ -275,10 +268,10 @@ A consultation may contain multiple diagnoses. Each diagnosis is associated with
 | `consultation_id` | `INT UNSIGNED` | Not null, foreign key to `consultations.id` |
 | `issued_at` | `DATETIME` | Not null, UTC convention |
 | `notes` | `TEXT` | Nullable |
-| `created_at` | `DATETIME` | Not null |
-| `updated_at` | `DATETIME` | Not null |
+| `created_at` | `DATETIME` | Not null, UTC convention |
+| `updated_at` | `DATETIME` | Not null, UTC convention |
 
-A consultation may have multiple prescriptions unless a later approved business rule restricts this relationship.
+A consultation may have multiple prescriptions. Each prescription must belong to one consultation and may contain multiple prescription items. Prescriptions must remain associated with the consultation that produced them.
 
 ### `prescription_items`
 
@@ -291,25 +284,24 @@ A consultation may have multiple prescriptions unless a later approved business 
 | `frequency` | `VARCHAR(100)` | Not null |
 | `duration` | `VARCHAR(100)` | Not null |
 | `instructions` | `TEXT` | Nullable |
-| `created_at` | `DATETIME` | Not null |
-| `updated_at` | `DATETIME` | Not null |
+| `created_at` | `DATETIME` | Not null, UTC convention |
+| `updated_at` | `DATETIME` | Not null, UTC convention |
 
-Each prescription may contain multiple medication items. Each item has its own dosage, frequency, duration, and instructions.
+Each prescription item describes one medication entry. Medication instructions must be validated and displayed only to authorized users. The model must preserve the recorded prescription details as part of the clinical record.
 
-### Clinical Integrity and Access Rules
+### Relationships Summary
 
-- A consultation must reference an existing appointment and its responsible doctor.
-- The consultation doctor must match the appointment doctor.
-- A consultation end timestamp must be later than its start timestamp.
-- Consultation duration must be calculated from the recorded timestamps.
-- Consultation finalization, appointment completion, and appointment-history recording must be handled consistently.
-- The application must prevent a doctor from starting multiple consultations simultaneously.
-- Only authorized users may create or modify clinical records.
-- Administrative clinical access is read-only when authorized.
-- Account or doctor deactivation must not automatically delete clinical records.
-- Relevant clinical modifications must be auditable without unnecessarily duplicating sensitive medical information.
-- The exact policy for consultations already in progress when a doctor becomes inactive must be approved before implementation.
+- One patient may have many appointments.
+- One doctor may have many appointments.
+- One specialty may be referenced by many appointments.
+- One appointment status may be referenced by many appointments.
+- One appointment may have many history entries.
+- One appointment may have zero or one consultation.
+- One consultation may have many diagnoses.
+- One consultation may have many prescriptions.
+- One prescription may have many prescription items.
 
+All foreign-key deletion policies must be chosen explicitly. Clinical records and historical appointment records must not be removed through indiscriminate cascading deletes.
 
 
 
