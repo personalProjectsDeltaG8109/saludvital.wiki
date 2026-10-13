@@ -65,6 +65,8 @@ A patient record may exist without a web account. When `user_id` is not null, it
 
 ### Doctor-Specialty Referential Integrity
 
+The `doctors` entity must define a composite unique key on `(id, specialty_id)` to support referential integrity with appointments.
+
 The `doctors` entity must define a composite unique key on `(id, specialty_id)` to support the corresponding composite foreign key.
 
 The `appointments` entity must define a composite foreign key on `(doctor_id, specialty_id)` referencing `doctors(id, specialty_id)`.
@@ -193,6 +195,8 @@ The application must validate allowed state transitions. A cancelled appointment
 | `source` | `ENUM('Web', 'WhatsApp', 'Admin')` | Not null |
 | `created_at` | `DATETIME` | Not null, UTC convention |
 | `updated_at` | `DATETIME` | Not null, UTC convention |
+
+The `appointments` entity must define a composite foreign key on `(doctor_id, specialty_id)` referencing `doctors(id, specialty_id)`. This constraint ensures that an appointment cannot combine a doctor with a specialty that is not assigned as that doctor's primary specialty.
 
 **Integrity and business rules**
 
@@ -341,19 +345,19 @@ All foreign-key deletion policies must be chosen explicitly. Clinical records an
 
 ### `notifications`
 
-| Columna | Tipo MySQL | Restricciones |
+| Column | MySQL Type | Constraints |
 |---|---|---|
-| `patient_id` | `INT UNSIGNED` | No nulo, clave foránea a `patients.id` |
-| `appointment_id` | `INT UNSIGNED` | Puede ser nulo, clave foránea a `appointments.id` |
-| `channel` | `ENUM('Email', 'SMS', 'WhatsApp')` | No nulo |
-| `recipient_address` | `VARCHAR(255)` | No nulo |
-| `event_type` | `VARCHAR(50)` | No nulo |
-| `status` | `ENUM('Pending', 'Processing', 'Sent', 'Failed', 'Cancelled')` | No nulo, valor predeterminado `Pending` |
-| `scheduled_at` | `DATETIME` | No nulo, formato UTC |
-| `sent_at` | `DATETIME` | Puede ser nulo, formato UTC |
-| `attempt_count` | `INT UNSIGNED` | No nulo, valor predeterminado `0` |
-| `provider_message_id` | `VARCHAR(191)` | Puede ser nulo |
-| `last_error` | `TEXT` | Puede ser nulo, solo detalles técnicos saneados |
+| `id_paciente` | `UNSIGNED INT` | Not null, foreign key to `pacientes.id` |
+| `id_cita_cita` | `UNSIGNED INT` | Nullable, foreign key to `appointments.id` |
+| `canal` | `ENUM('Correo electrónico', 'SMS', 'WhatsApp')` | Not null |
+| `dirección_destinataria` | `VARCHAR(255)` | Not null |
+| `tipo_evento` | `VARCHAR(50)` | Not null |
+| `estado` | `ENUM('Pendiente', 'Procesando', 'Enviado', 'Error', 'Cancelado')` | Not null, default value `Pendiente` |
+| `programado_en` | `DATETIME` | Not null, UTC format |
+| `enviado_at` | `DATETIME` | Nullable, UTC format |
+| `recuento_intento` | `UNSIGNED INT` | Not null, default value `0` |
+| `proveedor_message_id` | `VARCHAR(191)` | Nullable |
+| `último_error` | `TEXT` | Nullable, sanitized technical details only |
 
 A notification may target a registered user or a patient without a web account. The recipient address must be captured when the notification is created so that later contact-detail changes do not silently redirect an already queued message.
 
@@ -475,7 +479,6 @@ Codes must expire, have a limited number of attempts, and be invalidated after s
 
 ### Relationships Summary
 
-- One user may have many notification preferences.
 - One patient may have many notification preferences.
 - One patient may receive many notifications, including without a web account.
 - One appointment may be associated with many notifications.
@@ -510,10 +513,6 @@ The following columns are proposed:
 - `event_type`: notification event identifier.
 - `status`: delivery workflow status.
 
-A notification must have a valid recipient and a valid destination for its delivery channel. The backend must validate the recipient, authorization, and destination before sending. Patients without web accounts must be able to receive authorized WhatsApp communications.
-
-Recipient destinations must be protected and retained only as long as necessary. Unverified destinations must not be used for operations that require identity verification.
-
 ### Appointment Source
 
 The `appointments` entity must include:
@@ -524,11 +523,7 @@ The `appointments` entity must include:
 
 The source identifies the channel through which the appointment was created. It does not replace the actor information recorded in the audit log.
 
-### WhatsApp Idempotency
 
-Incoming WhatsApp provider events must be processed idempotently. The system must use the provider's event or message identifier within its documented uniqueness scope to detect duplicate deliveries.
-
-Appointment creation, request confirmation, and relevant history recording must be performed consistently. Reprocessing the same provider event must not create duplicate appointments or repeat an already completed business operation.
 
 ### Role and Profile Consistency
 
@@ -591,33 +586,6 @@ This matrix provides a preliminary mapping between functional requirements and t
 
 
 
-### Patient Document Type
-
-The patient registration form must provide a selection control with exactly two options:
-
-- `CC`: Colombian citizenship identity card.
-- `CE`: Foreign resident identity card.
-
-The `patients.document_type` column will use `ENUM('CC', 'CE') NOT NULL`.
-
-The `patients.document_number` column will use `VARCHAR(15) NOT NULL`.
-
-A unique composite constraint must be defined on `(document_type, document_number)`. The backend must validate the allowed document types and document number format.
-
-### Account Deactivation and Data Retention
-
-User accounts must be deactivated rather than physically deleted when they have associated records that must be retained.
-
-The `users.is_active` field controls whether an account may authenticate. Deactivation must not automatically delete patient profiles, doctor profiles, appointments, consultations, clinical records, or audit logs.
-
-Foreign-key deletion rules must preserve historical and clinical integrity. Cascading deletion must not be applied indiscriminately to clinical or audit records.
-
-Personal data deletion or anonymization must follow the approved data-retention policy and applicable legal requirements. Deactivation alone does not authorize indefinite retention of every personal-data field.
-
-
-
-
-
 
 
 
@@ -661,85 +629,6 @@ Expired and used token records must be cleaned up according to the security and 
 
 
 
-
-## Final Integrity and Business Rule Decisions
-
-### Appointment Concurrency and Overlap Prevention
-
-The backend must prevent overlapping active appointments for the same doctor. Appointment intervals use the half-open interval convention `[start_at, end_at)`, allowing one appointment to begin exactly when another ends.
-
-A simple unique constraint on `(doctor_id, start_at)` is insufficient to prevent all overlaps. The implementation must use transactional concurrency control to serialize conflicting booking operations and validate availability before committing the appointment.
-
-Appointment creation, rescheduling, status updates, and corresponding history entries must be transactionally consistent.
-
-### Doctor and Specialty Consistency
-
-Each doctor has one primary specialty in the initial model. The application must ensure that an appointment's `doctor_id` and `specialty_id` refer to a compatible doctor-specialty combination.
-
-Where feasible, the database should enforce this using a composite unique key on `doctors(id, specialty_id)` and a composite foreign key from `appointments(doctor_id, specialty_id)`.
-
-Deactivating a specialty must not invalidate historical appointments.
-
-### Notification Preference Ownership
-
-Patient notification preferences belong to `patients`, regardless of whether the patient has a web account.
-
-The `notification_preferences` entity must use a non-null `patient_id` and a unique constraint on `(patient_id, channel, event_type)`. A patient's preferences must remain associated with the same patient profile when a web account is created or linked after identity verification.
-
-Notifications directed to patients must identify the patient and capture the intended recipient destination. If notifications are also sent directly to doctors or administrators, their recipient model must be defined explicitly rather than relying on ambiguous nullable foreign keys.
-
-### WhatsApp Idempotency
-
-Inbound provider messages must be deduplicated using the provider's documented uniqueness scope. `whatsapp_messages` must store sufficient provider and account scope information to enforce message identifier uniqueness when an identifier is available.
-
-Each WhatsApp appointment-request operation must have a stable, non-null idempotency key protected by a unique constraint. Retries of the same operation must reuse the same key and return or reuse the existing result.
-
-Message deduplication and appointment-operation idempotency are separate controls. Both must be enforced.
-
-### Automated Schedule Exceptions
-
-`doctor_schedule_exceptions.created_by` must be nullable to support automated actions. An `actor_snapshot` field must identify the human actor or automated process responsible for creating the exception.
-
-The system must record the reason and timestamp and identify future appointments affected by the schedule change. Only appointments made incompatible by the change may be cancelled.
-
-### Consultation Lifecycle
-
-The `consultations` entity must have an explicit lifecycle status: `InProgress`, `Completed`, or `Interrupted`.
-
-The consultation lifecycle is separate from the appointment lifecycle. Completing a consultation and completing its appointment must occur transactionally. An interrupted consultation must not automatically mark the appointment as completed.
-
-The initial model permits at most one consultation per appointment. Any future resumption policy must preserve the consultation's history and must not create duplicate consultations.
-
-### Clinical Data and Vital Signs
-
-The `consultations.vital_signs` JSON field will be retained in the initial model. Its schema must define supported measurements, numeric validation, units, and timestamps where applicable.
-
-Access to clinical notes, symptoms, vital signs, diagnoses, and prescriptions must be authorized and auditable. A separate vital-sign measurement entity may be introduced if independent historical queries or reporting become necessary.
-
-### Foreign-Key Deletion Policy
-
-Foreign-key deletion behavior must be explicitly defined for every relationship.
-
-- Appointment and clinical history must not be deleted through indiscriminate cascading deletes.
-- Audit records must remain traceable if a user account is deactivated or legitimately removed.
-- Where permitted by the approved retention policy, deleted actor accounts may leave `actor_user_id` null while preserving `actor_snapshot`.
-- Temporary messages and notifications may be cleaned up according to their retention policies without deleting appointment or clinical records.
-
-### Retention and Privacy Review
-
-The proposed 30-day WhatsApp content-retention period and 90-day technical metadata-retention period remain provisional until reviewed against applicable privacy, security, and record-retention requirements.
-
-Clinical records, appointments, audit logs, message content, and technical metadata must have separate documented retention rules.
-
-### Profile Changes and Identity Verification
-
-Patients may update permitted contact and address fields subject to application validation. Changes to identity-document fields require a controlled correction and identity-verification process.
-
-Clinical information must be editable only by authorized roles and according to documented clinical-record rules. Relevant changes must be recorded in the audit trail without logging credentials, verification codes, or unnecessary sensitive information.
-
-### Outstanding Implementation Requirements
-
-Before database implementation, the design must specify the required indexes, foreign-key deletion rules, unique constraints, transaction boundaries, and concurrency tests. Every functional requirement must be verified individually against the final model.
 
 
 
@@ -950,36 +839,37 @@ All foreign keys must define an explicit deletion policy. The application must n
 
 | Relationship | Deletion Policy | Reason |
 |---|---|---|
-| `users` → `roles` | `RESTRICT` | A role cannot be removed while users reference it. |
-| `patients` → `users` | `RESTRICT` | Prevent deleting a user while a patient profile references it. |
-| `doctors` → `users` | `RESTRICT` | Preserve the doctor profile and its historical relationships. |
-| `doctors` → `specialties` | `RESTRICT` | A specialty cannot be removed while doctors reference it. |
-| `doctor_availability` → `doctors` | `RESTRICT` | Preserve schedule records; deactivate or close their validity instead. |
-| `doctor_schedule_exceptions` → `doctors` | `RESTRICT` | Preserve schedule exception history. |
-| `doctor_schedule_exceptions` → `users` (`created_by`) | `SET NULL` | Preserve the exception if the originating user reference is removed; retain the actor snapshot. |
-| `appointments` → `patients` | `RESTRICT` | Preserve appointment history. |
-| `appointments` → `doctors` | `RESTRICT` | Preserve the historical doctor relationship. |
-| `appointments` → `specialties` | `RESTRICT` | Preserve the specialty recorded for the appointment. |
-| `appointments` → `appointment_statuses` | `RESTRICT` | Prevent removing a status that existing appointments use. |
-| `appointment_history` → `appointments` | `RESTRICT` | Appointment history must not disappear when an appointment is retained. |
-| `appointment_history` → `users` (`actor_user_id`) | `SET NULL` | Preserve the event and actor snapshot without requiring an active user record. |
-| `consultations` → `appointments` | `RESTRICT` | Preserve the clinical encounter associated with the appointment. |
-| `consultations` → `doctors` | `RESTRICT` | Preserve clinical authorship and accountability. |
-| `diagnoses` → `consultations` | `RESTRICT` | Prevent accidental deletion of clinical records. |
-| `prescriptions` → `consultations` | `RESTRICT` | Preserve prescriptions and their clinical context. |
-| `prescription_items` → `prescriptions` | `RESTRICT` | Prevent accidental loss of prescribed medication details. |
-| `notification_preferences` → `patients` | `RESTRICT` | Preferences belong to the patient profile; update or deactivate them according to the privacy policy. |
-| `notifications` → `patients` | `RESTRICT` | Preserve notification delivery records. |
-| `notifications` → `appointments` | `SET NULL` | Allow delivery records to remain if an appointment reference is legitimately removed. Appointment deletion remains restricted when historical records depend on it. |
-| `audit_logs` → `users` (`actor_user_id`) | `SET NULL` | Preserve the audit record and actor snapshot. |
-| `emergency_contacts` → `patients` | `RESTRICT` | Remove or anonymize contacts through an explicit application operation before removing a patient, if removal is legally permitted. |
-| `password_reset_tokens` → `users` | `CASCADE` | Reset tokens are temporary security records and must not outlive their account. |
-| `whatsapp_conversations` → `patients` | `SET NULL` | Preserve necessary conversation metadata if the patient association is legitimately removed, subject to retention rules. |
-| `whatsapp_messages` → `whatsapp_conversations` | `RESTRICT` | Apply explicit message-retention and cleanup rules before removing a conversation. |
-| `whatsapp_verifications` → `patients` | `CASCADE` | Verification records are temporary and must not outlive the patient record. |
-| `whatsapp_appointment_requests` → `patients` | `RESTRICT` | Preserve request history and prevent accidental loss of booking records. |
-| `whatsapp_appointment_requests` → `whatsapp_conversations` | `RESTRICT` | Preserve the conversation context for a retained request. |
-| `whatsapp_appointment_requests` → `appointments` | `SET NULL` | Preserve the request record if its linked appointment reference is legitimately removed. |
+| `users.role_id` → `roles.id` | `RESTRICT` | A role cannot be deleted while users reference it. |
+| `patients.user_id` → `users.id` | `RESTRICT` | Prevent deleting a user while a patient profile references it. |
+| `doctors.user_id` → `users.id` | `RESTRICT` | Preserve the doctor profile and its historical relationships. |
+| `doctors.specialty_id` → `specialties.id` | `RESTRICT` | A specialty cannot be deleted while doctors reference it. |
+| `doctor_availability.doctor_id` → `doctors.id` | `RESTRICT` | Preserve schedule records; deactivate them or close their validity period instead. |
+| `doctor_schedule_exceptions.doctor_id` → `doctors.id` | `RESTRICT` | Preserve schedule-exception history. |
+| `doctor_schedule_exceptions.created_by` → `users.id` | `SET NULL` | Preserve the exception if its originating user reference is removed; retain an actor snapshot where required. |
+| `appointments.patient_id` → `patients.id` | `RESTRICT` | Preserve appointment history. |
+| `appointments.doctor_id` → `doctors.id` | `RESTRICT` | Preserve the historical doctor relationship. |
+| `appointments.specialty_id` → `specialties.id` | `RESTRICT` | Preserve the specialty recorded for the appointment. |
+| `appointments.status_id` → `appointment_statuses.id` | `RESTRICT` | Prevent deleting a status referenced by existing appointments. |
+| `appointments (doctor_id, specialty_id)` → `doctors (id, specialty_id)` | `RESTRICT` | Ensure the appointment specialty matches the doctor's specialty, if this composite foreign key is used. |
+| `appointment_history.appointment_id` → `appointments.id` | `RESTRICT` | Appointment history must remain available while its appointment is retained. |
+| `appointment_history.actor_user_id` → `users.id` | `SET NULL` | Preserve the event and actor snapshot without requiring the user record to remain. |
+| `consultations.appointment_id` → `appointments.id` | `RESTRICT` | Preserve the clinical encounter associated with the appointment. |
+| `consultations.doctor_id` → `doctors.id` | `RESTRICT` | Preserve clinical authorship and accountability. |
+| `diagnoses.consultation_id` → `consultations.id` | `RESTRICT` | Prevent accidental deletion of clinical records. |
+| `prescriptions.consultation_id` → `consultations.id` | `RESTRICT` | Preserve prescriptions and their clinical context. |
+| `prescription_items.prescription_id` → `prescriptions.id` | `RESTRICT` | Prevent accidental loss of prescribed medication details. |
+| `notification_preferences.patient_id` → `patients.id` | `RESTRICT` | Preferences belong to the patient profile; update or deactivate them according to the privacy policy. |
+| `notifications.patient_id` → `patients.id` | `RESTRICT` | Preserve notification delivery records. |
+| `notifications.appointment_id` → `appointments.id` | `SET NULL` | Retain the notification record if its appointment reference is legitimately removed, subject to other dependencies. |
+| `audit_logs.actor_user_id` → `users.id` | `SET NULL` | Preserve the audit record and actor snapshot. |
+| `emergency_contacts.patient_id` → `patients.id` | `RESTRICT` | Require an explicit, legally permitted removal or anonymization workflow before removing a patient. |
+| `password_reset_tokens.user_id` → `users.id` | `CASCADE` | Reset tokens are temporary security records and must not outlive their account. |
+| `whatsapp_conversations.patient_id` → `patients.id` | `SET NULL` | Preserve necessary conversation metadata if the patient association is legitimately removed, subject to retention rules. |
+| `whatsapp_messages.conversation_id` → `whatsapp_conversations.id` | `RESTRICT` | Apply explicit message-retention and cleanup rules before removing a conversation. |
+| `whatsapp_verifications.patient_id` → `patients.id` | `CASCADE` | Verification records are temporary and must not outlive the patient record. |
+| `whatsapp_appointment_requests.patient_id` → `patients.id` | `RESTRICT` | Preserve request history and prevent accidental loss of booking records. |
+| `whatsapp_appointment_requests.conversation_id` → `whatsapp_conversations.id` | `RESTRICT` | Preserve the conversation context for a retained request. |
+| `whatsapp_appointment_requests.appointment_id` → `appointments.id` | `SET NULL` | Preserve the request if its linked appointment reference is legitimately removed. |
 
 ### 3. Deactivation and Historical Records
 
@@ -1107,4 +997,4 @@ SaludVital uses `America/Bogota` as its business time zone.
 - Standard appointments last 30 minutes. The latest standard appointment start time is 18:30 when the appointment must finish by 19:00.
 - Database and application time-zone settings must be configured consistently to prevent unintended conversions.
 
-MySQL `DATETIME` does not store time-zone information. Therefore, the application and database integration must enforce the documented UTC convention.
+MySQL `DATETIME` does not store time-zone information. The application must enforce the documented UTC storage convention and explicitly convert timestamps to and from `America/Bogota` when validating and displaying local appointment times.
