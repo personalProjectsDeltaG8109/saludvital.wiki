@@ -624,6 +624,51 @@ Personal data deletion or anonymization must follow the approved data-retention 
 
 
 
+
+### `emergency_contacts`
+
+| Column | MySQL Type | Constraints |
+|---|---|---|
+| `id` | `INT UNSIGNED` | Primary key, auto-increment |
+| `patient_id` | `INT UNSIGNED` | Not null, foreign key to `patients.id` |
+| `first_name` | `VARCHAR(50)` | Not null |
+| `last_name` | `VARCHAR(50)` | Not null |
+| `phone` | `VARCHAR(15)` | Not null |
+| `email` | `VARCHAR(254)` | Nullable |
+| `relationship` | `VARCHAR(50)` | Nullable |
+| `created_at` | `DATETIME` | Not null, UTC convention |
+| `updated_at` | `DATETIME` | Not null, UTC convention |
+
+A patient may have multiple emergency contacts. Emergency contacts must not receive access to the patient's account or clinical records merely because they are registered as contacts.
+
+### `password_reset_tokens`
+
+| Column | MySQL Type | Constraints |
+|---|---|---|
+| `id` | `INT UNSIGNED` | Primary key, auto-increment |
+| `user_id` | `INT UNSIGNED` | Not null, foreign key to `users.id` |
+| `token_hash` | `VARCHAR(255)` | Not null |
+| `expires_at` | `DATETIME` | Not null, UTC convention |
+| `used_at` | `DATETIME` | Nullable, UTC convention |
+| `created_at` | `DATETIME` | Not null, UTC convention |
+
+Password-reset tokens must never be stored in plaintext. Tokens must expire, be single-use, and be invalidated after successful password reset or replacement. The backend must apply rate limiting and must not disclose whether an email address belongs to an existing account through the recovery response.
+
+Expired and used token records must be cleaned up according to the security and retention policy. Password reset must not automatically reactivate a deactivated account.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Business Hours and Time Zone Policy
 
 ### General Business Hours
