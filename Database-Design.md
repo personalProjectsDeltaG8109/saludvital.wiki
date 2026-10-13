@@ -140,6 +140,8 @@ An `Unavailable` exception blocks appointments during its interval. An `Addition
 
 ### Availability and Integrity Rules
 
+The model must prevent duplicate doctor availability records with identical scheduling attributes. A suitable unique constraint or equivalent validation strategy must be defined. This rule does not replace the validation required to prevent partially overlapping availability intervals.
+
 - `end_time` must be later than `start_time`.
 - `valid_until`, when present, must not precede `valid_from`.
 - Exception end timestamps must be later than their start timestamps.
@@ -410,6 +412,9 @@ A conversation may begin before the patient has been identified. `patient_id` ma
 
 Provider conversation identifiers must follow the provider's documented uniqueness scope. An active conversation must expire or close according to the configured session policy.
 
+Provider conversation identifiers must be unique within the provider's documented uniqueness scope. If multiple providers or provider accounts are supported, the model must include the required provider and account identifiers and enforce an appropriate composite unique constraint. If the provider does not supply a conversation identifier, the column may remain `NULL`.
+
+
 ### `whatsapp_messages`
 
 | Column | MySQL Type | Constraints |
@@ -608,6 +613,8 @@ Expired and used token records must be cleaned up according to the security and 
 
 ### 1. Appointment Concurrency and Overlap Prevention
 
+Every appointment must satisfy `end_at > start_at`. The backend must validate this rule before creating or rescheduling an appointment. Where supported by the selected MySQL version and storage engine, a database CHECK constraint should also enforce it.
+
 The backend and database must prevent overlapping active appointments for the same doctor.
 
 Appointment intervals follow the half-open interval convention `[start_at, end_at)`. An appointment ending at 10:30 and another starting at 10:30 do not overlap.
@@ -630,6 +637,8 @@ For the initial MySQL implementation, locking the selected doctor row with an ap
 A unique constraint on `(doctor_id, start_at)` is insufficient because it does not prevent appointments with different start times from overlapping.
 
 Concurrent booking and rescheduling scenarios must be covered by automated integration tests.
+
+
 
 ### 2. Doctor and Specialty Consistency
 
