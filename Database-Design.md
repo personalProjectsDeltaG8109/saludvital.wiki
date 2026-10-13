@@ -253,6 +253,8 @@ Each appointment may have at most one consultation. A consultation must referenc
 - Access to symptoms, vital signs, clinical notes, diagnoses, and prescriptions must be restricted to authorized users.
 - `vital_signs` must follow a documented JSON structure with defined measurement names, units, and validation rules. A separate measurement table may be introduced later if individual measurements require independent history, queries, or reporting.
 
+The backend must validate, within the same transaction, that `consultations.doctor_id` matches `appointments.doctor_id` and that the appointment is eligible for consultation. The system must reject any consultation that references a different doctor, even when both doctor identifiers independently reference existing records.
+
 ### `diagnoses`
 
 | Column | MySQL Type | Constraints |
@@ -608,6 +610,10 @@ The backend and database must prevent overlapping active appointments for the sa
 
 Appointment intervals follow the half-open interval convention `[start_at, end_at)`. An appointment ending at 10:30 and another starting at 10:30 do not overlap.
 
+Only appointments with the `Pending` or `In Progress` status occupy a bookable time interval and must be considered when preventing overlapping appointments.
+
+Appointments with the `Completed` or `Cancelled` status must not block future bookings. Status transitions must be validated so that a completed or cancelled appointment cannot become an active booking without an explicit, authorized business workflow.
+
 The booking workflow must:
 
 1. Begin a database transaction.
@@ -686,13 +692,13 @@ The system must handle duplicate deliveries without repeating the associated bus
 
 #### `whatsapp_appointment_requests`
 
-The entity must define `idempotency_key VARCHAR(191) NOT NULL UNIQUE`.
+The `idempotency_key` must be globally unique within `whatsapp_appointment_requests`.
 
 The same logical appointment-request operation must reuse its original idempotency key on retries. A new key must not be generated simply because an operation is retried.
 
 The appointment creation, request confirmation, and appointment history entry must be transactionally consistent. If the operation has already succeeded, a retry must return or reuse the existing result rather than creating a second appointment.
 
-The implementation must define the key-generation strategy, uniqueness scope, and retention period.
+The implementation must define the key-generation strategy and retention period. The key must remain available for as long as necessary to prevent duplicate processing of the same logical operation.
 
 ### 6. Automated Schedule Exceptions
 
