@@ -192,7 +192,124 @@ Tests involving WhatsApp and notification providers must distinguish between app
 Specific rules must be taken from the approved functional requirements rather than inferred from this matrix.
 
 
-## 8. Test Execution Workflow
+## 9. Entry and Exit Criteria
+
+### 9.1 Entry Criteria
+
+Testing may begin when the following conditions are satisfied:
+
+- The functionality or requirement to be tested has been identified.
+- The expected behavior and acceptance criteria are defined.
+- The code required for the test is available in the testing environment.
+- The test environment and required dependencies are configured.
+- Suitable test data is available.
+- The relevant test cases have been reviewed.
+- Required external services are available in a test configuration or can be safely simulated.
+
+If any required condition is not satisfied, the limitation must be documented before testing proceeds.
+
+### 9.2 Exit Criteria
+
+Testing for a feature may be considered complete when:
+
+- All mandatory test cases for the feature have been executed.
+- Test results have been recorded and reviewed.
+- All critical test cases have passed.
+- No unresolved critical or high-severity defects remain unless an explicit exception has been approved and documented.
+- Relevant regression tests have passed.
+- Security and authorization requirements have been verified where applicable.
+- Database consistency has been verified for operations that modify persistent data.
+- Known limitations and outstanding defects have been documented.
+
+A feature must not be considered fully verified solely because its code has been implemented.
+
+### 9.3 Handling Failed Tests
+
+When a test fails:
+
+1. Record the actual result and compare it with the expected result.
+2. Document the steps required to reproduce the failure.
+3. Create or update a defect report.
+4. Investigate and correct the underlying problem.
+5. Execute the failed test again after the correction.
+6. Run related regression tests to verify that the correction has not introduced new defects.
+
+A failed test must not be marked as passed without evidence that the expected behavior has been achieved.
+
+
+
+## 10. Test Reporting and Metrics
+
+### 10.1 Test Reporting
+
+Test execution results must be documented to provide visibility into the quality and verification status of SaludVital.
+
+Each test execution report should include:
+
+- Test case identifier and description.
+- Requirement or functionality being validated.
+- Test environment and execution date.
+- Test status: Passed, Failed, Blocked, or Not Run.
+- Expected and actual results.
+- Evidence, logs, or screenshots when applicable.
+- Related defect or issue references.
+- Name or identifier of the person responsible for execution, when applicable.
+
+Test reports must accurately reflect the tests that have actually been executed. Planned tests must not be reported as completed.
+
+### 10.2 Testing Metrics
+
+The following metrics may be used to evaluate testing progress and identify areas requiring additional attention.
+
+| Metric | Description |
+|---|---|
+| Test Execution Progress | Percentage of planned test cases that have been executed. |
+| Test Pass Rate | Percentage of executed test cases that passed. |
+| Test Failure Rate | Percentage of executed test cases that failed. |
+| Requirement Coverage | Percentage of identified requirements covered by at least one test case. |
+| Defect Count | Number of defects identified during testing, grouped by severity when possible. |
+| Regression Test Results | Results of regression tests executed after code changes or defect fixes. |
+
+### 10.3 Metric Calculation
+
+The metrics should be calculated using the following formulas:
+
+**Test Execution Progress**
+
+Executed test cases divided by total planned test cases, multiplied by 100.
+
+**Test Pass Rate**
+
+Passed test cases divided by total executed test cases, multiplied by 100.
+
+**Test Failure Rate**
+
+Failed test cases divided by total executed test cases, multiplied by 100.
+
+**Requirement Coverage**
+
+Requirements covered by at least one test case divided by total identified requirements, multiplied by 100.
+
+Blocked and not-run tests must be reported separately. The report must state the denominator used for each metric.
+
+### 10.4 Reporting and Review
+
+Test results should be reviewed during feature validation and before significant integrations or releases.
+
+The team should use the results to:
+
+- Identify critical failures and unresolved defects.
+- Determine whether additional testing is required.
+- Track progress against the planned test scope.
+- Identify requirements without test coverage.
+- Support evidence-based decisions about feature acceptance.
+
+No metric alone is sufficient to establish software quality. Results must be interpreted alongside defect severity, business risk, and the acceptance criteria.
+
+
+
+
+## 11. Test Execution Workflow
 
 The standard testing workflow is:
 
@@ -207,7 +324,55 @@ The standard testing workflow is:
 9. Execute relevant regression tests.
 10. Review the results before accepting the functionality.
 
-## 9. Defect Management
+
+## 12. Test Automation and Continuous Integration
+
+### 12.1 Automated Testing
+
+Automated tests should be developed for critical business logic, API endpoints, authentication, authorization, and appointment management rules.
+
+The proposed testing tools are:
+
+- **Jest:** Execute automated JavaScript unit tests.
+- **Supertest:** Validate HTTP endpoints in the Node.js and Express backend.
+- **Postman:** Support manual API validation and automated request collections where appropriate.
+
+Frontend tests should verify rendered HTML/Pug pages, form validation, navigation, and user-visible responses using tools compatible with the project's actual implementation.
+
+### 12.2 Continuous Integration
+
+GitHub Actions may be configured to execute automated tests when code is pushed or a pull request is opened.
+
+A proposed workflow should:
+
+1. Install project dependencies.
+2. Configure the required test environment.
+3. Execute the available automated test suites.
+4. Report failures to the development team.
+5. Prevent a successful test result from being reported when required tests fail.
+
+The workflow must use the project's actual scripts and configuration. It must not depend on tests or tools that have not been implemented or installed.
+
+### 12.3 Test Automation Scope
+
+Automation should prioritize:
+
+- Authentication and authorization.
+- Registration validation.
+- Appointment scheduling and conflict prevention.
+- Appointment cancellation and rescheduling rules.
+- Database transaction consistency.
+- Error handling for critical operations.
+
+External notification providers should be mocked or tested in a dedicated environment to prevent unintended messages during automated execution.
+
+### 12.4 Implementation Status
+
+This section defines the proposed automation strategy. Automated tests and continuous integration must be reported as implemented only after their configuration and execution have been verified.
+
+
+
+## 13. Defect Management
 
 Each identified defect should include:
 
@@ -221,7 +386,7 @@ Each identified defect should include:
 
 A defect should be considered resolved only after the correction has been reviewed and the relevant test has passed.
 
-## 10. Acceptance Criteria
+## 14. Acceptance Criteria
 
 A feature may be considered ready for acceptance when:
 
@@ -235,13 +400,13 @@ A feature may be considered ready for acceptance when:
 
 Additional acceptance conditions may be established for individual features according to their risks and requirements.
 
-## 11. Strategy Maintenance
+## 15. Strategy Maintenance
 
 This strategy must be reviewed when significant changes are introduced to the system architecture, technology stack, functional requirements, or testing process.
 
 New critical defects and lessons learned from testing should be used to improve the test suite and testing procedures.
 
-## 12. Conclusion
+## 16. Conclusion
 
 The Software Testing Strategy establishes a consistent approach to verifying the quality, security, reliability, and correctness of SaludVital.
 
