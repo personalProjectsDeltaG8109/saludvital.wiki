@@ -310,3 +310,227 @@ As an authenticated Administrator, I want to access the administrator dashboard 
 9. The dashboard must display appropriate feedback when required information cannot be loaded.
 10. Reloading or directly opening a protected dashboard URL must not bypass authentication or authorization.
 11. Administrative actions must be performed only when the authenticated user has the required permissions.
+
+## US-PAT-01 — Book Medical Appointment
+
+### User Story
+
+As an authenticated Patient, I want to book a medical appointment by selecting a specialty, doctor, date, and available time slot so that I can receive medical care at a convenient time.
+
+### Acceptance Criteria
+
+1. The system must allow the patient to select an active medical specialty.
+2. The system must display eligible doctors associated with the selected specialty.
+3. The patient must be able to select an appointment date based on the doctor's schedule and applicable exceptions.
+4. Available appointment slots must use 30-minute intervals.
+5. The system must exclude past dates, past time slots, occupied slots, blocked slots, and unavailable schedule periods.
+6. The appointment must be scheduled at least five hours in advance.
+7. Changing the specialty must clear incompatible doctor, date, and time selections.
+8. Before booking, the system must display a summary of the specialty, doctor, date, and time.
+9. The patient must explicitly confirm the booking before the appointment is created.
+10. The backend must revalidate availability and prevent conflicting or duplicate bookings, including concurrent requests.
+11. If a slot becomes unavailable, the system must reject the booking and display a clear Spanish message.
+12. After successful booking, the system must display confirmation and make the appointment available in My Appointments.
+13. The interface must adapt to mobile, tablet, laptop, and desktop screens.
+14. Only authenticated patients may create appointments for their own accounts.
+
+### UI/UX Notes
+
+- Provide a clear step-by-step booking flow.
+- Display available slots using readable selection controls.
+- Use the SaludVital primary color (#123B73) and secondary color (#168DE2).
+- Provide loading, success, error, and empty states.
+
+### Priority
+
+High
+
+## US-PAT-02 — View and Filter My Appointments
+
+### User Story
+
+As an authenticated Patient, I want to view and filter my appointments by status so that I can track upcoming appointments and review their history.
+
+### Acceptance Criteria
+
+1. The system must display only appointments belonging to the authenticated patient.
+2. Each appointment must display its specialty, doctor, date, time, current status, and permitted actions.
+3. The patient must be able to view pending appointments.
+4. The patient must be able to identify appointments that have been rescheduled and see their current scheduled date and time.
+5. The patient must be able to view cancelled appointments.
+6. The patient must be able to review completed appointments and their preserved history.
+7. The interface must provide appropriate filters or tabs for the supported appointment categories.
+8. The system must preserve the appointment history when an appointment is cancelled or rescheduled.
+9. The system must display an appropriate empty state when no appointments match the selected filter.
+10. The system must provide access to appointment details when authorized.
+11. The interface must adapt appointment cards and tables to smaller screens without horizontal overflow.
+12. The backend must enforce patient ownership for every appointment query.
+
+### UI/UX Notes
+
+- Provide clear status labels and distinguish them using both text and visual styling.
+- On desktop, use a structured list or table.
+- On mobile, use compact appointment cards.
+- Provide a clear action to open appointment details.
+
+### Priority
+
+High
+
+## US-PAT-03 — Reschedule Medical Appointment
+
+### User Story
+
+As an authenticated Patient, I want to reschedule an eligible medical appointment so that I can choose another available time with the same doctor when my plans change.
+
+### Acceptance Criteria
+
+1. The system must display the Reschedule action only when the appointment is eligible for rescheduling.
+2. The patient must request the rescheduling at least 24 hours before the original appointment start time.
+3. The system must retain the same doctor during rescheduling.
+4. The patient must select a new date and available time from the same doctor's configured schedule.
+5. The new appointment time must satisfy the five-hour minimum advance-booking rule.
+6. The backend must validate the doctor's schedule, schedule exceptions, current appointment status, and slot availability.
+7. The backend must atomically revalidate availability and save the rescheduling operation.
+8. If the new slot is unavailable, the system must reject the operation and preserve the original appointment.
+9. If fewer than 24 hours remain, the system must reject the normal rescheduling request and display a clear Spanish explanation.
+10. The system must preserve the relevant appointment history.
+11. After successful rescheduling, the system must display the updated date and time.
+12. The system must generate the applicable notifications according to the patient's saved preferences.
+13. The backend must verify appointment ownership and authorization independently of the user interface.
+
+### UI/UX Notes
+
+- Display the original appointment before requesting changes.
+- Clearly show the selected replacement slot before confirmation.
+- Provide Confirm and Cancel actions.
+- Show success or validation feedback in Spanish.
+
+### Priority
+
+High
+
+## US-PAT-04 — Cancel Medical Appointment
+
+### User Story
+
+As an authenticated Patient, I want to cancel an eligible medical appointment so that I can release the reserved time when I can no longer attend.
+
+### Acceptance Criteria
+
+1. The system must display the Cancel action only for eligible appointments.
+2. The patient must request cancellation at least 24 hours before the scheduled start time.
+3. The system must ask the patient to confirm the cancellation before processing it.
+4. The backend must validate appointment ownership, current status, eligibility, and the cancellation deadline.
+5. The system must reject cancellation requests made less than 24 hours before the appointment.
+6. The system must reject cancellation of appointments that are not eligible for patient cancellation.
+7. After successful cancellation, the appointment status must become Cancelled.
+8. The system must preserve the appointment record and relevant history.
+9. The system must display a Spanish confirmation message after successful cancellation.
+10. The system must notify the patient through supported channels enabled in their notification preferences.
+11. The backend must enforce the cancellation rules even when requests bypass the user interface.
+12. If cancellation fails, the system must display an error without falsely reporting success.
+
+### UI/UX Notes
+
+- Use a confirmation dialog before the cancellation.
+- Clearly explain deadline restrictions.
+- Visually distinguish cancelled appointments from upcoming appointments.
+
+### Priority
+
+High
+
+## US-PAT-05 — View Diagnoses and Clinical History
+
+### User Story
+
+As an authenticated Patient, I want to consult my diagnoses, prescriptions, and clinical history so that I can understand and review the medical information recorded during my care.
+
+### Acceptance Criteria
+
+1. The system must allow the patient to access their authorized clinical history.
+2. The system must display available clinical records associated with the authenticated patient.
+3. Each record must display applicable information, including date, responsible doctor, diagnosis, treatment, prescription, vital signs, and clinical notes.
+4. The patient must be able to open and close clinical-record details.
+5. The system must display an appropriate empty state when no clinical records are available.
+6. The system must prevent patients from creating, editing, or deleting diagnoses and prescriptions.
+7. The backend must verify authorization and patient ownership for every clinical-record request.
+8. The system must not expose another patient's clinical information.
+9. Sensitive clinical information must not be unnecessarily exposed in logs, URLs, or notification previews.
+10. The interface must display clinical information clearly on mobile and desktop screens.
+
+### UI/UX Notes
+
+- Use readable clinical-record cards or expandable sections.
+- Separate diagnosis, treatment, and prescription information where applicable.
+- Do not rely on color alone to communicate clinical information.
+
+### Priority
+
+High
+
+## US-PAT-06 — Manage Patient Profile
+
+### User Story
+
+As an authenticated Patient, I want to view and update my permitted personal, contact, and medical profile information so that my information remains accurate and up to date.
+
+### Acceptance Criteria
+
+1. The system must display the authenticated patient's permitted profile information.
+2. The profile must display applicable personal details, including name, email, phone number, date of birth, document information, department, and municipality.
+3. The profile must display permitted medical information, including blood type, allergies, and existing conditions.
+4. The profile must support permitted address and emergency-contact information.
+5. The patient must be able to edit fields they are authorized to change.
+6. The system must validate all submitted values on the backend.
+7. The system must enforce email and document uniqueness rules where applicable.
+8. The system must validate emergency-contact information.
+9. The system must reject invalid updates and display understandable Spanish validation messages.
+10. The system must preserve existing information when an update fails.
+11. The system must confirm successful updates.
+12. The backend must enforce restrictions on sensitive identity and medical fields.
+
+### UI/UX Notes
+
+- Organize profile information into clear sections.
+- Provide Edit, Save Changes, and Cancel actions.
+- Keep the layout responsive and accessible.
+- Clearly identify required fields and validation errors.
+
+### Priority
+
+High
+
+## US-PAT-07 — Configure Notification Preferences
+
+### User Story
+
+As an authenticated Patient, I want to enable or disable WhatsApp, email, and SMS notifications independently so that I can choose how SaludVital communicates appointment updates and other supported events.
+
+### Acceptance Criteria
+
+1. The system must display the patient's saved notification preferences.
+2. The interface must provide independent switches for WhatsApp, email, and SMS.
+3. The patient must be able to enable or disable each supported channel independently.
+4. Changing one channel must not unintentionally change the settings of the other channels.
+5. The interface must provide Save Changes and Cancel actions.
+6. Saving must persist the selected preferences.
+7. Canceling must discard unsaved changes and restore the previously saved values.
+8. The system must respect saved preferences when sending supported appointment confirmations, reminders, cancellations, rescheduling updates, new-diagnosis notifications, and general system updates.
+9. Appointment reminders must follow the configured 24-hour reminder rule.
+10. The system must not send through unavailable, unsupported, or unauthorized channels.
+11. Notification delivery failures must be handled according to the configured retry policy without uncontrolled duplicate notifications.
+12. The system must display clear Spanish feedback after saving or when an error occurs.
+13. The interface must remain usable on mobile and desktop screens.
+
+### UI/UX Notes
+
+- Use separate, accessible switches for WhatsApp, email, and SMS.
+- Display a descriptive label and short explanation for each channel.
+- Do not rely on switch color alone to communicate whether a channel is enabled.
+- Keep the Save Changes and Cancel actions visible and usable on small screens.
+
+### Priority
+
+High
