@@ -324,7 +324,7 @@ As an authenticated Patient, I want to book a medical appointment by selecting a
 3. The patient must be able to select an appointment date based on the doctor's schedule and applicable exceptions.
 4. Available appointment slots must use 30-minute intervals.
 5. The system must exclude past dates, past time slots, occupied slots, blocked slots, and unavailable schedule periods.
-6. The appointment must be scheduled at least five hours in advance.
+6. The appointment start time must be at least 30 minutes after the booking request is submitted, and the server must enforce this minimum.
 7. Changing the specialty must clear incompatible doctor, date, and time selections.
 8. Before booking, the system must display a summary of the specialty, doctor, date, and time.
 9. The patient must explicitly confirm the booking before the appointment is created.
@@ -333,6 +333,7 @@ As an authenticated Patient, I want to book a medical appointment by selecting a
 12. After successful booking, the system must display confirmation and make the appointment available in My Appointments.
 13. The interface must adapt to mobile, tablet, laptop, and desktop screens.
 14. Only authenticated patients may create appointments for their own accounts.
+15. A patient may have no more than two non-cancelled appointments on the same calendar day in Bogotá time, and no more than one non-cancelled appointment per specialty on that day.
 
 ### UI/UX Notes
 
