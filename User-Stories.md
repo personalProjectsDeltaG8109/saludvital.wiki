@@ -354,16 +354,27 @@ As an authenticated Patient, I want to view and filter my appointments by status
 ### Acceptance Criteria
 
 1. The system must display only appointments belonging to the authenticated patient.
-2. Each appointment must display its specialty, doctor, date, time, current status, and permitted actions.
-3. The patient must be able to view pending appointments.
+
+2. Each appointment must display its specialty, doctor, date, time, and current status.
+
+3. The patient must be able to view confirmed appointments.
+
 4. The patient must be able to identify appointments that have been rescheduled and see their current scheduled date and time.
+
 5. The patient must be able to view cancelled appointments.
-6. The patient must be able to review completed appointments and their preserved history.
-7. The interface must provide appropriate filters or tabs for the supported appointment categories.
-8. The system must preserve the appointment history when an appointment is cancelled or rescheduled.
+
+6. The patient must be able to review attended appointments and their preserved history.
+
+7. The interface must provide filters or tabs for the supported appointment statuses: Confirmed, In Progress, Attended, and Cancelled.
+
+8. The system must preserve appointment history when an appointment is cancelled or rescheduled.
+
 9. The system must display an appropriate empty state when no appointments match the selected filter.
-10. The system must provide access to appointment details when authorized.
-11. The interface must adapt appointment cards and tables to smaller screens without horizontal overflow.
+
+10. The patient must be able to open appointment details when authorized.
+
+11. The interface must adapt appointment cards or tables to smaller screens without horizontal overflow.
+
 12. The backend must enforce patient ownership for every appointment query.
 
 ### UI/UX Notes
