@@ -392,34 +392,54 @@ High
 
 ### User Story
 
-As an authenticated Patient, I want to reschedule an eligible medical appointment so that I can choose another available time with the same doctor when my plans change.
+As an authenticated patient, I want to reschedule an eligible appointment so that I can choose another available time when my plans change.
+
+### Scope
+
+- Allow patients to reschedule their own confirmed appointments.
+- Keep the same doctor when changing the appointment date or time.
+- Preserve the appointment history when a reschedule succeeds.
+- Cancellation and changing doctors are out of scope for this story.
 
 ### Acceptance Criteria
 
-1. The system must display the Reschedule action only when the appointment is eligible for rescheduling.
-2. The patient must request the rescheduling at least 24 hours before the original appointment start time.
-3. The system must retain the same doctor during rescheduling.
-4. The patient must select a new date and available time from the same doctor's configured schedule.
-5. The new appointment time must satisfy the five-hour minimum advance-booking rule.
-6. The backend must validate the doctor's schedule, schedule exceptions, current appointment status, and slot availability.
-7. The backend must atomically revalidate availability and save the rescheduling operation.
-8. If the new slot is unavailable, the system must reject the operation and preserve the original appointment.
-9. If fewer than 24 hours remain, the system must reject the normal rescheduling request and display a clear Spanish explanation.
-10. The system must preserve the relevant appointment history.
-11. After successful rescheduling, the system must display the updated date and time.
-12. The system must generate the applicable notifications according to the patient's saved preferences.
-13. The backend must verify appointment ownership and authorization independently of the user interface.
+1. Only the authenticated patient who owns the appointment can reschedule it.
+2. Only confirmed appointments can be rescheduled.
+3. The request must be made at least 24 hours before the original appointment start time.
+4. Each appointment can be rescheduled a maximum of three times.
+5. The patient must keep the same doctor when selecting a new date and time.
+6. Replacement slots must follow that doctor's availability and the general booking advance-notice rule.
+7. The system must reject a slot that is unavailable, conflicts with another appointment, or violates the patient's booking limits.
+8. The server must revalidate appointment ownership, status, reschedule limit, notice period, and slot availability when the patient submits the change.
+9. Concurrent requests must not book the same doctor slot.
+10. Updating the appointment and recording its reschedule history must succeed or fail as one atomic operation.
+11. The history must preserve the previous and new appointment date and time.
+12. Before saving, the patient must see a confirmation dialog with the current and proposed appointment times.
+13. The patient must be able to cancel the confirmation without changing the appointment.
+14. The system must show success or failure feedback in Spanish in a centered modal.
+15. After a successful reschedule, the form must clear its selected appointment, date, and time.
+16. From the dashboard, selecting “Reprogramar cita” for an eligible upcoming appointment must open the form with that appointment selected.
+17. If the dashboard appointment is not eligible, the system must explain why in a modal without navigating to the rescheduling form.
+18. The interface must work on mobile without horizontal overflow and use the official SaludVital palette.
 
 ### UI/UX Notes
 
-- Display the original appointment before requesting changes.
-- Clearly show the selected replacement slot before confirmation.
-- Provide Confirm and Cancel actions.
-- Show success or validation feedback in Spanish.
+- Show progress for appointment selection, new date and time, confirmation, and result.
+- Keep completed progress steps visually filled.
+- Use Spanish for all patient-facing messages.
 
-### Priority
+### Out of Scope
 
-High
+- Cancelling an appointment.
+- Changing the assigned doctor.
+- Doctor and administrator workflows.
+- Feature-specific automated tests before Sprint 7, except checks required by GitHub Actions for a pull request or merge.
+
+### Technical Constraints
+
+- Code, filenames, folders, and comments must be in English.
+- Patient-facing text must be in Spanish.
+- Preserve the official palette: #123B73, #168DE2, #13B8B0, #36A96B, #FFFFFF.
 
 ## US-PAT-04 — Cancel Medical Appointment
 
