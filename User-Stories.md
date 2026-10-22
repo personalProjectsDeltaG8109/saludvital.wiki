@@ -371,11 +371,13 @@ As an authenticated Patient, I want to view and filter my appointments by status
 
 9. The system must display an appropriate empty state when no appointments match the selected filter.
 
-10. The patient must be able to open appointment details when authorized.
+10. The patient must be able to open appointment details in an accessible, centered modal when authorized.
 
 11. The interface must adapt appointment cards or tables to smaller screens without horizontal overflow.
 
 12. The backend must enforce patient ownership for every appointment query.
+
+13. For each confirmed future appointment with fewer than three successful reschedules, the patient must have a shortcut in the appointment list that opens the rescheduling page with that appointment selected. The shortcut must not appear for ineligible appointments.
 
 ### UI/UX Notes
 
@@ -405,12 +407,12 @@ As an authenticated patient, I want to reschedule an eligible appointment so tha
 
 1. Only the authenticated patient who owns the appointment can reschedule it.
 2. Only confirmed appointments can be rescheduled.
-3. The request must be made at least 24 hours before the original appointment start time.
+3. A confirmed appointment remains eligible for rescheduling while its current scheduled start time is in the future. There is no 24-hour restriction on the original appointment.
 4. Each appointment can be rescheduled a maximum of three times.
 5. The patient must keep the same doctor when selecting a new date and time.
-6. Replacement slots must follow that doctor's availability and the general booking advance-notice rule.
+6. Replacement slots must follow the assigned doctor's availability and start at least 30 minutes after the rescheduling request is submitted.
 7. The system must reject a slot that is unavailable, conflicts with another appointment, or violates the patient's booking limits.
-8. The server must revalidate appointment ownership, status, reschedule limit, notice period, and slot availability when the patient submits the change.
+8. When the change is submitted, the server must revalidate ownership, confirmed status, that the original appointment has not started, the three-reschedule limit, the 30-minute minimum for the replacement slot, and slot availability.
 9. Concurrent requests must not book the same doctor slot.
 10. Updating the appointment and recording its reschedule history must succeed or fail as one atomic operation.
 11. The history must preserve the previous and new appointment date and time.
