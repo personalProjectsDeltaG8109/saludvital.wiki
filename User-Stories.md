@@ -482,7 +482,7 @@ High
 | Small |  |  |
 | Verifiable |  |  |
 
-**# US-PAT-07 — Configure Notification Preferences**
+# US-PAT-07 — Configure Notification Preferences
 
 | Identifier | US-PAT-07 |
 |---|---|
