@@ -482,13 +482,36 @@ High
 | Small |  |  |
 | Verifiable |  |  |
 
+
 # US-PAT-07 — Configure Notification Preferences
 
 | Identifier | US-PAT-07 |
 |---|---|
 | **Name** | Configure Notification Preferences |
-| **Description** | As an authenticated Patient, I want to configure notification channels and their contact destinations so that supported communications can use the channels and contact details I choose. |
-| **Acceptance Criteria** | 1. The patient must be able to view only their own saved notification preferences and destinations.<br>2. The interface must provide independent switches for SMS, WhatsApp, and email.<br>3. SMS must be enabled by default when the patient has no saved channel preferences.<br>4. The system must require at least one active channel.<br>5. The patient must be able to configure separate phone numbers for SMS and WhatsApp.<br>6. The patient must be able to configure an email address for notifications, separate from the account login email.<br>7. Updating notification destinations must not change the patient's profile phone or account login email.<br>8. Appointment reminders, rescheduling updates, and cancellations must appear as active, read-only notification types.<br>9. Appointment confirmations and promotions must not appear as configurable notification types.<br>10. Save Changes must open a centered confirmation modal summarizing the selected channels and destinations.<br>11. Canceling the confirmation must leave saved settings unchanged.<br>12. Confirming must persist the selected channels and destinations for the authenticated patient.<br>13. The backend must validate the submitted channels, phone numbers, email address, and patient ownership.<br>14. Invalid updates must be rejected without partially changing saved settings.<br>15. Successful and failed saves must display clear Spanish feedback in a centered modal.<br>16. The interface must be accessible and responsive on mobile, tablet, laptop, and desktop.<br>17. Saving preferences must not imply that a message will be delivered when a channel provider is unavailable. |
+| **Description** | As an authenticated patient, I want to configure notification channels and their contact destinations so that supported communications can use the channels and contact details I choose. |
+| **Acceptance Criteria** | 1. The patient can view only their own saved notification preferences and destinations.<br>2. The interface provides independent switches for SMS, WhatsApp, and email.<br>3. SMS is enabled by default when the patient has no saved channel preferences.<br>4. At least one channel must remain active.<br>5. The patient can configure separate phone numbers for SMS and WhatsApp.<br>6. The patient can configure an email address for notifications, separate from the account login email.<br>7. Updating notification destinations does not change the patient’s profile phone or account login email.<br>8. Appointment reminders, rescheduling updates, and cancellations appear as active, read-only notification types.<br>9. Appointment confirmations and promotions do not appear as configurable notification types.<br>10. Selecting **Save Changes** opens a centered confirmation modal summarizing the selected channels and destinations.<br>11. Canceling the confirmation leaves saved settings unchanged.<br>12. Confirming the save persists the selected channels and destinations for the authenticated patient.<br>13. The backend validates submitted channels, phone numbers, email address, and patient ownership.<br>14. Invalid updates are rejected without partially changing saved settings.<br>15. Successful and failed saves display clear feedback in Spanish in a centered modal.<br>16. The interface is accessible and responsive on mobile, tablet, laptop, and desktop.<br>17. The interface explains that saving preferences does not guarantee message delivery when a channel provider is unavailable or unconfigured. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/DeltaG8109) |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+# US-PAT-08 — Automate Appointment Notifications
+
+| Identifier | US-PAT-08 |
+|---|---|
+| **Name** | Automate Appointment Notifications |
+| **Description** | As a patient with notification preferences saved, I want appointment reminders and appointment changes sent through the channels I enabled so that I can stay informed without checking the portal. |
+| **Acceptance Criteria** | 1. A confirmed appointment scheduled more than 24 hours in advance queues a reminder for 24 hours before its start.<br>2. An appointment booked less than 24 hours in advance does not receive a late reminder.<br>3. Rescheduling sends an update for the new appointment time and replaces any pending reminder for the previous time.<br>4. Canceling an appointment sends a cancellation notice and cancels its pending reminders.<br>5. Notifications are sent only through channels enabled by the patient and to the corresponding saved destinations.<br>6. Provider configuration or approved-template errors are recorded as failed and are not repeatedly retried.<br>7. Transient provider errors are retried according to the configured policy and eventually reach a terminal status.<br>8. Notification history records the event, channel, provider message or operation ID when available, attempt count, and status.<br>9. The scheduler does not send messages while the global delivery switch is disabled.<br>10. Automated tests cover scheduling, preference filtering, stale reminder cancellation, provider errors, and retry behavior.<br>11. Messages do not include appointment reasons, diagnoses, or other clinical details. |
 | **Mockups** | N/A |
 | **Author** | [@DeltaG8109](https://github.com/DeltaG8109) |
 
