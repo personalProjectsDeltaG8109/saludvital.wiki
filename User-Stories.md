@@ -504,54 +504,29 @@ As an authenticated Patient, I want to cancel an eligible medical appointment so
 High
 
 
-## US-PAT-05 — View Diagnoses and Clinical History
 
-### User Story
+# US-PAT-05 — View Diagnoses and Clinical History
 
-As an authenticated Patient, I want to consult my diagnoses, prescriptions, and clinical history so that I can understand and review the medical information recorded during my care.
+| Identifier | US-PAT-05 |
+|---|---|
+| **Name** | View Diagnoses and Clinical History |
+| **Description** | As an authenticated Patient, I want to consult my diagnoses, prescriptions, and clinical history so that I can understand and review the medical information recorded during my care. |
+| **Acceptance Criteria** | 1. The system must allow the patient to access their authorized clinical history.<br>2. The system must display available clinical records associated with the authenticated patient.<br>3. Each record must display applicable information, including date, responsible doctor, diagnosis, treatment, prescription, vital signs, and clinical notes.<br>4. The patient must be able to open and close clinical-record details.<br>5. The system must display an appropriate empty state when no clinical records are available.<br>6. The system must prevent patients from creating, editing, or deleting diagnoses and prescriptions.<br>7. The backend must verify authorization and patient ownership for every clinical-record request.<br>8. The system must not expose another patient's clinical information.<br>9. Sensitive clinical information must not be unnecessarily exposed in logs, URLs, or notification previews.<br>10. The interface must display clinical information clearly on mobile and desktop screens. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/DeltaG8109) |
 
-### Scope
+## Revision
 
-- Display completed consultations associated with the authenticated patient.
-- Show clinical information only when it is available for a consultation.
-- Keep the patient view read-only. Authorized healthcare professionals are responsible for creating or modifying clinical records.
-- Display medical documents only when they are supported by the system and associated with the consultation.
-- Do not include workflows for creating, editing, or deleting clinical records.
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
 
-### Acceptance Criteria
-
-1. The system must allow an authenticated patient to access their authorized clinical history.
-2. The system must display only completed consultations associated with the authenticated patient.
-3. Each consultation must display its date, responsible doctor, and specialty when available.
-4. The consultation details must display recorded diagnoses, treatments, prescriptions, vital signs, and clinical notes when available.
-5. Prescription details must include the available medication, dosage, frequency, duration, and instructions.
-6. The patient must be able to open and close consultation details.
-7. The system must display a clear Spanish-language empty state when the patient has no completed consultations.
-8. The system must display a clear Spanish-language message when no consultations match the selected search or filter.
-9. The patient view must not allow patients to create, edit, or delete diagnoses, treatments, prescriptions, or other clinical records.
-10. The backend must enforce authentication, patient role authorization, and ownership for every clinical-history request.
-11. The system must not expose another patient's clinical information, including when a request is modified or sent directly.
-12. Sensitive clinical information must not be unnecessarily exposed in URLs, application logs, or notification previews.
-13. The interface must present clinical information clearly on mobile, tablet, and desktop screens without horizontal overflow.
-14. Status, category, or other clinical information must not be communicated by color alone.
-
-### UI/UX Notes
-
-- Use readable consultation cards or expandable sections.
-- Separate diagnosis, treatment, prescription, and consultation-note information where applicable.
-- Display vital signs and other optional fields only when they have recorded values.
-- Display documents only when supported and available for the consultation.
-- Use clear Spanish-language labels and messages.
-
-### Out of Scope
-
-- Creating, editing, or deleting clinical records.
-- Doctor and administrator workflows for managing clinical records.
-- Displaying medical documents until document storage and consultation associations are supported.
-
-### Priority
-
-High
 
 ## US-PAT-06 — Manage Patient Profile
 
