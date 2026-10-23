@@ -482,33 +482,24 @@ High
 | Small |  |  |
 | Verifiable |  |  |
 
-### User Story
+**# US-PAT-07 — Configure Notification Preferences**
 
-As an authenticated Patient, I want to enable or disable WhatsApp, email, and SMS notifications independently so that I can choose how SaludVital communicates appointment updates and other supported events.
+| Identifier | US-PAT-07 |
+|---|---|
+| **Name** | Configure Notification Preferences |
+| **Description** | As an authenticated Patient, I want to configure my preferences for supported notification channels and events so that SaludVital can use the channels I choose for supported communications. |
+| **Acceptance Criteria** | 1. The system must display the saved notification preferences associated with the authenticated patient.<br>2. The interface must provide independent preferences for WhatsApp, email, and SMS when each channel is supported by the application configuration.<br>3. The system must keep preferences independent for each supported channel and notification type.<br>4. The supported notification types must include appointment confirmations, appointment reminders, rescheduling updates, cancellation updates, and promotions where configured.<br>5. The system must use documented defaults when no preference has been saved. Appointment-related notifications are enabled by default, and promotions are disabled by default.<br>6. The interface must provide Save Changes and Cancel actions.<br>7. Selecting Cancel must discard unsaved changes and restore the values most recently saved by the patient.<br>8. Selecting Save Changes must persist the complete preference set for the authenticated patient.<br>9. The backend must validate supported channels, notification types, and preference values, and must reject invalid or duplicate preference entries.<br>10. The backend must derive patient ownership from the authenticated session and must not trust a patient identifier supplied by the client.<br>11. If saving fails, the system must preserve the user's unsaved selections and display clear Spanish-language feedback without indicating that the save succeeded.<br>12. The interface must distinguish saved preferences from unsaved changes and provide Spanish-language confirmation after a successful save.<br>13. The system must keep mandatory security and account messages separate from optional notification preferences according to the approved policy.<br>14. A saved preference must not be presented as confirmation that a message was delivered through a channel without an available delivery integration.<br>15. The interface must be accessible and responsive on mobile, tablet, laptop, and desktop screens.<br>16. The interface must use the official SaludVital palette: #123B73, #168DE2, #13B8B0, #36A96B, and #FFFFFF. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/DeltaG8109) |
 
-### Acceptance Criteria
+## Revision
 
-1. The system must display the patient's saved notification preferences.
-2. The interface must provide independent switches for WhatsApp, email, and SMS.
-3. The patient must be able to enable or disable each supported channel independently.
-4. Changing one channel must not unintentionally change the settings of the other channels.
-5. The interface must provide Save Changes and Cancel actions.
-6. Saving must persist the selected preferences.
-7. Canceling must discard unsaved changes and restore the previously saved values.
-8. The system must respect saved preferences when sending supported appointment confirmations, reminders, cancellations, rescheduling updates, new-diagnosis notifications, and general system updates.
-9. Appointment reminders must follow the configured 24-hour reminder rule.
-10. The system must not send through unavailable, unsupported, or unauthorized channels.
-11. Notification delivery failures must be handled according to the configured retry policy without uncontrolled duplicate notifications.
-12. The system must display clear Spanish feedback after saving or when an error occurs.
-13. The interface must remain usable on mobile and desktop screens.
-
-### UI/UX Notes
-
-- Use separate, accessible switches for WhatsApp, email, and SMS.
-- Display a descriptive label and short explanation for each channel.
-- Do not rely on switch color alone to communicate whether a channel is enabled.
-- Keep the Save Changes and Cancel actions visible and usable on small screens.
-
-### Priority
-
-High
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
