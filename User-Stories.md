@@ -391,82 +391,31 @@ As an authenticated Patient, I want to view and filter my appointments by status
 
 High
 
-## US-PAT-03 — Reschedule Medical Appointment
+# US-PAT-03 — Reschedule Medical Appointment
 
-### User Story
+| Identifier | US-PAT-03 |
+|---|---|
+| **Name** | Reschedule Medical Appointment |
+| **Description** | As an authenticated patient, I want to reschedule an eligible appointment so that I can choose another available time when my plans change. |
+| **Acceptance Criteria** | 1. Only the authenticated patient who owns the appointment can reschedule it.<br>2. Only confirmed appointments can be rescheduled.<br>3. A confirmed appointment remains eligible for rescheduling while its current scheduled start time is in the future. There is no 24-hour restriction on the original appointment.<br>4. Each appointment can be rescheduled a maximum of three times.<br>5. The patient must keep the same doctor when selecting a new date and time.<br>6. Replacement slots must follow the assigned doctor's availability and start at least 30 minutes after the rescheduling request is submitted.<br>7. The system must reject a slot that is unavailable, conflicts with another appointment, or violates the patient's booking limits.<br>8. When the change is submitted, the server must revalidate ownership, confirmed status, that the original appointment has not started, the three-reschedule limit, the 30-minute minimum for the replacement slot, and slot availability.<br>9. Concurrent requests must not book the same doctor slot.<br>10. Updating the appointment and recording its reschedule history must succeed or fail as one atomic operation.<br>11. The history must preserve the previous and new appointment date and time.<br>12. Before saving, the patient must see a confirmation dialog with the current and proposed appointment times.<br>13. The patient must be able to cancel the confirmation without changing the appointment.<br>14. The system must show success or failure feedback in Spanish in a centered modal.<br>15. After a successful reschedule, the form must clear its selected appointment, date, and time.<br>16. From the dashboard, selecting “Reprogramar cita” for an eligible upcoming appointment must open the form with that appointment selected.<br>17. If the dashboard appointment is not eligible, the system must explain why in a modal without navigating to the rescheduling form.<br>18. The interface must work on mobile without horizontal overflow and use the official SaludVital palette. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/DeltaG8109) |
 
-As an authenticated patient, I want to reschedule an eligible appointment so that I can choose another available time when my plans change.
+## Revision
 
-### Scope
-
-- Allow patients to reschedule their own confirmed appointments.
-- Keep the same doctor when changing the appointment date or time.
-- Preserve the appointment history when a reschedule succeeds.
-- Cancellation and changing doctors are out of scope for this story.
-
-### Acceptance Criteria
-
-1. Only the authenticated patient who owns the appointment can reschedule it.
-2. Only confirmed appointments can be rescheduled.
-3. A confirmed appointment remains eligible for rescheduling while its current scheduled start time is in the future. There is no 24-hour restriction on the original appointment.
-4. Each appointment can be rescheduled a maximum of three times.
-5. The patient must keep the same doctor when selecting a new date and time.
-6. Replacement slots must follow the assigned doctor's availability and start at least 30 minutes after the rescheduling request is submitted.
-7. The system must reject a slot that is unavailable, conflicts with another appointment, or violates the patient's booking limits.
-8. When the change is submitted, the server must revalidate ownership, confirmed status, that the original appointment has not started, the three-reschedule limit, the 30-minute minimum for the replacement slot, and slot availability.
-9. Concurrent requests must not book the same doctor slot.
-10. Updating the appointment and recording its reschedule history must succeed or fail as one atomic operation.
-11. The history must preserve the previous and new appointment date and time.
-12. Before saving, the patient must see a confirmation dialog with the current and proposed appointment times.
-13. The patient must be able to cancel the confirmation without changing the appointment.
-14. The system must show success or failure feedback in Spanish in a centered modal.
-15. After a successful reschedule, the form must clear its selected appointment, date, and time.
-16. From the dashboard, selecting “Reprogramar cita” for an eligible upcoming appointment must open the form with that appointment selected.
-17. If the dashboard appointment is not eligible, the system must explain why in a modal without navigating to the rescheduling form.
-18. The interface must work on mobile without horizontal overflow and use the official SaludVital palette.
-
-### UI/UX Notes
-
-- Show progress for appointment selection, new date and time, confirmation, and result.
-- Keep completed progress steps visually filled.
-- Use Spanish for all patient-facing messages.
-
-### Out of Scope
-
-- Cancelling an appointment.
-- Changing the assigned doctor.
-- Doctor and administrator workflows.
-- Feature-specific automated tests before Sprint 7, except checks required by GitHub Actions for a pull request or merge.
-
-### Technical Constraints
-
-- Code, filenames, folders, and comments must be in English.
-- Patient-facing text must be in Spanish.
-- Preserve the official palette: #123B73, #168DE2, #13B8B0, #36A96B, #FFFFFF.
-
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
 
 # US-PAT-04 — Cancel Medical Appointment
 
 ## Acceptance Criteria
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 | Identifier | US-PAT-04 |
 |---|---|
@@ -511,40 +460,27 @@ As an authenticated patient, I want to reschedule an eligible appointment so tha
 | Small |  |  |
 | Verifiable |  |  |
 
+# US-PAT-06 — View and Manage Patient Profile
 
-## US-PAT-06 — Manage Patient Profile
+| Identifier | US-PAT-06 |
+|---|---|
+| **Name** | View and Manage Patient Profile |
+| **Description** | As an authenticated Patient, I want to view and update my personal, contact, location, medical, and emergency-contact information so that my profile remains accurate. |
+| **Acceptance Criteria** | 1. The system must display only the profile associated with the authenticated patient.<br>2. The profile must display the patient's personal, contact, location, medical, and emergency-contact information when available.<br>3. The patient must be able to update their names, email, phone number, date of birth, document type and number, address, department, municipality, blood type, allergies, existing conditions, and emergency-contact information.<br>4. The patient must be able to view, upload, and remove their profile photo.<br>5. The system must validate submitted values on the backend, including required fields, formats, lengths, dates, phone numbers, location, and blood type.<br>6. The system must enforce email and document uniqueness rules where applicable.<br>7. After an email change, the system must require verification of the new email address.<br>8. The system must preserve stored information when an update fails.<br>9. The system must display understandable Spanish-language success and validation messages that identify the relevant field when possible.<br>10. Successful changes must be saved and reflected in the profile.<br>11. The backend must enforce authentication, patient role, and ownership for profile updates and photo operations.<br>12. Patients must not be able to change their account role, account status, password, email-verification status, or profile ownership through the profile form or API.<br>13. The patient interface must work on mobile, tablet, laptop, and desktop without horizontal overflow.<br>14. The patient must be able to view, but not edit, their date of birth, document type, or document number from the profile.<br>15. The backend must reject patient profile requests that attempt to change the date of birth, document type, or document number.<br>16. Changes to these identity fields must be handled through an authorized administrative process.|
+| **Mockups** | N/A |
+| **Author** | [[@DeltaG8109](https://github.com/DeltaG8109)](https://github.com/DeltaG8109) |
 
-### User Story
+## Revision
 
-As an authenticated Patient, I want to view and update my permitted personal, contact, and medical profile information so that my information remains accurate and up to date.
-
-### Acceptance Criteria
-
-1. The system must display the authenticated patient's permitted profile information.
-2. The profile must display applicable personal details, including name, email, phone number, date of birth, document information, department, and municipality.
-3. The profile must display permitted medical information, including blood type, allergies, and existing conditions.
-4. The profile must support permitted address and emergency-contact information.
-5. The patient must be able to edit fields they are authorized to change.
-6. The system must validate all submitted values on the backend.
-7. The system must enforce email and document uniqueness rules where applicable.
-8. The system must validate emergency-contact information.
-9. The system must reject invalid updates and display understandable Spanish validation messages.
-10. The system must preserve existing information when an update fails.
-11. The system must confirm successful updates.
-12. The backend must enforce restrictions on sensitive identity and medical fields.
-
-### UI/UX Notes
-
-- Organize profile information into clear sections.
-- Provide Edit, Save Changes, and Cancel actions.
-- Keep the layout responsive and accessible.
-- Clearly identify required fields and validation errors.
-
-### Priority
-
-High
-
-## US-PAT-07 — Configure Notification Preferences
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
 
 ### User Story
 
