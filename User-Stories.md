@@ -447,62 +447,46 @@ As an authenticated patient, I want to reschedule an eligible appointment so tha
 
 # US-PAT-04 — Cancel Medical Appointment
 
-## User Story
-
-As an authenticated Patient, I want to cancel an eligible medical appointment so that I can release the reserved time when I can no longer attend.
-
-## Scope
-
-- Allow patients to cancel only their own confirmed appointments.
-- Require cancellation at least 24 hours before the scheduled start time.
-- Ask the patient to confirm before processing the cancellation.
-- Preserve the appointment record and cancellation history.
-- Make the cancelled appointment slot available again according to the existing booking rules.
-- Show cancellation feedback in Spanish.
-- Cancellation notifications through email, SMS, or WhatsApp are out of scope until the corresponding delivery services are implemented.
-
 ## Acceptance Criteria
 
-1. The system must display the cancellation action only for confirmed appointments scheduled at least 24 hours in the future.
-2. The system must clearly explain that cancellations require at least 24 hours’ notice.
-3. The patient must confirm the cancellation before the system processes it.
-4. The backend must use the authenticated patient identity and must not trust a patient identifier supplied by the client.
-5. The backend must verify appointment ownership, current status, eligibility, and the 24-hour cancellation deadline.
-6. The system must reject cancellation requests made less than 24 hours before the appointment.
-7. The system must reject cancellation of appointments that are not confirmed or are not owned by the authenticated patient.
-8. After successful cancellation, the appointment status must become `Cancelled`.
-9. The appointment record and its relevant history must be preserved.
-10. The cancelled time slot must become available according to the existing booking rules.
-11. The system must display a clear Spanish success message after cancellation.
-12. If cancellation fails, the system must display a clear Spanish error message and must not report success.
-13. The cancellation flow and appointment list must work on mobile, tablet, laptop, and desktop screens without horizontal overflow.
-14. The backend must enforce cancellation rules even when a request bypasses the user interface.
 
-## UI/UX Notes
 
-- Show a confirmation dialog before cancellation.
-- Explain the 24-hour cancellation restriction clearly.
-- Visually distinguish cancelled appointments from upcoming appointments.
-- Use Spanish for all patient-facing messages.
-- Follow the official SaludVital palette:
-  - Primary: `#123B73`
-  - Secondary: `#168DE2`
-  - Teal: `#13B8B0`
-  - Wellness: `#36A96B`
-  - Background: `#FFFFFF`
 
-## Out of Scope
 
-- Rescheduling appointments.
-- Cancelling appointments less than 24 hours before their scheduled start.
-- Doctor or administrator cancellation workflows.
-- Email, SMS, or WhatsApp cancellation notifications until notification delivery is implemented.
-- Feature-specific automated tests before Sprint 7, except checks required by GitHub Actions for a pull request or merge.
 
-## Priority
 
-High
 
+
+
+
+
+
+
+
+
+
+
+
+
+| Identifier | US-PAT-04 |
+|---|---|
+| **Name** | Cancel Medical Appointment |
+| **Description** | As an authenticated Patient, I want to cancel an eligible medical appointment so that I can release the reserved time when I can no longer attend. |
+| **Acceptance Criteria** | 1. The system must display the cancellation action only for confirmed appointments scheduled at least 24 hours in the future.<br>2. The system must clearly explain that cancellations require at least 24 hours’ notice.<br>3. The patient must confirm the cancellation before the system processes it.<br>4. The backend must use the authenticated patient identity and must not trust a patient identifier supplied by the client.<br>5. The backend must verify appointment ownership, current status, eligibility, and the 24-hour cancellation deadline.<br>6. The system must reject cancellation requests made less than 24 hours before the appointment.<br>7. The system must reject cancellation of appointments that are not confirmed or are not owned by the authenticated patient.<br>8. After successful cancellation, the appointment status must become `Cancelled`.<br>9. The appointment record and its relevant history must be preserved.<br>10. The cancelled time slot must become available according to the existing booking rules.<br>11. The system must display a clear Spanish success message after cancellation.<br>12. If cancellation fails, the system must display a clear Spanish error message and must not report success.<br>13. The cancellation flow and appointment list must work on mobile, tablet, laptop, and desktop screens without horizontal overflow.<br>14. The backend must enforce cancellation rules even when a request bypasses the user interface.|
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/DeltaG8109) |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
 
 
 # US-PAT-05 — View Diagnoses and Clinical History
