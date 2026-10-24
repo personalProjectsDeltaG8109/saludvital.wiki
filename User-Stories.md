@@ -594,35 +594,13 @@ High
 | Small |  |  |
 | Verifiable |  |  |
 
-# US-DOC-04 — Record and Complete a Medical Consultation
+# US-DOC-04 — Register and Complete a Medical Consultation
 
 | Identifier | US-DOC-04 |
 |---|---|
-| **Name** | Record and Complete a Medical Consultation |
-| **Description** | As an authenticated doctor, I want to record the clinical information from a consultation and complete it so that the patient's medical history stays up to date and the care provided is documented. |
-| **Acceptance Criteria** | 1. Only the doctor assigned to the appointment may record or modify the consultation information.<br>2. The system must associate the clinical record with the correct patient, appointment, and doctor.<br>3. The doctor must be able to complete the clinical fields defined by the system for the consultation.<br>4. The system must validate required fields before saving or completing the consultation.<br>5. The doctor must be able to save information for an in-progress consultation without marking it as complete.<br>6. The doctor must be able to complete the consultation once all required validations pass.<br>7. When the consultation is completed, the appointment and consultation statuses must remain consistent.<br>8. The system must preserve saved information and prevent duplicate records for the same visit.<br>9. Save errors must be displayed with clear messages and, whenever possible, without losing the entered data.<br>10. Before storing information, the backend must validate authorization, ownership, and data consistency.<br>11. The interface must be accessible and responsive on mobile phones, tablets, and computers. |
-| **Mockups** | N/A |
-| **Author** | [@DeltaG8109](https://github.com/DeltaG8109) |
-
-## Revision
-
-| Criteria | Comment | Made by |
-|---|---|---|
-| Complete |  |  |
-| Consistent |  |  |
-| Negotiable |  |  |
-| Valuable |  |  |
-| Estimable |  |  |
-| Small |  |  |
-| Verifiable |  |  |
-
-# US-DOC-05 — Register and Complete a Medical Consultation
-
-| Identifier | US-DOC-05 |
-|---|---|
 | **Name** | Register and Complete a Medical Consultation |
-| **Description** | As a doctor, I want to register a patient's care from their appointment, including the reason for the visit, vital signs, medical evaluation, diagnoses, and treatment, so that clinical information is securely stored and available for consultation. |
-| **Acceptance Criteria** | 1. The doctor must be able to start a consultation from an eligible appointment and view a summary of the patient and appointment.<br>2. The consultation must be recorded in stages: medical care, diagnosis, treatment, and completion.<br>3. During the medical care stage, the doctor must be able to record the reason for the visit, vital signs, and medical evaluation.<br>4. During the diagnosis stage, the doctor must be able to search for and add one or more diagnoses, as well as record notes.<br>5. During the treatment stage, the doctor must be able to add medications with dosage, frequency, and duration, recommendations, and optional medical orders.<br>6. The doctor must be able to save a draft and resume the consultation later without losing previously entered information.<br>7. Before completing the consultation, the system must display a complete summary for review.<br>8. Upon completion, the consultation must be associated with the corresponding appointment, patient, and doctor, and its status and completion date must be recorded.<br>9. Only the authorized doctor may view or modify the consultation. The backend must validate data and prevent unauthorized users from accessing clinical information.<br>10. The system must display loading, validation, and error states, and must not allow the consultation to be completed if required fields are missing. |
+| **Description** | As an authenticated doctor, I want to record, save, and resume a patient's consultation so that I can document the medical care provided and complete the consultation while preserving its clinical information. |
+| **Acceptance Criteria** | 1. The reason for the visit, the patient's current condition, blood pressure, heart rate, temperature, weight, height, and medical evaluation are required to complete the consultation.<br>2. The diagnosis and its notes are optional; the consultation can be completed without a diagnosis.<br>3. Medications, recommendations, and medical orders are optional. If a medication is added, its name, dosage, frequency, and duration are required.<br>4. The doctor must be able to save and retrieve a draft, review the consultation summary, and complete the consultation.<br>5. Upon completion, the consultation and appointment must be updated consistently.<br>6. The consultation start modal must be centered on the screen, and the consultation interface must display the elapsed time since the consultation began.<br>7. Automated tests are deferred until Sprint 7. |
 | **Mockups** | N/A |
 | **Author** | [@DeltaG8109](https://github.com/DeltaG8109) |
 
