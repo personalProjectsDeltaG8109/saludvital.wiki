@@ -311,7 +311,13 @@ The doctor dashboard shall show the doctor's appointments for the current day, i
 
 ### FR-043 — Doctor Appointment Search and Filtering
 
-Doctors shall be able to filter their own appointments by Pending, In Progress, Completed, and Cancelled status and search their own appointments by permitted patient information. Search results alone shall not grant access to clinical history. The backend shall authorize every protected read.
+Authenticated doctors shall be able to view and search only appointments assigned to their account. They shall be able to filter appointments by start date, end date, and the supported statuses Confirmed, Attended, and Cancelled. In Progress may appear as an appointment status, but it shall not be offered as a filter.
+
+Doctors shall be able to search their appointments by patient name or document number. Search, filters, status counts, and pagination shall apply only to the authenticated doctor's appointments. Search results alone shall not grant access to clinical history. The backend shall authorize every protected read and validate submitted filters.
+
+The appointment list shall display the appointment date and time, the patient's name and photo when available (or initials when no photo is available), the appointment reason or type when available, and its current status. It shall provide pagination and a clear empty state, and be accessible and responsive on mobile, tablet, laptop, and desktop.
+
+Specialty filtering, appointment exports, and consultation actions are outside the scope of this requirement.
 
 ### FR-044 — Start Consultation
 
