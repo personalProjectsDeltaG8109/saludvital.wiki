@@ -507,3 +507,29 @@
 | Estimable |  |  |
 | Small |  |  |
 | Verifiable |  |  |
+
+US-ADM-02 — Monitor WhatsApp Conversations and Appointment Requests
+User story
+As an authenticated administrator, I want to review the WhatsApp channel’s configuration, conversations, and appointment requests so that I can monitor incoming requests and chatbot activity on desktop and mobile.
+Acceptance criteria
+1. Only authenticated users with the Administrator role can access WhatsApp monitoring data.
+2. The summary shows the WhatsApp integration’s configuration state and counts from existing conversations, messages, and appointment requests.
+3. Administrators can switch between the summary, conversations, and appointment requests.
+4. Conversation and request lists are paginated and show only the identifying information needed to distinguish records.
+5. Message bodies, recipient addresses, credentials, and other sensitive content are not exposed in summaries or lists.
+6. Request and conversation statuses reflect persisted backend states and appear with Spanish labels.
+7. The mobile layout has no horizontal overflow, and tabs and controls support keyboard navigation.
+8. This story is read-only: it does not accept, reject, or create appointments.
+9. Existing models and dependencies are reused. Schema or dependency changes require a demonstrated need.
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
