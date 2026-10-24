@@ -1,151 +1,24 @@
-# User Stories
+# US-AUTH-01 — Patient Registration
 
-## US-AUTH-01 — Patient Registration
+| **Identifier** | **US-AUTH-01** |
+|---|---|
+| **Name** | Patient Registration |
+| **Description** | As a visitor, I want to register as a patient by providing my personal, identification, contact, health, and account information so that I can securely access SaludVital's patient services. |
+| **Acceptance Criteria** | 1. The `first_names` field is required, must contain non-whitespace text, and must not exceed 50 characters.<br>2. The `last_names` field is required, must contain non-whitespace text, and must not exceed 50 characters.<br>3. The `phone_number` field is required, must comply with the supported phone-number format, and must not exceed 15 characters. The same phone number may be used by multiple patient accounts.<br>4. The `date_of_birth` field is required, must use a date input control, must represent a valid calendar date, and must not be later than the current date.<br>5. The `document_type` field is required and must use a single-selection dropdown containing only `CC` (Cédula de Ciudadanía) and `CE` (Cédula de Extranjería).<br>6. The `document_number` field is required, must contain non-whitespace text, and must not exceed 15 characters. Its database column must use `VARCHAR(15)`. The value must comply with the validation rules for the selected document type, and the combination of document type and document number must be unique for each patient account.<br>7. The `department` field is required and must use a single-selection dropdown populated with supported departments. The system must reject unsupported values.<br>8. The `municipality` field is required and must use a single-selection dropdown populated only with municipalities belonging to the selected department. The dropdown must remain unavailable until a department is selected. Changing the department must clear any municipality selection that is no longer valid, and the server must validate the department-municipality relationship before creating the account.<br>9. The `address` field is optional, must not exceed 150 characters, and must use `VARCHAR(150)` in the database where appropriate. Leaving it empty must not prevent registration.<br>10. The `blood_type` field is optional and must use a single-selection dropdown containing only `A+`, `A-`, `B+`, `B-`, `AB+`, `AB-`, `O+`, and `O-`. Unsupported values must be rejected, and leaving the field empty must not prevent registration.<br>11. The `allergies` field is optional, must accept free-form text, and must not exceed 255 characters. Its database column must support up to 255 characters, using `VARCHAR(255)` where appropriate. Leaving it empty must not prevent registration.<br>12. The `existing_conditions` field is optional, must accept free-form text describing existing medical conditions, and must not exceed 255 characters. Its database column must support up to 255 characters, using `VARCHAR(255)` where appropriate. Leaving it empty must not prevent registration.<br>13. The `email` field is required, must contain a valid email address, and must not exceed 100 characters. Its database column must support up to 100 characters, and an email address already associated with an account must be rejected.<br>14. The `password` field is required and must contain at least 10 characters, including at least one uppercase letter, at least three lowercase letters, at least one numeric digit, and at least one special character. Passwords that fail any requirement must be rejected, clear feedback must be provided, and passwords must never be stored as plain text.<br>15. The `confirm_password` field is required, must enforce the same password requirements, and must match the `password` value exactly. Registration must be rejected if the values do not match, and the confirmation must not be stored as a separate credential.<br>16. The form must clearly distinguish required fields from optional fields.<br>17. All submitted values must be validated on both the client and server sides. Client-side validation must not replace server-side validation.<br>18. The system must display clear and specific validation messages for missing, invalid, or oversized values. If validation fails, the patient account must not be created.<br>19. The system should preserve valid form values when displaying validation errors, except for password fields when security requires clearing them.<br>20. The patient account must be created only after all required fields and applicable validation rules pass.<br>21. Optional fields left empty must be stored consistently according to the database design.<br>22. After successful registration, the system must display a confirmation message and provide a clear next step for signing in.<br>23. The system must protect personal and health information against unauthorized access.<br>24. Document and email uniqueness rules must be enforced at the database level where supported, preventing duplicate accounts during concurrent registration attempts. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
-**User Story**
+## Revision
 
-As a visitor, I want to register as a patient by providing my personal, identification, contact, health, and account information so that I can securely access SaludVital's patient services.
-
-### Acceptance Criteria
-
-#### 1. First Names
-
-1. The `first_names` field must be required.
-2. The field must accept text with a maximum length of 50 characters.
-3. The system must reject empty values and values containing only whitespace.
-4. The system must reject values exceeding 50 characters.
-
-#### 2. Last Names
-
-5. The `last_names` field must be required.
-6. The field must accept text with a maximum length of 50 characters.
-7. The system must reject empty values and values containing only whitespace.
-8. The system must reject values exceeding 50 characters.
-
-#### 3. Phone Number
-
-9. The `phone_number` field must be required.
-10. The field must accept a phone number with a maximum length of 15 characters.
-11. The system must validate the phone number against the supported phone-number format.
-12. The same phone number must be allowed in multiple patient accounts.
-13. The system must reject values exceeding 15 characters or values that do not comply with the supported format.
-
-#### 4. Date of Birth
-
-14. The `date_of_birth` field must be required.
-15. The field must use a date input control.
-16. The system must accept only valid calendar dates.
-17. The system must reject dates later than the current date.
-
-#### 5. Document Type
-
-18. The `document_type` field must be required.
-19. The field must use a single-selection dropdown.
-20. The dropdown must offer only the following options:
-    - `CC` — Cédula de Ciudadanía.
-    - `CE` — Cédula de Extranjería.
-21. The system must reject document types outside the supported options.
-
-#### 6. Document Number
-
-22. The `document_number` field must be required.
-23. The field must accept a maximum of 15 characters.
-24. The corresponding database field must use `VARCHAR(15)`.
-25. The system must reject empty values, values containing only whitespace, and values exceeding 15 characters.
-26. The document number must comply with the validation rules for the selected document type.
-27. The combination of document type and document number must not already belong to another patient account.
-
-#### 7. Department
-
-28. The `department` field must be required.
-29. The field must use a single-selection dropdown populated with supported departments.
-30. The system must reject values that do not correspond to valid department options.
-
-#### 8. Municipality
-
-31. The `municipality` field must be required.
-32. The field must use a single-selection dropdown populated with municipalities belonging to the selected department.
-33. The municipality dropdown must remain disabled or unavailable until a department is selected.
-34. When the user selects a department, the system must display only the municipalities associated with that department.
-35. When the department changes, the system must clear any previously selected municipality that is no longer valid.
-36. The system must validate the department-municipality relationship on the server before creating the account.
-
-#### 9. Residential Address
-
-37. The `address` field must be optional.
-38. The field must accept text with a maximum length of 150 characters.
-39. The corresponding database field must support a maximum length of 150 characters, using `VARCHAR(150)` where appropriate.
-40. The system must reject values exceeding 150 characters.
-41. Leaving the field empty must not prevent registration.
-
-#### 10. Blood Type
-
-42. The `blood_type` field must be optional.
-43. The field must use a single-selection dropdown.
-44. The dropdown must offer the eight standard blood types: A+, A-, B+, B-, AB+, AB-, O+, and O-.
-45. The system must reject unsupported blood-type values.
-46. Leaving the field empty must not prevent registration.
-
-#### 11. Allergies
-
-47. The `allergies` field must be optional.
-48. The field must allow the patient to enter free-form text.
-49. The field must accept a maximum of 255 characters.
-50. The corresponding database field must support a maximum length of 255 characters, using `VARCHAR(255)` where appropriate.
-51. The system must reject values exceeding 255 characters.
-52. Leaving the field empty must not prevent registration.
-
-#### 12. Existing Medical Conditions
-
-53. The `existing_conditions` field must be optional.
-54. The field must allow the patient to enter free-form text describing existing medical conditions.
-55. The field must accept a maximum of 255 characters.
-56. The corresponding database field must support a maximum length of 255 characters, using `VARCHAR(255)` where appropriate.
-57. The system must reject values exceeding 255 characters.
-58. Leaving the field empty must not prevent registration.
-
-#### 13. Email Address
-
-59. The `email` field must be required.
-60. The field must accept a maximum of 100 characters.
-61. The corresponding database field must support a maximum length of 100 characters.
-62. The system must validate the email address format.
-63. The system must reject email addresses exceeding 100 characters.
-64. An email address already associated with an account must not be accepted for a new registration.
-
-#### 14. Password
-
-65. The `password` field must be required.
-66. The password must contain at least 10 characters.
-67. The password must contain at least one uppercase letter.
-68. The password must contain at least three lowercase letters.
-69. The password must contain at least one numeric digit.
-70. The password must contain at least one special character.
-71. The system must reject passwords that fail any of these requirements.
-72. The system must provide clear feedback about the password requirements.
-73. The password must never be stored as plain text.
-
-#### 15. Confirm Password
-
-74. The `confirm_password` field must be required.
-75. The confirmation field must enforce the same password requirements as the `password` field.
-76. The `confirm_password` value must match the `password` value exactly.
-77. The system must reject registration when the values do not match.
-78. The system must not store the confirmation password as a separate credential.
-
-#### 16. General Registration Validation
-
-79. The form must clearly distinguish required fields from optional fields.
-80. The system must validate submitted values on both the client and server sides.
-81. Client-side validation must not replace server-side validation.
-82. The system must display clear and specific validation messages for missing, invalid, or oversized values.
-83. If validation fails, the system must not create the patient account.
-84. The system should preserve valid form values when displaying validation errors, except for password fields when security requires clearing them.
-85. The system must create the patient account only after all required fields and applicable validation rules pass.
-86. Optional fields left empty must be stored consistently according to the database design.
-87. After successful registration, the system must display a confirmation message and provide a clear next step for signing in.
-88. The system must protect personal and health information against unauthorized access.
-89. The system must enforce document and email uniqueness rules at the database level where supported, preventing duplicate accounts during concurrent registration attempts.
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
 
 ## US-AUTH-02 — User Login
 
