@@ -526,3 +526,92 @@ High
 | Estimable |  |  |
 | Small |  |  |
 | Verifiable |  |  |
+
+# US-DOC-01 — View Doctor Dashboard
+
+| Identifier | US-DOC-01 |
+|---|---|
+| **Name** | View Doctor Dashboard |
+| **Description** | As an authenticated doctor, I want a clean dashboard showing my key daily metrics, today’s agenda, and next appointment, so that I can quickly understand my workday and open the relevant authorized view. |
+| **Acceptance Criteria** | 1. After signing in, a doctor lands on their dashboard and sees a Spanish greeting and today’s appointment count.<br>2. The dashboard shows persisted counts for today’s appointments, active patients, consultations completed during the current week, and average consultation duration.<br>3. The active-patient count is based on unique patients with at least one completed consultation with this doctor in the previous rolling 12 months; each patient is counted once.<br>4. The **Today’s appointments** metric card is clickable across its full surface and opens the authenticated doctor’s agenda.<br>5. The **Active patients** metric card is clickable across its full surface and opens only the doctor’s authorized patient list.<br>6. The **Consultations this week** and **Average duration** metric cards show their values without report or statistics buttons and are not presented as links.<br>7. A **Today’s appointments** section remains visible and lists only appointments assigned to the authenticated doctor, with appointment time, patient name, reason when available, status, and permitted action.<br>8. A **Next appointment** section remains visible when the doctor has a future appointment and shows only the minimum information needed to identify and prepare for it.<br>9. The dashboard does not expose patient phone numbers, email addresses, or clinical history in its summary cards.<br>10. Eligible appointments expose the permitted consultation action; the backend remains responsible for authorization and consultation rules.<br>11. The WhatsApp help/contact panel and **Quick Access** section are absent from the dashboard.<br>12. Metric cards that navigate are keyboard accessible, have visible focus states, and have clear accessible names.<br>13. The dashboard is responsive on mobile, tablet, laptop, and desktop; metrics and appointment sections remain readable and usable.<br>14. Empty states are shown when there are no appointments today or no upcoming appointment.<br>15. All displayed metrics and appointments are scoped to the authenticated doctor; sample mockup values are not hardcoded. |
+| **Mockups** | Home doctor dashboard mockup provided by the product owner. |
+| **Author** | [@DeltaG8109](https://github.com/DeltaG8109) |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+
+# US-DOC-02 — View and Search Doctor Appointments
+
+| Identifier | US-DOC-02 |
+|---|---|
+| **Name** | View and Search Doctor Appointments |
+| **Description** | As an authenticated doctor, I want to view and find appointments assigned to me by date range, status, patient name, or document number, so that I can organize my schedule and locate the appointment I need. |
+| **Acceptance Criteria** | 1. Only authenticated users with the Doctor role can access the appointment page and its data.<br>2. The doctor can view only appointments assigned to their authenticated account; client-supplied identifiers cannot change this scope.<br>3. Each appointment displays its date and time, patient name, patient photo when available or initials when no photo exists, appointment reason or type when available, and current status.<br>4. The page displays appointment totals for All, Confirmed, Attended, and Cancelled appointments, with accurate counts for the authenticated doctor.<br>5. The doctor can filter appointments by start date and end date. The system validates the date range and rejects invalid ranges.<br>6. The doctor can filter by Confirmed, Attended, or Cancelled status. “In Progress” is not offered as a filter.<br>7. The doctor can search by patient name or document number, and results update as the doctor types.<br>8. Search and filters apply only to the authenticated doctor’s appointments. Searching does not grant access to the patient’s clinical history.<br>9. The appointment list supports pagination and displays the current page and result range.<br>10. The page displays clear Spanish feedback when appointments are found, when no appointments match the search or filters, or when the doctor has no appointments.<br>11. The page is keyboard accessible and responsive on mobile, tablet, laptop, and desktop.<br>12. This story does not start or complete consultations; those actions belong to their corresponding user stories. |
+| **Mockups** | Doctor appointments mockup: `my-appoinments.png` |
+| **Author** | [@DeltaG8109](https://github.com/DeltaG8109) |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+# US-DOC-03 — Start a Medical Consultation
+
+| Identifier | US-DOC-03 |
+|---|---|
+| **Name** | Start a Medical Consultation |
+| **Description** | As an authenticated doctor, I want to start a consultation for an eligible appointment so that I can record the patient's care securely and in an organized manner. |
+| **Acceptance Criteria** | 1. The system must allow only the doctor assigned to the appointment to start the consultation.<br>2. A consultation may be started only when the appointment has a status that allows care to begin, according to the system's rules.<br>3. Before starting care, the doctor must be able to access the necessary patient and appointment information.<br>4. When the consultation starts, the system must update the appointment status consistently.<br>5. The system must prevent duplicate consultations from being started for the same appointment.<br>6. If the consultation cannot be started, the system must explain why with a clear message.<br>7. The action must be available from the relevant appointment views.<br>8. Before starting the consultation, the backend must validate the doctor's identity, the appointment assignment, and the appointment status.<br>9. The interface must be accessible and responsive on mobile phones, tablets, and computers. |
+| **Mockups** | `my-appoinments.png` |
+| **Author** | [@DeltaG8109](https://github.com/DeltaG8109) |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+# US-DOC-04 — Record and Complete a Medical Consultation
+
+| Identifier | US-DOC-04 |
+|---|---|
+| **Name** | Record and Complete a Medical Consultation |
+| **Description** | As an authenticated doctor, I want to record the clinical information from a consultation and complete it so that the patient's medical history stays up to date and the care provided is documented. |
+| **Acceptance Criteria** | 1. Only the doctor assigned to the appointment may record or modify the consultation information.<br>2. The system must associate the clinical record with the correct patient, appointment, and doctor.<br>3. The doctor must be able to complete the clinical fields defined by the system for the consultation.<br>4. The system must validate required fields before saving or completing the consultation.<br>5. The doctor must be able to save information for an in-progress consultation without marking it as complete.<br>6. The doctor must be able to complete the consultation once all required validations pass.<br>7. When the consultation is completed, the appointment and consultation statuses must remain consistent.<br>8. The system must preserve saved information and prevent duplicate records for the same visit.<br>9. Save errors must be displayed with clear messages and, whenever possible, without losing the entered data.<br>10. Before storing information, the backend must validate authorization, ownership, and data consistency.<br>11. The interface must be accessible and responsive on mobile phones, tablets, and computers. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/DeltaG8109) |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
