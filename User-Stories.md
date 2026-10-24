@@ -42,27 +42,27 @@
 | Small |  |  |
 | Verifiable |  |  |
 
-## US-AUTH-03 — Password Recovery
+# US-AUTH-03 — Password Recovery
 
-**User Story**
+| **Identifier** | **US-AUTH-03** |
+|---|---|
+| **Name** | Password Recovery |
+| **Description** | As a registered user who has forgotten my password, I want to recover access to my account so that I can sign in again securely. |
+| **Acceptance Criteria** | 1. The login page must provide an option to initiate password recovery.<br>2. The system must allow the user to submit the account identifier required by the recovery process.<br>3. The system must display a generic confirmation that does not disclose whether an account exists for the submitted identifier.<br>4. The system must use a secure, time-limited recovery mechanism to authorize a password change.<br>5. Recovery credentials must be unique, unpredictable, and invalidated after use or expiration.<br>6. The system must reject expired, invalid, or previously used recovery credentials.<br>7. The new password must satisfy the application's password requirements.<br>8. The system must request confirmation of the new password and reject the change if the values do not match.<br>9. The system must store the new password securely and must never store it as plain text.<br>10. The system must confirm when the password has been changed successfully.<br>11. The system must not change the password when any required validation fails.<br>12. After recovery, the user must authenticate using the new password.<br>13. The system must handle recovery failures without revealing sensitive account information. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
-As a registered user who has forgotten my password, I want to recover access to my account so that I can sign in again securely.
+## Revision
 
-**Acceptance Criteria**
-
-1. The login page must provide an option to initiate password recovery.
-2. The system must allow the user to submit the account identifier required by the recovery process.
-3. The system must display a generic confirmation that does not disclose whether an account exists for the submitted identifier.
-4. The system must use a secure, time-limited recovery mechanism to authorize a password change.
-5. Recovery credentials must be unique, unpredictable, and invalidated after use or expiration.
-6. The system must reject expired, invalid, or previously used recovery credentials.
-7. The new password must satisfy the application's password requirements.
-8. The system must request confirmation of the new password and reject the change if the values do not match.
-9. The system must store the new password securely and must never store it as plain text.
-10. The system must confirm when the password has been changed successfully.
-11. The system must not change the password when any required validation fails.
-12. After recovery, the user must authenticate using the new password.
-13. The system must handle recovery failures without revealing sensitive account information.
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
 
 ## US-AUTH-04 — Secure User Logout
 
