@@ -513,3 +513,25 @@ High
 | Estimable |  |  |
 | Small |  |  |
 | Verifiable |  |  |
+
+# US-DOC-06 — View Assigned Patients, Appointments, and Clinical History
+
+| **Identifier** | **US-DOC-06** |
+|---|---|
+| **Name** | View Assigned Patients, Appointments, and Clinical History |
+| **Description** | As an authenticated doctor, I want to search patients connected to my assigned appointments and review their appointments and clinical history, so that I can understand the care already provided and prepare for follow-up. |
+| **Acceptance Criteria** | 1. The patient list must contain unique patients related to appointments assigned to the authenticated doctor. Client-supplied doctor IDs must not be allowed to expand access.<br>2. The doctor must be able to search the authorized patient list by name, document number, or phone number. Search results must remain scoped to that doctor.<br>3. Selecting a patient must display that patient's authorized clinical history and appointments without exposing another patient's information.<br>4. The patient detail panel must contain only the **Historial clínico** and **Citas** tabs.<br>5. The patient page must not display the **Registrar paciente**, **Nueva consulta**, **Información**, or **Documentos** actions or sections.<br>6. The appointments tab must show only appointments assigned to the authenticated doctor. The clinical history tab must show completed consultations associated with those appointments.<br>7. The doctor's desktop sidebar and mobile navigation must contain only **Inicio**, **Mis citas**, and **Pacientes**.<br>8. Search, patient selection, empty states, and pagination must provide clear feedback in Spanish and must not unexpectedly clear the selected patient.<br>9. The interface must adapt to mobile phones, tablets, and desktop screens without horizontal overflow and must support keyboard navigation.<br>10. Existing models, associations, authentication, and authorization rules must be reused. Database schema or dependency changes must be made only when a demonstrated need exists. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
