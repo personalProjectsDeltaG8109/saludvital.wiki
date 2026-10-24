@@ -485,3 +485,25 @@
 | Estimable |  |  |
 | Small |  |  |
 | Verifiable |  |  |
+
+
+## US-ADM-01 — Review Platform Activity from the Administrator Dashboard
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-01 |
+| **Name** | Review Platform Activity from the Administrator Dashboard |
+| **User Story** | As an authenticated administrator, I want an overview of SaludVital’s users, appointments, doctors, specialties, recent activity, and delivery alerts so that I can monitor day-to-day platform operations. |
+| **Acceptance Criteria** | 1. Only authenticated users with the Administrator role can access the dashboard and its data.<br>2. Summary cards show counts from existing records for registered and active users, today’s appointments and completed appointments, active doctors, and pending WhatsApp requests.<br>3. The weekly appointments chart distinguishes scheduled, completed, and cancelled appointments and uses a defined local date range.<br>4. Specialty distribution is calculated from existing appointments and specialties; counts and percentages reconcile with the displayed total.<br>5. Recent activity and system alerts come from existing audit and notification records. The dashboard does not present sample data as real.<br>6. Dashboard responses are bounded and contain only the data the interface needs. They do not expose message content or unnecessary patient information.<br>7. The dashboard follows the supplied desktop and mobile mockups, supports keyboard use, and has no horizontal overflow on phones, tablets, or computers.<br>8. Dates and visible interface text are in Spanish.<br>9. Existing models and dependencies are reused. Schema or dependency changes require a demonstrated need. |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
