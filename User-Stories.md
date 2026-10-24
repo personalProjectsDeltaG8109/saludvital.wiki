@@ -594,9 +594,32 @@ High
 | Small |  |  |
 | Verifiable |  |  |
 
-# US-DOC-04 — Register and Complete a Medical Consultation
 
-| Identifier | US-DOC-04 |
+# US-DOC-04 — Record and Complete a Medical Consultation
+
+| **Identifier** | **US-DOC-04** |
+|---|---|
+| **Name** | Record and Complete a Medical Consultation |
+| **Description** | As an authenticated doctor, I want to record the clinical information from a consultation and complete it so that the patient's medical history stays up to date and the care provided is documented. |
+| **Acceptance Criteria** | 1. Only the doctor assigned to the appointment may record or modify the consultation information.<br>2. The system must associate the clinical record with the correct patient, appointment, and doctor.<br>3. The doctor must be able to complete the clinical fields defined by the system for the consultation.<br>4. The system must validate required fields before saving or completing the consultation.<br>5. The doctor must be able to save information for an in-progress consultation without marking it as complete.<br>6. The doctor must be able to complete the consultation once all required validations pass.<br>7. When the consultation is completed, the appointment and consultation statuses must remain consistent.<br>8. The system must preserve saved information and prevent duplicate records for the same visit.<br>9. Save errors must be displayed with clear messages and, whenever possible, without losing the entered data.<br>10. Before storing information, the backend must validate authorization, ownership, and data consistency.<br>11. The interface must be accessible and responsive on mobile phones, tablets, and computers. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/DeltaG8109) |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+# US-DOC-05 — Register and Complete a Medical Consultation
+
+| Identifier | US-DOC-05 |
 |---|---|
 | **Name** | Register and Complete a Medical Consultation |
 | **Description** | As an authenticated doctor, I want to record, save, and resume a patient's consultation so that I can document the medical care provided and complete the consultation while preserving its clinical information. |
