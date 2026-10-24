@@ -86,105 +86,92 @@
 | Small |  |  |
 | Verifiable |  |  |
 
+
 ## US-AUTH-05 — Role-Based Access Control
 
-**User Story**
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-AUTH-05 |
+| **Name** | Role-Based Access Control |
+| **User Story** | As an authenticated user, I want the system to enforce permissions according to my assigned role so that I can access only the features and information authorized for me. |
+| **Acceptance Criteria** | 1. The system must recognize the roles Patient, Doctor, and Administrator.<br>2. Each protected feature must require authentication before access is granted.<br>3. The system must verify the user's permissions on the server for every protected operation.<br>4. Patients must not access doctor-only or administrator-only operations unless explicitly authorized by a separate permission.<br>5. Doctors must not access administrator-only operations unless explicitly authorized by a separate permission.<br>6. Administrators must access only the operations permitted by the administrator role and the application's authorization rules.<br>7. Hiding a menu item or button in the interface must not be considered sufficient authorization.<br>8. If an authenticated user attempts an unauthorized operation, the system must deny the request without exposing protected data.<br>9. The system must return or display an appropriate unauthorized or forbidden response according to whether authentication or permission is missing.<br>10. Changing client-side values, URLs, or submitted role information must not grant additional permissions.<br>11. The system must apply the same authorization rules to browser requests and direct requests to protected endpoints. |
 
-As an authenticated user, I want the system to enforce permissions according to my assigned role so that I can access only the features and information authorized for me.
+## Revision
 
-**Acceptance Criteria**
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
 
-1. The system must recognize the roles Patient, Doctor, and Administrator.
-2. Each protected feature must require authentication before access is granted.
-3. The system must verify the user's permissions on the server for every protected operation.
-4. Patients must not access doctor-only or administrator-only operations unless explicitly authorized by a separate permission.
-5. Doctors must not access administrator-only operations unless explicitly authorized by a separate permission.
-6. Administrators must access only the operations permitted by the administrator role and the application's authorization rules.
-7. Hiding a menu item or button in the interface must not be considered sufficient authorization.
-8. If an authenticated user attempts an unauthorized operation, the system must deny the request without exposing protected data.
-9. The system must return or display an appropriate unauthorized or forbidden response according to whether authentication or permission is missing.
-10. Changing client-side values, URLs, or submitted role information must not grant additional permissions.
-11. The system must apply the same authorization rules to browser requests and direct requests to protected endpoints.
 
 ## US-AUTH-06 — Authentication Session and Token Validation
 
-**User Story**
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-AUTH-06 |
+| **Name** | Authentication Session and Token Validation |
+| **User Story** | As a user of SaludVital, I want the system to validate my authentication session continuously so that expired, invalid, or inactive sessions cannot be used to access protected resources. |
+| **Acceptance Criteria** | 1. The system must validate authentication credentials or tokens before granting access to protected server resources.<br>2. The system must reject expired, invalid, malformed, or incorrectly signed authentication tokens.<br>3. The system must enforce the **3-minute inactivity limit** for Patients, Doctors, and Administrators.<br>4. The inactivity policy must be enforced consistently by the client and the server; client-side timers alone must not be sufficient.<br>5. Qualifying user activity must update the session's last-activity state through the approved session-management mechanism.<br>6. The system must ensure that automatic requests or background activity do not unintentionally keep an inactive session alive.<br>7. When 3 minutes of inactivity have elapsed, the server must reject further protected requests from that session.<br>8. The authentication mechanism must enforce expiration in a way that remains consistent with the inactivity policy, including any required token renewal or server-side session tracking.<br>9. After expiration, the client must clear its authentication state and redirect the user to the login page.<br>10. Requests made with an expired or invalid session must not return protected data or perform protected actions.<br>11. A user must authenticate again before accessing protected resources after session expiration.<br>12. The system must not trust client-provided role, expiration, or last-activity values without appropriate server-side validation.<br>13. Authentication failures must be handled without exposing token contents, secrets, or sensitive implementation details.<br>14. The system must preserve consistent authentication behavior across the Patient, Doctor, and Administrator areas. |
 
-As a user of SaludVital, I want the system to validate my authentication session continuously so that expired, invalid, or inactive sessions cannot be used to access protected resources.
+## Revision
 
-**Acceptance Criteria**
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
 
-1. The system must validate authentication credentials or tokens before granting access to protected server resources.
-2. The system must reject expired, invalid, malformed, or incorrectly signed authentication tokens.
-3. The system must enforce the **3-minute inactivity limit** for Patients, Doctors, and Administrators.
-4. The inactivity policy must be enforced consistently by the client and the server; client-side timers alone must not be sufficient.
-5. Qualifying user activity must update the session's last-activity state through the approved session-management mechanism.
-6. The system must ensure that automatic requests or background activity do not unintentionally keep an inactive session alive.
-7. When 3 minutes of inactivity have elapsed, the server must reject further protected requests from that session.
-8. The authentication mechanism must enforce expiration in a way that remains consistent with the inactivity policy, including any required token renewal or server-side session tracking.
-9. After expiration, the client must clear its authentication state and redirect the user to the login page.
-10. Requests made with an expired or invalid session must not return protected data or perform protected actions.
-11. A user must authenticate again before accessing protected resources after session expiration.
-12. The system must not trust client-provided role, expiration, or last-activity values without appropriate server-side validation.
-13. Authentication failures must be handled without exposing token contents, secrets, or sensitive implementation details.
-14. The system must preserve consistent authentication behavior across the Patient, Doctor, and Administrator areas.
 
 ## US-AUTH-07 — Patient Dashboard Access
 
-**User Story**
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-AUTH-07 |
+| **Name** | Patient Dashboard Access |
+| **User Story** | As an authenticated Patient, I want to access my patient dashboard so that I can use the services available to my account. |
+| **Acceptance Criteria** | 1. After successful login, a Patient must be redirected to the patient dashboard.<br>2. The dashboard must be accessible only to authenticated users with the Patient role.<br>3. The system must display the patient-facing interface and the features authorized for that role.<br>4. The dashboard must not expose another patient's private information.<br>5. If a Patient attempts to access a doctor-only or administrator-only resource, the system must deny access.<br>6. If the Patient's session is logged out or expires, the system must deny further access to protected dashboard resources.<br>7. After session expiration, the system must redirect the Patient to the login page.<br>8. The dashboard must display an appropriate error or feedback message when required information cannot be loaded.<br>9. Reloading or directly opening a protected dashboard URL must not bypass authentication or authorization. |
 
-As an authenticated Patient, I want to access my patient dashboard so that I can use the services available to my account.
+## Revision
 
-**Acceptance Criteria**
-
-1. After successful login, a Patient must be redirected to the patient dashboard.
-2. The dashboard must be accessible only to authenticated users with the Patient role.
-3. The system must display the patient-facing interface and the features authorized for that role.
-4. The dashboard must not expose another patient's private information.
-5. If a Patient attempts to access a doctor-only or administrator-only resource, the system must deny access.
-6. If the Patient's session is logged out or expires, the system must deny further access to protected dashboard resources.
-7. After session expiration, the system must redirect the Patient to the login page.
-8. The dashboard must display an appropriate error or feedback message when required information cannot be loaded.
-9. Reloading or directly opening a protected dashboard URL must not bypass authentication or authorization.
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
 
 ## US-AUTH-08 — Doctor Dashboard Access
 
-**User Story**
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-AUTH-08 |
+| **Name** | Doctor Dashboard Access |
+| **User Story** | As an authenticated Doctor, I want to access my doctor dashboard so that I can use the clinical and appointment-management features authorized for my account. |
+| **Acceptance Criteria** | 1. After successful login, a Doctor must be redirected to the doctor dashboard.<br>2. The dashboard must be accessible only to authenticated users with the Doctor role.<br>3. The system must display the doctor-facing interface and the features authorized for that role.<br>4. The Doctor must access only patient and appointment information permitted by the application's authorization rules.<br>5. The Doctor must not access administrator-only resources unless explicitly authorized.<br>6. If a Doctor attempts to access a protected resource without the required permission, the system must deny access.<br>7. If the Doctor's session is logged out or expires, the system must deny further access to protected dashboard resources.<br>8. After session expiration, the system must redirect the Doctor to the login page.<br>9. The dashboard must display appropriate feedback when required information cannot be loaded.<br>10. Reloading or directly opening a protected dashboard URL must not bypass authentication or authorization. |
 
-As an authenticated Doctor, I want to access my doctor dashboard so that I can use the clinical and appointment-management features authorized for my account.
+## Revision
 
-**Acceptance Criteria**
-
-1. After successful login, a Doctor must be redirected to the doctor dashboard.
-2. The dashboard must be accessible only to authenticated users with the Doctor role.
-3. The system must display the doctor-facing interface and the features authorized for that role.
-4. The Doctor must access only patient and appointment information permitted by the application's authorization rules.
-5. The Doctor must not access administrator-only resources unless explicitly authorized.
-6. If a Doctor attempts to access a protected resource without the required permission, the system must deny access.
-7. If the Doctor's session is logged out or expires, the system must deny further access to protected dashboard resources.
-8. After session expiration, the system must redirect the Doctor to the login page.
-9. The dashboard must display appropriate feedback when required information cannot be loaded.
-10. Reloading or directly opening a protected dashboard URL must not bypass authentication or authorization.
-
-## US-AUTH-09 — Administrator Dashboard Access
-
-**User Story**
-
-As an authenticated Administrator, I want to access the administrator dashboard so that I can manage the system using the permissions assigned to my role.
-
-**Acceptance Criteria**
-
-1. After successful login, an Administrator must be redirected to the administrator dashboard.
-2. The dashboard must be accessible only to authenticated users with the Administrator role.
-3. The system must display the administrative features authorized for that role.
-4. The system must validate administrator permissions on the server before performing protected operations.
-5. Patients and Doctors must not access administrator-only resources.
-6. Modifying client-side data or directly entering an administrator URL must not grant administrator permissions.
-7. If the Administrator's session is logged out or expires, the system must deny further access to protected dashboard resources.
-8. After session expiration, the system must redirect the Administrator to the login page.
-9. The dashboard must display appropriate feedback when required information cannot be loaded.
-10. Reloading or directly opening a protected dashboard URL must not bypass authentication or authorization.
-11. Administrative actions must be performed only when the authenticated user has the required permissions.
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
 
 ## US-PAT-01 — Book Medical Appointment
 
