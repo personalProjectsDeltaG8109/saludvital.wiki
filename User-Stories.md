@@ -64,27 +64,27 @@
 | Small |  |  |
 | Verifiable |  |  |
 
-## US-AUTH-04 — Secure User Logout
+# US-AUTH-04 — Secure User Logout
 
-**User Story**
+| **Identifier** | **US-AUTH-04** |
+|---|---|
+| **Name** | Secure User Logout |
+| **Description** | As an authenticated Patient, Doctor, or Administrator, I want to log out securely or have my session close automatically after inactivity so that my account and personal information remain protected. |
+| **Acceptance Criteria** | 1. The system must provide an explicit logout option to authenticated users.<br>2. When the user selects logout, the system must end the authenticated session according to the application's session-management policy.<br>3. The system must clear the client's authentication state and remove locally stored authentication credentials where applicable.<br>4. After logout, the system must redirect the user to the login page or another designated public page.<br>5. The system must prevent access to protected pages and resources after logout unless the user authenticates again.<br>6. The system must automatically log out the user after **3 consecutive minutes (180 seconds) without qualifying activity**.<br>7. The inactivity timeout must apply equally to Patients, Doctors, and Administrators.<br>8. Qualifying user activity must reset the inactivity timer according to the defined session policy.<br>9. Background polling, automatic refreshes, and other system-generated requests must not count as user activity unless explicitly defined by the session policy.<br>10. When the inactivity limit is reached, the system must clear the client's authentication state and redirect the user to the login page.<br>11. A user must not be able to regain access to protected resources simply by navigating backward in the browser after logout or session expiration.<br>12. Logout and automatic expiration must not expose authentication credentials or sensitive personal information.<br>13. The system must provide a clear message when the session expires due to inactivity. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
-As an authenticated Patient, Doctor, or Administrator, I want to log out securely or have my session close automatically after inactivity so that my account and personal information remain protected.
+## Revision
 
-**Acceptance Criteria**
-
-1. The system must provide an explicit logout option to authenticated users.
-2. When the user selects logout, the system must end the authenticated session according to the application's session-management policy.
-3. The system must clear the client's authentication state and remove locally stored authentication credentials where applicable.
-4. After logout, the system must redirect the user to the login page or another designated public page.
-5. The system must prevent access to protected pages and resources after logout unless the user authenticates again.
-6. The system must automatically log out the user after **3 consecutive minutes (180 seconds) without qualifying activity**.
-7. The inactivity timeout must apply equally to Patients, Doctors, and Administrators.
-8. Qualifying user activity must reset the inactivity timer according to the defined session policy.
-9. Background polling, automatic refreshes, and other system-generated requests must not count as user activity unless explicitly defined by the session policy.
-10. When the inactivity limit is reached, the system must clear the client's authentication state and redirect the user to the login page.
-11. A user must not be able to regain access to protected resources simply by navigating backward in the browser after logout or session expiration.
-12. Logout and automatic expiration must not expose authentication credentials or sensitive personal information.
-13. The system must provide a clear message when the session expires due to inactivity.
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
 
 ## US-AUTH-05 — Role-Based Access Control
 
