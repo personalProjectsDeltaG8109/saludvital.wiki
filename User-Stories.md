@@ -533,3 +533,25 @@ Acceptance criteria
 | Estimable |  |  |
 | Small |  |  |
 | Verifiable |  |  |
+
+
+## US-ADM-03 — Manage User Accounts and Roles
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-03 |
+| **Name** | Manage User Accounts and Roles |
+| **User Story** | As an authenticated administrator, I want to find user accounts, review their status and role, view profile photos, and edit patient or doctor profile information so that account records stay accurate and access to SaludVital remains controlled. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can access the user management page and its endpoints.<br>2. The account list shows paginated user summaries with name, email, role, status, profile type, and last sign-in when available.<br>3. Administrators can search by name or email and filter by role and status.<br>4. Existing patient and doctor photos appear; missing or unavailable photos fall back to initials.<br>5. Administrators can assign existing roles and activate or deactivate accounts without deleting them.<br>6. The system prevents administrators from removing their own access or disabling the last active administrator.<br>7. Administrators can edit patient and doctor profile fields in a role-specific dialog, including patient emergency contacts and doctor specialty.<br>8. The backend validates and transactionally saves changes, checks uniqueness, records an audit entry, and re-verifies changed email addresses.<br>9. Passwords, verification tokens, and clinical history are not exposed in the user editor.<br>10. The Spanish interface is responsive and supports keyboard navigation. |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
