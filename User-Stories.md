@@ -615,3 +615,25 @@ High
 | Estimable |  |  |
 | Small |  |  |
 | Verifiable |  |  |
+
+# US-DOC-05 — Register and Complete a Medical Consultation
+
+| Identifier | US-DOC-05 |
+|---|---|
+| **Name** | Register and Complete a Medical Consultation |
+| **Description** | As a doctor, I want to register a patient's care from their appointment, including the reason for the visit, vital signs, medical evaluation, diagnoses, and treatment, so that clinical information is securely stored and available for consultation. |
+| **Acceptance Criteria** | 1. The doctor must be able to start a consultation from an eligible appointment and view a summary of the patient and appointment.<br>2. The consultation must be recorded in stages: medical care, diagnosis, treatment, and completion.<br>3. During the medical care stage, the doctor must be able to record the reason for the visit, vital signs, and medical evaluation.<br>4. During the diagnosis stage, the doctor must be able to search for and add one or more diagnoses, as well as record notes.<br>5. During the treatment stage, the doctor must be able to add medications with dosage, frequency, and duration, recommendations, and optional medical orders.<br>6. The doctor must be able to save a draft and resume the consultation later without losing previously entered information.<br>7. Before completing the consultation, the system must display a complete summary for review.<br>8. Upon completion, the consultation must be associated with the corresponding appointment, patient, and doctor, and its status and completion date must be recorded.<br>9. Only the authorized doctor may view or modify the consultation. The backend must validate data and prevent unauthorized users from accessing clinical information.<br>10. The system must display loading, validation, and error states, and must not allow the consultation to be completed if required fields are missing. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/DeltaG8109) |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
