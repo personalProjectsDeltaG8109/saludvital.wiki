@@ -173,85 +173,48 @@
 | Small |  |  |
 | Verifiable |  |  |
 
+
 ## US-PAT-01 — Book Medical Appointment
 
-### User Story
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-PAT-01 |
+| **Name** | Book Medical Appointment |
+| **User Story** | As an authenticated Patient, I want to book a medical appointment by selecting a specialty, doctor, date, and available time slot so that I can receive medical care at a convenient time. |
+| **Acceptance Criteria** | 1. The system must allow the patient to select an active medical specialty.<br>2. The system must display eligible doctors associated with the selected specialty.<br>3. The patient must be able to select an appointment date based on the doctor's schedule and applicable exceptions.<br>4. Available appointment slots must use 30-minute intervals.<br>5. The system must exclude past dates, past time slots, occupied slots, blocked slots, and unavailable schedule periods.<br>6. The appointment start time must be at least 30 minutes after the booking request is submitted, and the server must enforce this minimum.<br>7. Changing the specialty must clear incompatible doctor, date, and time selections.<br>8. Before booking, the system must display a summary of the specialty, doctor, date, and time.<br>9. The patient must explicitly confirm the booking before the appointment is created.<br>10. The backend must revalidate availability and prevent conflicting or duplicate bookings, including concurrent requests.<br>11. If a slot becomes unavailable, the system must reject the booking and display a clear Spanish message.<br>12. After successful booking, the system must display confirmation and make the appointment available in My Appointments.<br>13. The interface must adapt to mobile, tablet, laptop, and desktop screens.<br>14. Only authenticated patients may create appointments for their own accounts.<br>15. A patient may have no more than two non-cancelled appointments on the same calendar day in Bogotá time, and no more than one non-cancelled appointment per specialty on that day. |
 
-As an authenticated Patient, I want to book a medical appointment by selecting a specialty, doctor, date, and available time slot so that I can receive medical care at a convenient time.
+## Revision
 
-### Acceptance Criteria
-
-1. The system must allow the patient to select an active medical specialty.
-2. The system must display eligible doctors associated with the selected specialty.
-3. The patient must be able to select an appointment date based on the doctor's schedule and applicable exceptions.
-4. Available appointment slots must use 30-minute intervals.
-5. The system must exclude past dates, past time slots, occupied slots, blocked slots, and unavailable schedule periods.
-6. The appointment start time must be at least 30 minutes after the booking request is submitted, and the server must enforce this minimum.
-7. Changing the specialty must clear incompatible doctor, date, and time selections.
-8. Before booking, the system must display a summary of the specialty, doctor, date, and time.
-9. The patient must explicitly confirm the booking before the appointment is created.
-10. The backend must revalidate availability and prevent conflicting or duplicate bookings, including concurrent requests.
-11. If a slot becomes unavailable, the system must reject the booking and display a clear Spanish message.
-12. After successful booking, the system must display confirmation and make the appointment available in My Appointments.
-13. The interface must adapt to mobile, tablet, laptop, and desktop screens.
-14. Only authenticated patients may create appointments for their own accounts.
-15. A patient may have no more than two non-cancelled appointments on the same calendar day in Bogotá time, and no more than one non-cancelled appointment per specialty on that day.
-
-### UI/UX Notes
-
-- Provide a clear step-by-step booking flow.
-- Display available slots using readable selection controls.
-- Use the SaludVital primary color (#123B73) and secondary color (#168DE2).
-- Provide loading, success, error, and empty states.
-
-### Priority
-
-High
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
 
 ## US-PAT-02 — View and Filter My Appointments
 
-### User Story
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-PAT-02 |
+| **Name** | View and Filter My Appointments |
+| **User Story** | As an authenticated Patient, I want to view and filter my appointments by status so that I can track upcoming appointments and review their history. |
+| **Acceptance Criteria** | 1. The system must display only appointments belonging to the authenticated patient.<br>2. Each appointment must display its specialty, doctor, date, time, and current status.<br>3. The patient must be able to view confirmed appointments.<br>4. The patient must be able to identify appointments that have been rescheduled and see their current scheduled date and time.<br>5. The patient must be able to view cancelled appointments.<br>6. The patient must be able to review attended appointments and their preserved history.<br>7. The interface must provide filters or tabs for the supported appointment statuses: Confirmed, In Progress, Attended, and Cancelled.<br>8. The system must preserve appointment history when an appointment is cancelled or rescheduled.<br>9. The system must display an appropriate empty state when no appointments match the selected filter.<br>10. The patient must be able to open appointment details in an accessible, centered modal when authorized.<br>11. The interface must adapt appointment cards or tables to smaller screens without horizontal overflow.<br>12. The backend must enforce patient ownership for every appointment query.<br>13. For each confirmed future appointment with fewer than three successful reschedules, the patient must have a shortcut in the appointment list that opens the rescheduling page with that appointment selected. The shortcut must not appear for ineligible appointments. |
 
-As an authenticated Patient, I want to view and filter my appointments by status so that I can track upcoming appointments and review their history.
+## Revision
 
-### Acceptance Criteria
-
-1. The system must display only appointments belonging to the authenticated patient.
-
-2. Each appointment must display its specialty, doctor, date, time, and current status.
-
-3. The patient must be able to view confirmed appointments.
-
-4. The patient must be able to identify appointments that have been rescheduled and see their current scheduled date and time.
-
-5. The patient must be able to view cancelled appointments.
-
-6. The patient must be able to review attended appointments and their preserved history.
-
-7. The interface must provide filters or tabs for the supported appointment statuses: Confirmed, In Progress, Attended, and Cancelled.
-
-8. The system must preserve appointment history when an appointment is cancelled or rescheduled.
-
-9. The system must display an appropriate empty state when no appointments match the selected filter.
-
-10. The patient must be able to open appointment details in an accessible, centered modal when authorized.
-
-11. The interface must adapt appointment cards or tables to smaller screens without horizontal overflow.
-
-12. The backend must enforce patient ownership for every appointment query.
-
-13. For each confirmed future appointment with fewer than three successful reschedules, the patient must have a shortcut in the appointment list that opens the rescheduling page with that appointment selected. The shortcut must not appear for ineligible appointments.
-
-### UI/UX Notes
-
-- Provide clear status labels and distinguish them using both text and visual styling.
-- On desktop, use a structured list or table.
-- On mobile, use compact appointment cards.
-- Provide a clear action to open appointment details.
-
-### Priority
-
-High
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
 
 # US-PAT-03 — Reschedule Medical Appointment
 
