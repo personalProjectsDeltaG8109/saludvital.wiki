@@ -20,25 +20,27 @@
 | Small |  |  |
 | Verifiable |  |  |
 
-## US-AUTH-02 — User Login
+# US-AUTH-02 — User Login
 
-**User Story**
+| **Identifier** | **US-AUTH-02** |
+|---|---|
+| **Name** | User Login |
+| **Description** | As a registered Patient, Doctor, or Administrator, I want to log in securely so that I can access the features authorized for my role. |
+| **Acceptance Criteria** | 1. The system must provide a login form for registered users.<br>2. The user must provide the required credentials to submit the form.<br>3. The system must validate the credentials against the registered account.<br>4. If the credentials are incorrect, the system must deny access and display a generic error message that does not reveal whether the account or password was incorrect.<br>5. The system must not establish an authenticated session when authentication fails.<br>6. When authentication succeeds, the system must establish an authenticated session using the application's approved authentication mechanism.<br>7. The system must identify the authenticated user's assigned role.<br>8. After successful login, the system must redirect the user to the dashboard corresponding to their assigned role: Patient, Doctor, or Administrator.<br>9. The user must not be allowed to select a role in the login form to gain permissions they have not been assigned.<br>10. The system must initialize the inactivity timeout policy when the authenticated session begins.<br>11. The system must not expose passwords, authentication secrets, or sensitive token values in error messages or application logs. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
-As a registered Patient, Doctor, or Administrator, I want to log in securely so that I can access the features authorized for my role.
+## Revision
 
-**Acceptance Criteria**
-
-1. The system must provide a login form for registered users.
-2. The user must provide the required credentials to submit the form.
-3. The system must validate the credentials against the registered account.
-4. If the credentials are incorrect, the system must deny access and display a generic error message that does not reveal whether the account or password was incorrect.
-5. The system must not establish an authenticated session when authentication fails.
-6. When authentication succeeds, the system must establish an authenticated session using the application's approved authentication mechanism.
-7. The system must identify the authenticated user's assigned role.
-8. After successful login, the system must redirect the user to the dashboard corresponding to their role: Patient, Doctor, or Administrator.
-9. The system must not allow the user to choose a role in the login form to gain permissions they have not been assigned.
-10. The system must initialize the inactivity timeout policy when the authenticated session begins.
-11. The system must not expose passwords, authentication secrets, or sensitive token values in error messages or application logs.
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
 
 ## US-AUTH-03 — Password Recovery
 
