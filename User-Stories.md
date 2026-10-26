@@ -95,6 +95,8 @@
 | **Name** | Role-Based Access Control |
 | **User Story** | As an authenticated user, I want the system to enforce permissions according to my assigned role so that I can access only the features and information authorized for me. |
 | **Acceptance Criteria** | 1. The system must recognize the roles Patient, Doctor, and Administrator.<br>2. Each protected feature must require authentication before access is granted.<br>3. The system must verify the user's permissions on the server for every protected operation.<br>4. Patients must not access doctor-only or administrator-only operations unless explicitly authorized by a separate permission.<br>5. Doctors must not access administrator-only operations unless explicitly authorized by a separate permission.<br>6. Administrators must access only the operations permitted by the administrator role and the application's authorization rules.<br>7. Hiding a menu item or button in the interface must not be considered sufficient authorization.<br>8. If an authenticated user attempts an unauthorized operation, the system must deny the request without exposing protected data.<br>9. The system must return or display an appropriate unauthorized or forbidden response according to whether authentication or permission is missing.<br>10. Changing client-side values, URLs, or submitted role information must not grant additional permissions.<br>11. The system must apply the same authorization rules to browser requests and direct requests to protected endpoints. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
@@ -117,6 +119,8 @@
 | **Name** | Authentication Session and Token Validation |
 | **User Story** | As a user of SaludVital, I want the system to validate my authentication session continuously so that expired, invalid, or inactive sessions cannot be used to access protected resources. |
 | **Acceptance Criteria** | 1. The system must validate authentication credentials or tokens before granting access to protected server resources.<br>2. The system must reject expired, invalid, malformed, or incorrectly signed authentication tokens.<br>3. The system must enforce the **3-minute inactivity limit** for Patients, Doctors, and Administrators.<br>4. The inactivity policy must be enforced consistently by the client and the server; client-side timers alone must not be sufficient.<br>5. Qualifying user activity must update the session's last-activity state through the approved session-management mechanism.<br>6. The system must ensure that automatic requests or background activity do not unintentionally keep an inactive session alive.<br>7. When 3 minutes of inactivity have elapsed, the server must reject further protected requests from that session.<br>8. The authentication mechanism must enforce expiration in a way that remains consistent with the inactivity policy, including any required token renewal or server-side session tracking.<br>9. After expiration, the client must clear its authentication state and redirect the user to the login page.<br>10. Requests made with an expired or invalid session must not return protected data or perform protected actions.<br>11. A user must authenticate again before accessing protected resources after session expiration.<br>12. The system must not trust client-provided role, expiration, or last-activity values without appropriate server-side validation.<br>13. Authentication failures must be handled without exposing token contents, secrets, or sensitive implementation details.<br>14. The system must preserve consistent authentication behavior across the Patient, Doctor, and Administrator areas. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
@@ -139,6 +143,8 @@
 | **Name** | Patient Dashboard Access |
 | **User Story** | As an authenticated Patient, I want to access my patient dashboard so that I can use the services available to my account. |
 | **Acceptance Criteria** | 1. After successful login, a Patient must be redirected to the patient dashboard.<br>2. The dashboard must be accessible only to authenticated users with the Patient role.<br>3. The system must display the patient-facing interface and the features authorized for that role.<br>4. The dashboard must not expose another patient's private information.<br>5. If a Patient attempts to access a doctor-only or administrator-only resource, the system must deny access.<br>6. If the Patient's session is logged out or expires, the system must deny further access to protected dashboard resources.<br>7. After session expiration, the system must redirect the Patient to the login page.<br>8. The dashboard must display an appropriate error or feedback message when required information cannot be loaded.<br>9. Reloading or directly opening a protected dashboard URL must not bypass authentication or authorization. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
@@ -160,6 +166,8 @@
 | **Name** | Doctor Dashboard Access |
 | **User Story** | As an authenticated Doctor, I want to access my doctor dashboard so that I can use the clinical and appointment-management features authorized for my account. |
 | **Acceptance Criteria** | 1. After successful login, a Doctor must be redirected to the doctor dashboard.<br>2. The dashboard must be accessible only to authenticated users with the Doctor role.<br>3. The system must display the doctor-facing interface and the features authorized for that role.<br>4. The Doctor must access only patient and appointment information permitted by the application's authorization rules.<br>5. The Doctor must not access administrator-only resources unless explicitly authorized.<br>6. If a Doctor attempts to access a protected resource without the required permission, the system must deny access.<br>7. If the Doctor's session is logged out or expires, the system must deny further access to protected dashboard resources.<br>8. After session expiration, the system must redirect the Doctor to the login page.<br>9. The dashboard must display appropriate feedback when required information cannot be loaded.<br>10. Reloading or directly opening a protected dashboard URL must not bypass authentication or authorization. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
@@ -182,6 +190,8 @@
 | **Name** | Book Medical Appointment |
 | **User Story** | As an authenticated Patient, I want to book a medical appointment by selecting a specialty, doctor, date, and available time slot so that I can receive medical care at a convenient time. |
 | **Acceptance Criteria** | 1. The system must allow the patient to select an active medical specialty.<br>2. The system must display eligible doctors associated with the selected specialty.<br>3. The patient must be able to select an appointment date based on the doctor's schedule and applicable exceptions.<br>4. Available appointment slots must use 30-minute intervals.<br>5. The system must exclude past dates, past time slots, occupied slots, blocked slots, and unavailable schedule periods.<br>6. The appointment start time must be at least 30 minutes after the booking request is submitted, and the server must enforce this minimum.<br>7. Changing the specialty must clear incompatible doctor, date, and time selections.<br>8. Before booking, the system must display a summary of the specialty, doctor, date, and time.<br>9. The patient must explicitly confirm the booking before the appointment is created.<br>10. The backend must revalidate availability and prevent conflicting or duplicate bookings, including concurrent requests.<br>11. If a slot becomes unavailable, the system must reject the booking and display a clear Spanish message.<br>12. After successful booking, the system must display confirmation and make the appointment available in My Appointments.<br>13. The interface must adapt to mobile, tablet, laptop, and desktop screens.<br>14. Only authenticated patients may create appointments for their own accounts.<br>15. A patient may have no more than two non-cancelled appointments on the same calendar day in Bogotá time, and no more than one non-cancelled appointment per specialty on that day. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
@@ -203,6 +213,8 @@
 | **Name** | View and Filter My Appointments |
 | **User Story** | As an authenticated Patient, I want to view and filter my appointments by status so that I can track upcoming appointments and review their history. |
 | **Acceptance Criteria** | 1. The system must display only appointments belonging to the authenticated patient.<br>2. Each appointment must display its specialty, doctor, date, time, and current status.<br>3. The patient must be able to view confirmed appointments.<br>4. The patient must be able to identify appointments that have been rescheduled and see their current scheduled date and time.<br>5. The patient must be able to view cancelled appointments.<br>6. The patient must be able to review attended appointments and their preserved history.<br>7. The interface must provide filters or tabs for the supported appointment statuses: Confirmed, In Progress, Attended, and Cancelled.<br>8. The system must preserve appointment history when an appointment is cancelled or rescheduled.<br>9. The system must display an appropriate empty state when no appointments match the selected filter.<br>10. The patient must be able to open appointment details in an accessible, centered modal when authorized.<br>11. The interface must adapt appointment cards or tables to smaller screens without horizontal overflow.<br>12. The backend must enforce patient ownership for every appointment query.<br>13. For each confirmed future appointment with fewer than three successful reschedules, the patient must have a shortcut in the appointment list that opens the rescheduling page with that appointment selected. The shortcut must not appear for ineligible appointments. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
@@ -222,7 +234,7 @@
 |---|---|
 | **Name** | Reschedule Medical Appointment |
 | **Description** | As an authenticated patient, I want to reschedule an eligible appointment so that I can choose another available time when my plans change. |
-| **Acceptance Criteria** | 1. Only the authenticated patient who owns the appointment can reschedule it.<br>2. Only confirmed appointments can be rescheduled.<br>3. A confirmed appointment remains eligible for rescheduling while its current scheduled start time is in the future. There is no 24-hour restriction on the original appointment.<br>4. Each appointment can be rescheduled a maximum of three times.<br>5. The patient must keep the same doctor when selecting a new date and time.<br>6. Replacement slots must follow the assigned doctor's availability and start at least 30 minutes after the rescheduling request is submitted.<br>7. The system must reject a slot that is unavailable, conflicts with another appointment, or violates the patient's booking limits.<br>8. When the change is submitted, the server must revalidate ownership, confirmed status, that the original appointment has not started, the three-reschedule limit, the 30-minute minimum for the replacement slot, and slot availability.<br>9. Concurrent requests must not book the same doctor slot.<br>10. Updating the appointment and recording its reschedule history must succeed or fail as one atomic operation.<br>11. The history must preserve the previous and new appointment date and time.<br>12. Before saving, the patient must see a confirmation dialog with the current and proposed appointment times.<br>13. The patient must be able to cancel the confirmation without changing the appointment.<br>14. The system must show success or failure feedback in Spanish in a centered modal.<br>15. After a successful reschedule, the form must clear its selected appointment, date, and time.<br>16. From the dashboard, selecting “Reprogramar cita” for an eligible upcoming appointment must open the form with that appointment selected.<br>17. If the dashboard appointment is not eligible, the system must explain why in a modal without navigating to the rescheduling form.<br>18. The interface must work on mobile without horizontal overflow and use the official SaludVital palette. |
+| **Acceptance Criteria** | 1. Only the authenticated patient who owns the appointment can reschedule it.<br>2. Only confirmed appointments can be rescheduled.<br>3. A confirmed appointment remains eligible for rescheduling while its current scheduled start time is in the future. There is no 24-hour restriction on the original appointment.<br>4. Each appointment can be rescheduled a maximum of three times.<br>5. The patient must keep the same doctor when selecting a new date and time.<br>6. Replacement slots must follow the assigned doctor's availability and start at least 30 minutes after the rescheduling request is submitted.<br>7. The system must reject a slot that is unavailable, conflicts with another appointment, or violates the patient's booking limits.<br>8. When the change is submitted, the server must revalidate ownership, confirmed status, that the original appointment has not started, the three-reschedule limit, the 30-minute minimum for the replacement slot, and slot availability.<br>9. Concurrent requests must not book the same doctor slot.<br>10. Updating the appointment and recording its reschedule history must succeed or fail as one atomic operation.<br>11. The history must preserve the previous and new appointment date and time.<br>12. Before saving, the patient must see a confirmation dialog with the current and proposed appointment times.<br>13. The patient must be able to cancel the confirmation without changing the appointment.<br>14. The system must show success or failure feedback in Spanish in a centered modal.<br>15. After a successful reschedule, the form must clear its selected appointment, date, and time.<br>16. From the dashboard, selecting “Reprogramar cita” for an eligible upcoming appointment must open the form with that appointment selected.<br>17. If the dashboard appointment is not eligible, the system must explain why in a modal without navigating to the rescheduling form.<br>18. The interface must work on mobile without horizontal overflow and use the official SaludVital palette.|
 | **Mockups** | N/A |
 | **Author** | [@DeltaG8109](https://github.com/DeltaG8109) |
 
@@ -495,6 +507,8 @@
 | **Name** | Review Platform Activity from the Administrator Dashboard |
 | **User Story** | As an authenticated administrator, I want an overview of SaludVital’s users, appointments, doctors, specialties, recent activity, and delivery alerts so that I can monitor day-to-day platform operations. |
 | **Acceptance Criteria** | 1. Only authenticated users with the Administrator role can access the dashboard and its data.<br>2. Summary cards show counts from existing records for registered and active users, today’s appointments and completed appointments, active doctors, and pending WhatsApp requests.<br>3. The weekly appointments chart distinguishes scheduled, completed, and cancelled appointments and uses a defined local date range.<br>4. Specialty distribution is calculated from existing appointments and specialties; counts and percentages reconcile with the displayed total.<br>5. Recent activity and system alerts come from existing audit and notification records. The dashboard does not present sample data as real.<br>6. Dashboard responses are bounded and contain only the data the interface needs. They do not expose message content or unnecessary patient information.<br>7. The dashboard follows the supplied desktop and mobile mockups, supports keyboard use, and has no horizontal overflow on phones, tablets, or computers.<br>8. Dates and visible interface text are in Spanish.<br>9. Existing models and dependencies are reused. Schema or dependency changes require a demonstrated need. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
@@ -517,7 +531,8 @@
 | **Name** | Monitor WhatsApp Conversations and Appointment Requests |
 | **User Story** | As an authenticated administrator, I want to review the WhatsApp channel’s configuration, conversations, and appointment requests so that I can monitor incoming requests and chatbot activity on desktop and mobile. |
 | **Acceptance Criteria** | 1. Only authenticated users with the Administrator role can access WhatsApp monitoring data.<br>2. The summary shows the WhatsApp integration’s configuration state and counts from existing conversations, messages, and appointment requests.<br>3. Administrators can switch between the summary, conversations, and appointment requests.<br>4. Conversation and request lists are paginated and show only the identifying information needed to distinguish records.<br>5. Message bodies, recipient addresses, credentials, and other sensitive content are not exposed in summaries or lists.<br>6. Request and conversation statuses reflect persisted backend states and appear with Spanish labels.<br>7. The mobile layout has no horizontal overflow, and tabs and controls support keyboard navigation.<br>8. This story is read-only: it does not accept, reject, or create appointments.<br>9. Existing models and dependencies are reused. Schema or dependency changes require a demonstrated need. |
-
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
@@ -540,6 +555,8 @@
 | **Name** | Manage User Accounts and Roles |
 | **User Story** | As an authenticated administrator, I want to find user accounts, review their status and role, view profile photos, and edit patient or doctor profile information so that account records stay accurate and access to SaludVital remains controlled. |
 | **Acceptance Criteria** | 1. Only authenticated administrators can access the user management page and its endpoints.<br>2. The account list shows paginated user summaries with name, email, role, status, profile type, and last sign-in when available.<br>3. Administrators can search by name or email and filter by role and status.<br>4. Existing patient and doctor photos appear; missing or unavailable photos fall back to initials.<br>5. Administrators can assign existing roles and activate or deactivate accounts without deleting them.<br>6. The system prevents administrators from removing their own access or disabling the last active administrator.<br>7. Administrators can edit patient and doctor profile fields in a role-specific dialog, including patient emergency contacts and doctor specialty.<br>8. The backend validates and transactionally saves changes, checks uniqueness, records an audit entry, and re-verifies changed email addresses.<br>9. Passwords, verification tokens, and clinical history are not exposed in the user editor.<br>10. The Spanish interface is responsive and supports keyboard navigation. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
@@ -561,6 +578,8 @@
 | **Name** | Create Doctor |
 | **User Story** | As an authenticated administrator, I want to register a doctor through a dedicated form so that the doctor can join SaludVital and receive access to the features authorized for their role. |
 | **Acceptance Criteria** | 1. Only authenticated administrators can access the doctor registration page and its endpoints.<br>2. The Doctors page provides a clearly visible action that opens a dedicated registration page.<br>3. The form includes the personal, contact, and professional fields supported by the current schema and requirements.<br>4. The administrator can assign a specialty from the existing active specialty catalog.<br>5. The form allows the administrator to upload a doctor photo in a supported image format and shows a preview.<br>6. The backend validates required fields, email format, specialty eligibility, photo content, and uniqueness constraints.<br>7. Invalid submissions show understandable errors without discarding all entered information.<br>8. The doctor account and profile are created transactionally using the existing Doctor role and authentication workflow; passwords are never stored in plain text.<br>9. Successful creation shows confirmation, and the doctor appears in the directory when filters allow it.<br>10. The form is responsive, stacks fields on narrow screens, and has no horizontal overflow. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
@@ -582,6 +601,8 @@
 | **Name** | View Doctor Details |
 | **User Story** | As an authenticated administrator, I want to view a doctor's detailed profile so that I can review the information supported by SaludVital and the doctor's schedule configuration. |
 | **Acceptance Criteria** | 1. Only authenticated administrators can access doctor details and their endpoints.<br>2. Each doctor in the directory has an action that opens a dedicated profile view.<br>3. The profile displays the doctor's photo or initials, name, email, specialty, account status, and other supported professional information.<br>4. The profile indicates whether a schedule is configured and displays available schedule details using the existing scheduling data.<br>5. The profile provides access to the doctor's edit and status management actions.<br>6. The view does not expose passwords, verification tokens, or other sensitive authentication data.<br>7. Missing doctors return an appropriate not-found response, and errors do not expose stack traces or sensitive details.<br>8. The profile is readable and usable on desktop, tablet, and mobile screens. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
@@ -603,6 +624,8 @@
 | **Name** | Edit Doctor Information |
 | **User Story** | As an authenticated administrator, I want to update a doctor's profile information so that professional and contact details remain accurate in SaludVital. |
 | **Acceptance Criteria** | 1. Only authenticated administrators can update doctor information.<br>2. The Doctors directory and doctor profile provide an edit action that opens the existing profile editor with current information prefilled.<br>3. Administrators can update fields supported by the schema, including the doctor's name, email, professional information, and specialty.<br>4. System-managed identifiers, passwords, and verification tokens cannot be edited through profile fields.<br>5. The administrator can replace or remove the doctor's photo; the current photo remains intact if saving fails.<br>6. The backend validates required fields, email format, specialty eligibility, and uniqueness constraints.<br>7. Updates are saved transactionally, and successful changes appear in the profile and directory.<br>8. Specialty changes are validated against the existing specialty catalog, and relevant updates are audited without recording credentials.<br>9. Errors are shown without silently discarding the administrator's changes.<br>10. The editor is usable on desktop, tablet, and mobile screens. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
@@ -624,6 +647,8 @@
 | **Name** | Activate or Deactivate Doctor |
 | **User Story** | As an authenticated administrator, I want to activate or deactivate a doctor's account so that I can control the doctor's access and availability according to SaludVital's operational requirements. |
 | **Acceptance Criteria** | 1. The Doctors directory and doctor profile display the current account status consistently.<br>2. Administrators can activate or deactivate a doctor through an explicit action.<br>3. Deactivation requires confirmation that explains the immediate loss of access and the effect on future appointments.<br>4. The backend prevents deactivated accounts from accessing protected functionality.<br>5. Deactivation identifies future confirmed appointments for the doctor and cancels only those eligible appointments; past, in-progress, attended, and already-cancelled appointments remain unchanged.<br>6. Each cancelled appointment retains its history, including the administrator responsible and the cancellation reason.<br>7. Patients affected by cancellations are notified through the existing notification infrastructure and their communication preferences; delivery failures follow the existing retry mechanism.<br>8. The account status, appointment cancellations, appointment history, and audit record are updated consistently in a transaction.<br>9. Reactivation restores account status according to existing authentication requirements and does not recreate cancelled appointments.<br>10. The action and confirmation interface work on desktop, tablet, and mobile screens. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
@@ -645,6 +670,8 @@
 | **Name** | Assign Specialties to Doctors |
 | **User Story** | As an authenticated administrator, I want to assign an eligible specialty to a doctor so that the doctor is associated with the services they provide in SaludVital. |
 | **Acceptance Criteria** | 1. Administrators can select a specialty when registering a doctor and update it through the existing doctor profile editor.<br>2. Specialty options come from the existing specialty catalog and follow its active/inactive rules.<br>3. The backend validates specialty identifiers and rejects nonexistent or ineligible assignments.<br>4. Specialty updates preserve the existing doctor-specialty relationship and database referential integrity.<br>5. The assigned specialty appears in the doctor profile and directory and is used by appointment booking.<br>6. Relevant specialty changes are recorded in the existing audit system with the previous and new specialty identifiers.<br>7. Duplicate assignments are prevented where the data model supports multiple specialties. The current doctor schema supports one specialty per doctor.<br>8. Specialty selection and display remain usable on desktop, tablet, and mobile screens. |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
@@ -666,7 +693,7 @@
 | **Description** | As an authenticated administrator, I want to view and search registered medical specialties in SaludVital, so that I can identify available specialties and manage their information. |
 | **Acceptance Criteria** | 1. Only authenticated administrators can access the medical specialties section and its protected endpoints.<br>2. The system must display specialties stored in the database without using mock data.<br>3. Each specialty must display its name, description when available, and status.<br>4. The administrator must be able to search for specialties by name.<br>5. The administrator must be able to filter specialties by status when applicable.<br>6. The interface must display loading states, empty results, and errors.<br>7. Data must be retrieved from the backend and displayed correctly in Spanish.<br>8. The interface must be responsive across mobile phones, tablets, and desktop computers.<br>9. Queries must respect authorization rules and must not expose unnecessary information. |
 | **Mockups** | N/A |
-| **Author** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
@@ -688,7 +715,7 @@
 | **Description** | As an authenticated administrator, I want to register a medical specialty so that SaludVital can offer it and associate it with the corresponding doctors. |
 | **Acceptance Criteria** | 1. Only authenticated administrators can create medical specialties.<br>2. The form must allow the administrator to enter the name and other fields supported by the existing model.<br>3. The backend must validate required fields and their formats.<br>4. The system must prevent duplicates according to the uniqueness rules defined for medical specialties.<br>5. The information must be saved to the database using the existing architecture.<br>6. If errors occur, the system must inform the administrator without unnecessarily losing the entered data.<br>7. After creation, the new specialty must appear in the catalog.<br>8. The new specialty must integrate with the existing specialty selection mechanism for doctors.<br>9. The form must work correctly on mobile phones, tablets, and desktop computers. |
 | **Mockups** | N/A |
-| **Author** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
@@ -710,7 +737,7 @@
 | **Description** | As an authenticated administrator, I want to modify medical specialty information so that I can keep the SaludVital catalog up to date. |
 | **Acceptance Criteria** | 1. Only authenticated administrators can modify medical specialties.<br>2. The form must display the current information for the selected specialty.<br>3. The administrator must be able to modify the fields supported by the existing model.<br>4. The backend must validate the data and prevent duplicates when applicable.<br>5. Changes must be saved to the database and reflected in the catalog.<br>6. Editing a specialty must not improperly alter existing relationships between specialties and doctors.<br>7. Errors must be presented in an understandable manner.<br>8. Relevant changes must be recorded in the existing audit system, if that functionality is available.<br>9. The editing interface must be responsive across different screen sizes. |
 | **Mockups** | N/A |
-| **Author** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
@@ -732,7 +759,7 @@
 | **Description** | As an authenticated administrator, I want to activate or deactivate a medical specialty so that I can control whether it is available for future SaludVital operations without losing related historical information. |
 | **Acceptance Criteria** | 1. Only authenticated administrators can change a medical specialty's status.<br>2. The system must display the current status of each specialty.<br>3. Deactivation must require explicit confirmation.<br>4. Deactivation must not physically delete the specialty or its historical relationships.<br>5. Inactive specialties must no longer be available for new assignments or bookings, according to existing business rules.<br>6. The backend must validate specialty status before accepting new assignments.<br>7. Reactivation must allow the specialty to be used again according to existing business rules.<br>8. Relevant changes must be recorded in the audit system when applicable.<br>9. The operation must present errors safely and work on mobile devices and desktop computers. |
 | **Mockups** | N/A |
-| **Author** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
@@ -754,8 +781,8 @@
 | **Name** | View and Search Medical Appointments |
 | **Description** | As an authenticated administrator, I want to view, search, and filter medical appointments in SaludVital so that I can monitor scheduled consultations and quickly find specific appointment records. |
 | **Acceptance Criteria** | 1. Only authenticated administrators can access the medical appointments page and its protected endpoints.<br>2. The system must display appointments retrieved from existing database records without using mock data.<br>3. The page must display summary cards with appointment counts calculated from persisted records and the actual statuses supported by the application.<br>4. The interface must provide filters for date range, appointment status, specialty, and doctor, according to existing business rules.<br>5. Administrators must be able to search for appointments using supported patient-identification fields, such as name or identification document.<br>6. Search, filters, and pagination must work together consistently.<br>7. The appointment list must display the supported information needed to identify each record, including date, time, patient, specialty, doctor, and status.<br>8. The interface must not display the Pending status, including in summary cards, filters, tabs, badges, or status labels.<br>9. The system must display loading states, empty results, and understandable error messages in Spanish.<br>10. Appointment statuses and counts must reflect backend data and existing business rules.<br>11. The page must follow the supplied desktop and mobile reference image and adapt its layout to different screen sizes.<br>12. The interface must support keyboard navigation and must not produce horizontal overflow on mobile devices.<br>13. Existing models, authorization middleware, services, and dependencies must be reused wherever possible. Schema or dependency changes require a demonstrated need. |
-| **Mockups** | Supplied Medical Appointments desktop and mobile reference image. |
-| **Author** | N/A |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
@@ -777,8 +804,8 @@
 | **Name** | View Medical Appointment Details |
 | **Description** | As an authenticated administrator, I want to view the details of a medical appointment so that I can review its scheduling information, participants, and current status. |
 | **Acceptance Criteria** | 1. Only authenticated administrators can access appointment details and their protected endpoints.<br>2. Each appointment in the directory must provide an action to view its details.<br>3. The details view must display the information supported by the existing schema, including appointment date, time, patient, doctor, specialty, and current status.<br>4. Additional appointment information must only be displayed when supported by the existing data model and authorized business rules.<br>5. Appointment status must be retrieved from persisted backend data and displayed using the corresponding Spanish label.<br>6. The interface must not display the Pending status as an available or displayed appointment status.<br>7. The view must not expose passwords, authentication tokens, unrelated clinical history, or unnecessary sensitive information.<br>8. Missing appointments must return an appropriate not-found response.<br>9. Errors must be handled safely without exposing stack traces or sensitive technical information.<br>10. The view must provide access to permitted appointment-management actions when those actions are supported by the application.<br>11. The interface must be responsive and support keyboard navigation.<br>12. Existing appointment, patient, doctor, and specialty models and relationships must be reused. |
-| **Mockups** | Supplied Medical Appointments desktop and mobile reference image. |
-| **Author** | N/A |
+| **Mockups** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
@@ -801,7 +828,7 @@
 | **Description** | As an authenticated administrator, I want to create medical appointments for existing patients so that I can schedule consultations according to SaludVital's availability and eligibility rules. |
 | **Acceptance Criteria** | 1. Only authenticated administrators can access the appointment-creation page and its protected endpoints.<br>2. The appointments page must provide a clearly visible action to open the appointment-creation form.<br>3. The form must allow the administrator to select an existing patient, an eligible specialty, a compatible doctor, and an available date and time.<br>4. Patient, specialty, doctor, and availability options must come from existing application data.<br>5. The backend must validate required fields, record existence, doctor-specialty compatibility, availability, and applicable scheduling constraints.<br>6. The system must prevent conflicting bookings according to existing scheduling rules, including concurrent booking attempts where applicable.<br>7. Appointment creation must follow the existing booking workflow and must not bypass required confirmation or authorization rules.<br>8. The appointment must be saved using the existing data model and persistence architecture.<br>9. The system must not introduce the Pending status or invent new appointment statuses.<br>10. Validation errors must be displayed in understandable Spanish without unnecessarily discarding entered information.<br>11. After successful creation, the appointment must appear in the directory when the current filters allow it.<br>12. The form must be responsive, accessible by keyboard, and usable on mobile devices, tablets, and desktop computers.<br>13. Existing patient-booking functionality and database relationships must remain intact. |
 | **Mockups** | Appointment creation form based on the supplied Medical Appointments reference image and existing SaludVital design conventions. |
-| **Author** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
@@ -824,7 +851,7 @@
 | **Description** | As an authenticated administrator, I want to edit permitted appointment information and reschedule consultations so that appointment records remain accurate and scheduling conflicts are avoided. |
 | **Acceptance Criteria** | 1. Only authenticated administrators can modify appointments through the administrative interface and protected endpoints.<br>2. Eligible appointments must provide an action to open an editing form with the current information prefilled.<br>3. The administrator must be able to modify the appointment fields permitted by the existing business rules.<br>4. Date, time, doctor, or specialty changes must be allowed only when supported by the existing application and appointment lifecycle.<br>5. The backend must validate record existence, required fields, doctor-specialty compatibility, availability, and applicable scheduling constraints.<br>6. Rescheduling must not create conflicting bookings or bypass the existing scheduling rules.<br>7. The backend must reject changes that violate the permitted appointment lifecycle.<br>8. Updates must preserve data integrity and use transactions where necessary.<br>9. Relevant changes must be recorded through the existing audit infrastructure when required by the application's rules.<br>10. If saving fails, the original appointment must remain intact and the administrator must receive an understandable error message.<br>11. Successful changes must be reflected in the appointment details and directory.<br>12. The interface must not introduce or display the Pending status.<br>13. The editing form must be responsive and support keyboard navigation.<br>14. Existing appointment workflows and database relationships must be preserved. |
 | **Mockups** | Appointment editing interface based on the supplied Medical Appointments reference image and existing SaludVital design conventions. |
-| **Author** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
@@ -847,7 +874,7 @@
 | **Description** | As an authenticated administrator, I want to perform permitted appointment-status transitions so that appointment records accurately reflect changes in the consultation lifecycle. |
 | **Acceptance Criteria** | 1. Only authenticated administrators can perform appointment-status changes through the administrative interface and protected endpoints.<br>2. The directory and appointment details view must display the current persisted status consistently.<br>3. The system must offer only status transitions permitted by the existing appointment lifecycle and business rules.<br>4. Cancelling an appointment must require explicit confirmation and a cancellation reason when required by existing rules.<br>5. The backend must validate every requested transition and reject invalid or unsupported changes.<br>6. The system must reuse existing appointment status definitions and must not introduce the Pending status.<br>7. Cancelling an appointment must not physically delete the appointment or its historical relationships.<br>8. Where required, the system must record the responsible administrator, timestamp, and cancellation reason through existing persistence and audit mechanisms.<br>9. Patient notifications must use the existing notification infrastructure and communication preferences when required by business rules.<br>10. Notification failures must follow the existing error-handling or retry mechanism.<br>11. Status changes and associated records must remain consistent, using transactions where necessary.<br>12. Repeated requests and concurrent changes must be handled safely.<br>13. The interface must display confirmation and error messages in Spanish and remain responsive on mobile devices and desktop computers.<br>14. Existing cancellation workflows, including those associated with doctor deactivation, must remain consistent. |
 | **Mockups** | Status actions and confirmation dialogs based on the supplied Medical Appointments reference image and existing SaludVital design conventions. |
-| **Author** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
@@ -870,7 +897,7 @@
 | **Description** | As an authenticated administrator, I want to export medical appointment records using the selected filters so that I can review scheduling activity and prepare administrative reports. |
 | **Acceptance Criteria** | 1. Only authenticated administrators can access the appointment-export functionality and its protected endpoints.<br>2. The appointments page must provide an accessible Export action when export functionality is available.<br>3. The export must respect the supported date range, status, specialty, doctor, and patient-search filters.<br>4. Exported records must match the selected criteria and the directory's filtering rules.<br>5. The export format must follow existing project conventions or an explicitly approved requirement.<br>6. The export must use actual database records and must not include mock data.<br>7. The exported data must exclude passwords, authentication tokens, unrelated clinical history, and unnecessary sensitive information.<br>8. Dates, times, and status labels must follow the application's established locale and timezone conventions.<br>9. The export must not introduce the Pending status or fabricate status values.<br>10. Empty results must be handled without generating misleading sample records.<br>11. Large exports must be handled according to the application's existing performance and resource constraints.<br>12. Authorization and validation must be enforced on the server.<br>13. Errors must be handled safely and communicated in Spanish.<br>14. The Export action must be accessible by keyboard and usable across different screen sizes.<br>15. Existing models, database relationships, and dependencies must be reused wherever possible. |
 | **Mockups** | Export action integrated into the supplied Medical Appointments reference design. |
-| **Author** | N/A |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
