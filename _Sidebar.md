@@ -144,3 +144,48 @@
 <sub>Designed with passion. Built for better healthcare.</sub>
 
 </div>
+<hr>
+
+<div align="center">
+
+<h3>⚡ SYSTEM ANIMATION TEST</h3>
+
+<style>
+@keyframes pulseGlow {
+  0% {
+    opacity: 0.5;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0.5;
+    transform: scale(0.96);
+  }
+}
+
+#saludvital-animation-test {
+  color: #13B8B0;
+  font-weight: bold;
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+</style>
+
+<p id="saludvital-animation-test">
+  ◈ SALUDVITAL ONLINE ◈
+</p>
+
+<p id="saludvital-js-test">
+  JavaScript test pending...
+</p>
+
+<script>
+document.getElementById("saludvital-js-test").textContent =
+  "JavaScript executed successfully!";
+</script>
+
+</div>
+
+<hr>
