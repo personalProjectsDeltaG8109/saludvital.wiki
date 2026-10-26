@@ -1,191 +1,127 @@
 <div align="center">
 
-<img src="https://media.giphy.com/media/26tn33aiTi1jkl6H6/giphy.gif" width="190" alt="Digital technology animation">
+# 💠 SALUDVITAL
 
-<h2>💠 SALUDVITAL</h2>
-
-<p><b>ＮＥＸＴ  ＧＥＮ  ＨＥＡＬＴＨＣＡＲＥ</b></p>
-
-<p>
-  <code>HEALTH × TECHNOLOGY × INNOVATION</code>
-</p>
-
-<a href="Home">🚀 EXPLORE SALUDVITAL</a>
-
-<br><br>
-
-<img src="https://img.shields.io/badge/SYSTEM-HEALTHCARE-123B73?style=for-the-badge&logo=github&logoColor=white">
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=15&duration=2200&pause=700&color=13B8B0&center=true&vCenter=true&width=250&lines=HEALTHCARE+TECHNOLOGY;INNOVATION+FOR+BETTER+CARE;CONNECTING+HEALTH+AND+PEOPLE" alt="SaludVital animated introduction" />
 <br>
-<img src="https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-13B8B0?style=for-the-badge">
+<img src="https://img.shields.io/badge/PROJECT-IN_DEVELOPMENT-13B8B0?style=for-the-badge&logo=github&logoColor=white" alt="Project status" />
+
+</div>
+
+### 💻 CORE TECHNOLOGIES
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+
+<img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
+
+<img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express.js" />
+
+<img src="https://img.shields.io/badge/Pug-A86454?style=for-the-badge&logo=pug&logoColor=white" alt="Pug" />
+
+<img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
+
+<img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+
+<img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
+
+<img src="https://img.shields.io/badge/Sequelize-52B0E7?style=for-the-badge&logo=sequelize&logoColor=white" alt="Sequelize" />
+
+</div>
+
+### 🧪 TESTING & QUALITY
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/Jest-C21325?style=for-the-badge&logo=jest&logoColor=white" alt="Jest" />
+
+<img src="https://img.shields.io/badge/Supertest-303030?style=for-the-badge&logo=jest&logoColor=white" alt="Supertest" />
+
+<img src="https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white" alt="Playwright" />
+
+<img src="https://img.shields.io/badge/axe--core-7C3AED?style=for-the-badge&logo=accessibility&logoColor=white" alt="axe-core" />
+
+</div>
+
+### 🔧 DEVELOPMENT WORKFLOW
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
+
+<img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
 
 </div>
 
 ---
 
-### ◈ 01 / PROJECT CORE
+## ◈ NAVIGATION
 
-- 🏠 [[Home]]
-- 💎 [[Project Overview]]
-- 🎯 [[Vision and Scope]]
-- 🗺️ [[Project Roadmap]]
-- 👥 [[Stakeholders and Roles]]
+> 🏠 **START HERE**
 
----
+- 🧭 [[Home]]
+- 📖 [[Project Overview]]
+- 🎯 [[Project Objectives]]
+- 🗺️ [[Roadmap]]
 
-### ◈ 02 / REQUIREMENTS ENGINE
+> 🏥 **HEALTHCARE**
 
-- 📡 [[Functional Requirements]]
-- ⚙️ [[Non-Functional Requirements]]
-- 👤 [[User Stories]]
-- ✅ [[Acceptance Criteria]]
-- 📚 [[Business Rules]]
-- 🗂️ [[Product Backlog]]
-
----
-
-### ◈ 03 / SYSTEM ARCHITECTURE
-
-- 🧠 [[Architecture Overview]]
-- 🌐 [[System Context Diagram]]
-- 🧩 [[Component Diagram]]
-- 🏛️ [[Class Diagram]]
-- 🔄 [[Sequence Diagrams]]
-- 🚀 [[Deployment Diagram]]
-- 🔌 [[API Documentation]]
-
----
-
-### ◈ 04 / DATA SYSTEM
-
-- 🗄️ [[Database Design]]
-- 🔗 [[Entity Relationship Diagram]]
-- 📖 [[Data Dictionary]]
-- 🔐 [[Data Integrity and Security]]
-
----
-
-### ◈ 05 / DIGITAL EXPERIENCE
-
-- 🎨 [[UI Design System]]
-- 📱 [[Responsive Design]]
-- 🧑‍⚕️ [[Patient Interface]]
-- 🩺 [[Doctor Interface]]
-- 🛡️ [[Administrator Interface]]
+- 👤 [[Patient Management]]
+- 🩺 [[Doctor Management]]
+- 📅 [[Appointment Management]]
+- 🧬 [[Medical Specialties]]
 - 💬 [[WhatsApp Integration]]
 
----
+> ⚙️ **ENGINEERING**
 
-### ◈ 06 / QUALITY LAB
+- 🏗️ [[Architecture]]
+- 💻 [[Technology Stack]]
+- 🔌 [[API Documentation]]
+- 🗄️ [[Database Design]]
+- 🧪 [[Testing]]
+- 🚀 [[Deployment]]
 
-- 🧪 [[Testing Strategy]]
-- ⚡ [[Unit Testing]]
-- 🔗 [[Integration Testing]]
-- 🌐 [[End-to-End Testing]]
-- 📊 [[Test Coverage]]
-- 🐞 [[Bug Tracking]]
+> 📚 **DOCUMENTATION**
 
----
-
-### ◈ 07 / USER EXPERIENCE GUIDES
-
-- 📖 [[User Manual]]
-- 🧑 [[Patient Guide]]
-- 🩺 [[Doctor Guide]]
-- 🛡️ [[Administrator Guide]]
-- 💬 [[WhatsApp Guide]]
-- ❓ [[Frequently Asked Questions]]
-- 🆘 [[Troubleshooting Guide]]
-
----
-
-### ◈ 08 / DEVELOPER ZONE
-
-- 💻 [[Technical Manual]]
-- 🛠️ [[Installation Guide]]
-- 🔧 [[Environment Configuration]]
-- 📁 [[Project Structure]]
-- 🌿 [[Git Workflow]]
-- 🔀 [[Branching Strategy]]
-- 🔒 [[Security and Privacy]]
-
----
-
-### ◈ 09 / DEPLOYMENT PROTOCOL
-
-- 🚀 [[Deployment Guide]]
-- 🔐 [[Environment Variables]]
-- 🔄 [[Backup and Recovery]]
-- 🩹 [[Troubleshooting]]
+- 📋 [[User Stories]]
+- 🏃 [[Sprint Planning]]
+- 📝 [[Changelog]]
+- 🤝 [[Contributing]]
+- ❓ [[FAQ]]
 
 ---
 
 <div align="center">
 
+### ✨ ENGINEERING PRINCIPLES
+
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=12&duration=2400&pause=700&color=168DE2&center=true&vCenter=true&width=250&lines=CLEAN+CODE;AUTOMATED+TESTING;ACCESSIBLE+INTERFACES;RESPONSIVE+DESIGN;CONTINUOUS+IMPROVEMENT" alt="Engineering principles animation" />
+
 ---
 
-<img src="https://media.giphy.com/media/l0HlNaQ6gWfllcjDO/giphy.gif" width="150" alt="Technology animation">
+### 💙 OUR MISSION
 
-### 👨‍💻 PROJECT DEVELOPER
+*Technology should make healthcare more accessible, organized, and human.*
 
-**Juan Esteban Montoya Marín**
+<img src="https://img.shields.io/badge/HEALTHCARE-MEETS_TECHNOLOGY-123B73?style=for-the-badge" alt="Healthcare meets technology" />
 
-<code>ADSO · SENA · COLOMBIA</code>
+<img src="https://img.shields.io/badge/DESIGNED-FOR_PEOPLE-13B8B0?style=for-the-badge" alt="Designed for people" />
 
-<br>
+---
 
-<a href="https://github.com/personalProjectsDeltaG8109/saludvital">
-<img src="https://img.shields.io/badge/GITHUB-VIEW_REPOSITORY-123B73?style=for-the-badge&logo=github&logoColor=white">
-</a>
+### 🌐 CONNECT WITH THE PROJECT
 
-<br><br>
+[![GitHub](https://img.shields.io/badge/EXPLORE-GITHUB-111827?style=for-the-badge&logo=github&logoColor=white)](https://github.com/personalProjectsDeltaG8109/saludvital)
 
-**✦ SMART HEALTHCARE · BETTER LIVES ✦**
+[![Wiki](https://img.shields.io/badge/PROJECT-WIKI-123B73?style=for-the-badge&logo=github&logoColor=white)](https://github.com/personalProjectsDeltaG8109/saludvital/wiki)
 
-<sub>Designed with passion. Built for better healthcare.</sub>
+---
 
-</div>
-<hr>
+<sub>✦ SALUDVITAL · BUILT WITH PURPOSE ✦</sub>
 
-<div align="center">
+<sub>Healthcare · Technology · Quality · Innovation</sub>
 
-<h3>⚡ SYSTEM ANIMATION TEST</h3>
-
-<style>
-@keyframes pulseGlow {
-  0% {
-    opacity: 0.5;
-    transform: scale(0.96);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.04);
-  }
-  100% {
-    opacity: 0.5;
-    transform: scale(0.96);
-  }
-}
-
-#saludvital-animation-test {
-  color: #13B8B0;
-  font-weight: bold;
-  animation: pulseGlow 2s infinite ease-in-out;
-}
-</style>
-
-<p id="saludvital-animation-test">
-  ◈ SALUDVITAL ONLINE ◈
-</p>
-
-<p id="saludvital-js-test">
-  JavaScript test pending...
-</p>
-
-<script>
-document.getElementById("saludvital-js-test").textContent =
-  "JavaScript executed successfully!";
-</script>
+**Created by Juan Esteban Montoya Marín**
 
 </div>
-
-<hr>
