@@ -1,27 +1,38 @@
 <div align="center">
 
-<img src="https://media.giphy.com/media/3o7aD2saalBwwftBIY/giphy.gif" width="180" alt="Animated technology">
+<img src="https://media.giphy.com/media/26tn33aiTi1jkl6H6/giphy.gif" width="190" alt="Digital technology animation">
 
-# 💠 SALUDVITAL
+<h2>💠 SALUDVITAL</h2>
 
-### `NEXT-GEN HEALTHCARE`
+<p><b>ＮＥＸＴ  ＧＥＮ  ＨＥＡＬＴＨＣＡＲＥ</b></p>
 
-**✦ SMART HEALTHCARE · BETTER LIVING ✦**
+<p>
+  <code>HEALTH × TECHNOLOGY × INNOVATION</code>
+</p>
 
-[🚀 ENTER PROJECT](Home)
+<a href="Home">🚀 EXPLORE SALUDVITAL</a>
 
----
+<br><br>
+
+<img src="https://img.shields.io/badge/SYSTEM-HEALTHCARE-123B73?style=for-the-badge&logo=github&logoColor=white">
+<br>
+<img src="https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-13B8B0?style=for-the-badge">
 
 </div>
 
-### ◈ NAVIGATION SYSTEM
+---
 
-- 🏠 **[[Home]]**
+### ◈ 01 / PROJECT CORE
+
+- 🏠 [[Home]]
 - 💎 [[Project Overview]]
 - 🎯 [[Vision and Scope]]
 - 🗺️ [[Project Roadmap]]
+- 👥 [[Stakeholders and Roles]]
 
-### ◈ REQUIREMENTS CORE
+---
+
+### ◈ 02 / REQUIREMENTS ENGINE
 
 - 📡 [[Functional Requirements]]
 - ⚙️ [[Non-Functional Requirements]]
@@ -30,7 +41,9 @@
 - 📚 [[Business Rules]]
 - 🗂️ [[Product Backlog]]
 
-### ◈ SYSTEM ARCHITECTURE
+---
+
+### ◈ 03 / SYSTEM ARCHITECTURE
 
 - 🧠 [[Architecture Overview]]
 - 🌐 [[System Context Diagram]]
@@ -40,14 +53,18 @@
 - 🚀 [[Deployment Diagram]]
 - 🔌 [[API Documentation]]
 
-### ◈ DATA CENTER
+---
+
+### ◈ 04 / DATA SYSTEM
 
 - 🗄️ [[Database Design]]
 - 🔗 [[Entity Relationship Diagram]]
 - 📖 [[Data Dictionary]]
 - 🔐 [[Data Integrity and Security]]
 
-### ◈ USER EXPERIENCE
+---
+
+### ◈ 05 / DIGITAL EXPERIENCE
 
 - 🎨 [[UI Design System]]
 - 📱 [[Responsive Design]]
@@ -56,7 +73,9 @@
 - 🛡️ [[Administrator Interface]]
 - 💬 [[WhatsApp Integration]]
 
-### ◈ QUALITY CONTROL
+---
+
+### ◈ 06 / QUALITY LAB
 
 - 🧪 [[Testing Strategy]]
 - ⚡ [[Unit Testing]]
@@ -65,7 +84,9 @@
 - 📊 [[Test Coverage]]
 - 🐞 [[Bug Tracking]]
 
-### ◈ USER MANUALS
+---
+
+### ◈ 07 / USER EXPERIENCE GUIDES
 
 - 📖 [[User Manual]]
 - 🧑 [[Patient Guide]]
@@ -73,8 +94,11 @@
 - 🛡️ [[Administrator Guide]]
 - 💬 [[WhatsApp Guide]]
 - ❓ [[Frequently Asked Questions]]
+- 🆘 [[Troubleshooting Guide]]
 
-### ◈ DEVELOPER ZONE
+---
+
+### ◈ 08 / DEVELOPER ZONE
 
 - 💻 [[Technical Manual]]
 - 🛠️ [[Installation Guide]]
@@ -82,29 +106,41 @@
 - 📁 [[Project Structure]]
 - 🌿 [[Git Workflow]]
 - 🔀 [[Branching Strategy]]
-- 🧪 [[Testing Documentation]]
+- 🔒 [[Security and Privacy]]
 
-### ◈ DEPLOYMENT PROTOCOL
+---
+
+### ◈ 09 / DEPLOYMENT PROTOCOL
 
 - 🚀 [[Deployment Guide]]
-- 🔐 [[Security and Privacy]]
+- 🔐 [[Environment Variables]]
 - 🔄 [[Backup and Recovery]]
-- 🩹 [[Troubleshooting Guide]]
+- 🩹 [[Troubleshooting]]
 
 ---
 
 <div align="center">
 
+---
+
+<img src="https://media.giphy.com/media/l0HlNaQ6gWfllcjDO/giphy.gif" width="150" alt="Technology animation">
+
 ### 👨‍💻 PROJECT DEVELOPER
 
 **Juan Esteban Montoya Marín**
 
-`ADSO · SENA`
+<code>ADSO · SENA · COLOMBIA</code>
 
-💙 **SALUDVITAL**
+<br>
 
-[🐙 GitHub Repository](https://github.com/personalProjectsDeltaG8109/saludvital)
+<a href="https://github.com/personalProjectsDeltaG8109/saludvital">
+<img src="https://img.shields.io/badge/GITHUB-VIEW_REPOSITORY-123B73?style=for-the-badge&logo=github&logoColor=white">
+</a>
 
-**✦ ENGINEERED FOR BETTER HEALTHCARE ✦**
+<br><br>
+
+**✦ SMART HEALTHCARE · BETTER LIVES ✦**
+
+<sub>Designed with passion. Built for better healthcare.</sub>
 
 </div>
