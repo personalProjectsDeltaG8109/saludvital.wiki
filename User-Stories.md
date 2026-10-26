@@ -745,3 +745,141 @@
 | Estimable |  |  |
 | Small |  |  |
 | Verifiable |  |  |
+
+### US-ADM-13 — View and Search Medical Appointments
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-13 |
+| **Name** | View and Search Medical Appointments |
+| **Description** | As an authenticated administrator, I want to view, search, and filter medical appointments in SaludVital so that I can monitor scheduled consultations and quickly find specific appointment records. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can access the medical appointments page and its protected endpoints.<br>2. The system must display appointments retrieved from existing database records without using mock data.<br>3. The page must display summary cards with appointment counts calculated from persisted records and the actual statuses supported by the application.<br>4. The interface must provide filters for date range, appointment status, specialty, and doctor, according to existing business rules.<br>5. Administrators must be able to search for appointments using supported patient-identification fields, such as name or identification document.<br>6. Search, filters, and pagination must work together consistently.<br>7. The appointment list must display the supported information needed to identify each record, including date, time, patient, specialty, doctor, and status.<br>8. The interface must not display the Pending status, including in summary cards, filters, tabs, badges, or status labels.<br>9. The system must display loading states, empty results, and understandable error messages in Spanish.<br>10. Appointment statuses and counts must reflect backend data and existing business rules.<br>11. The page must follow the supplied desktop and mobile reference image and adapt its layout to different screen sizes.<br>12. The interface must support keyboard navigation and must not produce horizontal overflow on mobile devices.<br>13. Existing models, authorization middleware, services, and dependencies must be reused wherever possible. Schema or dependency changes require a demonstrated need. |
+| **Mockups** | Supplied Medical Appointments desktop and mobile reference image. |
+| **Author** | N/A |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+### US-ADM-14 — View Medical Appointment Details
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-14 |
+| **Name** | View Medical Appointment Details |
+| **Description** | As an authenticated administrator, I want to view the details of a medical appointment so that I can review its scheduling information, participants, and current status. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can access appointment details and their protected endpoints.<br>2. Each appointment in the directory must provide an action to view its details.<br>3. The details view must display the information supported by the existing schema, including appointment date, time, patient, doctor, specialty, and current status.<br>4. Additional appointment information must only be displayed when supported by the existing data model and authorized business rules.<br>5. Appointment status must be retrieved from persisted backend data and displayed using the corresponding Spanish label.<br>6. The interface must not display the Pending status as an available or displayed appointment status.<br>7. The view must not expose passwords, authentication tokens, unrelated clinical history, or unnecessary sensitive information.<br>8. Missing appointments must return an appropriate not-found response.<br>9. Errors must be handled safely without exposing stack traces or sensitive technical information.<br>10. The view must provide access to permitted appointment-management actions when those actions are supported by the application.<br>11. The interface must be responsive and support keyboard navigation.<br>12. Existing appointment, patient, doctor, and specialty models and relationships must be reused. |
+| **Mockups** | Supplied Medical Appointments desktop and mobile reference image. |
+| **Author** | N/A |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+### US-ADM-15 — Create Medical Appointments
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-15 |
+| **Name** | Create Medical Appointments |
+| **Description** | As an authenticated administrator, I want to create medical appointments for existing patients so that I can schedule consultations according to SaludVital's availability and eligibility rules. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can access the appointment-creation page and its protected endpoints.<br>2. The appointments page must provide a clearly visible action to open the appointment-creation form.<br>3. The form must allow the administrator to select an existing patient, an eligible specialty, a compatible doctor, and an available date and time.<br>4. Patient, specialty, doctor, and availability options must come from existing application data.<br>5. The backend must validate required fields, record existence, doctor-specialty compatibility, availability, and applicable scheduling constraints.<br>6. The system must prevent conflicting bookings according to existing scheduling rules, including concurrent booking attempts where applicable.<br>7. Appointment creation must follow the existing booking workflow and must not bypass required confirmation or authorization rules.<br>8. The appointment must be saved using the existing data model and persistence architecture.<br>9. The system must not introduce the Pending status or invent new appointment statuses.<br>10. Validation errors must be displayed in understandable Spanish without unnecessarily discarding entered information.<br>11. After successful creation, the appointment must appear in the directory when the current filters allow it.<br>12. The form must be responsive, accessible by keyboard, and usable on mobile devices, tablets, and desktop computers.<br>13. Existing patient-booking functionality and database relationships must remain intact. |
+| **Mockups** | Appointment creation form based on the supplied Medical Appointments reference image and existing SaludVital design conventions. |
+| **Author** | N/A |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+### US-ADM-16 — Edit and Reschedule Medical Appointments
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-16 |
+| **Name** | Edit and Reschedule Medical Appointments |
+| **Description** | As an authenticated administrator, I want to edit permitted appointment information and reschedule consultations so that appointment records remain accurate and scheduling conflicts are avoided. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can modify appointments through the administrative interface and protected endpoints.<br>2. Eligible appointments must provide an action to open an editing form with the current information prefilled.<br>3. The administrator must be able to modify the appointment fields permitted by the existing business rules.<br>4. Date, time, doctor, or specialty changes must be allowed only when supported by the existing application and appointment lifecycle.<br>5. The backend must validate record existence, required fields, doctor-specialty compatibility, availability, and applicable scheduling constraints.<br>6. Rescheduling must not create conflicting bookings or bypass the existing scheduling rules.<br>7. The backend must reject changes that violate the permitted appointment lifecycle.<br>8. Updates must preserve data integrity and use transactions where necessary.<br>9. Relevant changes must be recorded through the existing audit infrastructure when required by the application's rules.<br>10. If saving fails, the original appointment must remain intact and the administrator must receive an understandable error message.<br>11. Successful changes must be reflected in the appointment details and directory.<br>12. The interface must not introduce or display the Pending status.<br>13. The editing form must be responsive and support keyboard navigation.<br>14. Existing appointment workflows and database relationships must be preserved. |
+| **Mockups** | Appointment editing interface based on the supplied Medical Appointments reference image and existing SaludVital design conventions. |
+| **Author** | N/A |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+### US-ADM-17 — Manage Medical Appointment Statuses
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-17 |
+| **Name** | Manage Medical Appointment Statuses |
+| **Description** | As an authenticated administrator, I want to perform permitted appointment-status transitions so that appointment records accurately reflect changes in the consultation lifecycle. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can perform appointment-status changes through the administrative interface and protected endpoints.<br>2. The directory and appointment details view must display the current persisted status consistently.<br>3. The system must offer only status transitions permitted by the existing appointment lifecycle and business rules.<br>4. Cancelling an appointment must require explicit confirmation and a cancellation reason when required by existing rules.<br>5. The backend must validate every requested transition and reject invalid or unsupported changes.<br>6. The system must reuse existing appointment status definitions and must not introduce the Pending status.<br>7. Cancelling an appointment must not physically delete the appointment or its historical relationships.<br>8. Where required, the system must record the responsible administrator, timestamp, and cancellation reason through existing persistence and audit mechanisms.<br>9. Patient notifications must use the existing notification infrastructure and communication preferences when required by business rules.<br>10. Notification failures must follow the existing error-handling or retry mechanism.<br>11. Status changes and associated records must remain consistent, using transactions where necessary.<br>12. Repeated requests and concurrent changes must be handled safely.<br>13. The interface must display confirmation and error messages in Spanish and remain responsive on mobile devices and desktop computers.<br>14. Existing cancellation workflows, including those associated with doctor deactivation, must remain consistent. |
+| **Mockups** | Status actions and confirmation dialogs based on the supplied Medical Appointments reference image and existing SaludVital design conventions. |
+| **Author** | N/A |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+### US-ADM-18 — Export Medical Appointment Records
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-18 |
+| **Name** | Export Medical Appointment Records |
+| **Description** | As an authenticated administrator, I want to export medical appointment records using the selected filters so that I can review scheduling activity and prepare administrative reports. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can access the appointment-export functionality and its protected endpoints.<br>2. The appointments page must provide an accessible Export action when export functionality is available.<br>3. The export must respect the supported date range, status, specialty, doctor, and patient-search filters.<br>4. Exported records must match the selected criteria and the directory's filtering rules.<br>5. The export format must follow existing project conventions or an explicitly approved requirement.<br>6. The export must use actual database records and must not include mock data.<br>7. The exported data must exclude passwords, authentication tokens, unrelated clinical history, and unnecessary sensitive information.<br>8. Dates, times, and status labels must follow the application's established locale and timezone conventions.<br>9. The export must not introduce the Pending status or fabricate status values.<br>10. Empty results must be handled without generating misleading sample records.<br>11. Large exports must be handled according to the application's existing performance and resource constraints.<br>12. Authorization and validation must be enforced on the server.<br>13. Errors must be handled safely and communicated in Spanish.<br>14. The Export action must be accessible by keyboard and usable across different screen sizes.<br>15. Existing models, database relationships, and dependencies must be reused wherever possible. |
+| **Mockups** | Export action integrated into the supplied Medical Appointments reference design. |
+| **Author** | N/A |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
