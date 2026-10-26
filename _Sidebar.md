@@ -1,74 +1,62 @@
 <div align="center">
 
-# 💙 SaludVital
+<img src="https://media.giphy.com/media/3o7aD2saalBwwftBIY/giphy.gif" width="180" alt="Animated technology">
 
-### HEALTHCARE MANAGEMENT SYSTEM
+# 💠 SALUDVITAL
 
-**Smart Healthcare. Better Living.**
+### `NEXT-GEN HEALTHCARE`
 
-[🏠 Home](Home)
+**✦ SMART HEALTHCARE · BETTER LIVING ✦**
+
+[🚀 ENTER PROJECT](Home)
 
 ---
 
 </div>
 
-## 🚀 PROJECT HUB
+### ◈ NAVIGATION SYSTEM
 
-- 📌 [[Project Overview]]
+- 🏠 **[[Home]]**
+- 💎 [[Project Overview]]
 - 🎯 [[Vision and Scope]]
-- 🗺️ [[Project Objectives]]
-- 📦 [[Project Scope]]
-- 👥 [[Stakeholders and Roles]]
-- 📊 [[Project Roadmap]]
+- 🗺️ [[Project Roadmap]]
 
----
+### ◈ REQUIREMENTS CORE
 
-## 📋 REQUIREMENTS
-
-- 📝 [[Functional Requirements]]
+- 📡 [[Functional Requirements]]
 - ⚙️ [[Non-Functional Requirements]]
 - 👤 [[User Stories]]
 - ✅ [[Acceptance Criteria]]
 - 📚 [[Business Rules]]
 - 🗂️ [[Product Backlog]]
 
----
-
-## 🏗️ SOFTWARE ARCHITECTURE
+### ◈ SYSTEM ARCHITECTURE
 
 - 🧠 [[Architecture Overview]]
-- 🧩 [[System Context Diagram]]
-- 🔷 [[Component Diagram]]
+- 🌐 [[System Context Diagram]]
+- 🧩 [[Component Diagram]]
 - 🏛️ [[Class Diagram]]
 - 🔄 [[Sequence Diagrams]]
-- 🌐 [[Deployment Diagram]]
-- 🔌 [[API Architecture]]
+- 🚀 [[Deployment Diagram]]
+- 🔌 [[API Documentation]]
 
----
+### ◈ DATA CENTER
 
-## 🗄️ DATABASE
-
-- 🗃️ [[Database Design]]
+- 🗄️ [[Database Design]]
 - 🔗 [[Entity Relationship Diagram]]
 - 📖 [[Data Dictionary]]
 - 🔐 [[Data Integrity and Security]]
-- 🔄 [[Database Migrations]]
 
----
+### ◈ USER EXPERIENCE
 
-## 🎨 UI / UX DESIGN
-
-- 🖥️ [[UI Design System]]
-- 🎨 [[Visual Identity]]
+- 🎨 [[UI Design System]]
 - 📱 [[Responsive Design]]
 - 🧑‍⚕️ [[Patient Interface]]
 - 🩺 [[Doctor Interface]]
 - 🛡️ [[Administrator Interface]]
-- 💬 [[WhatsApp Interface]]
+- 💬 [[WhatsApp Integration]]
 
----
-
-## 🧪 TESTING & QUALITY
+### ◈ QUALITY CONTROL
 
 - 🧪 [[Testing Strategy]]
 - ⚡ [[Unit Testing]]
@@ -76,11 +64,8 @@
 - 🌐 [[End-to-End Testing]]
 - 📊 [[Test Coverage]]
 - 🐞 [[Bug Tracking]]
-- ☑️ [[Test Cases]]
 
----
-
-## 📘 USER DOCUMENTATION
+### ◈ USER MANUALS
 
 - 📖 [[User Manual]]
 - 🧑 [[Patient Guide]]
@@ -88,73 +73,38 @@
 - 🛡️ [[Administrator Guide]]
 - 💬 [[WhatsApp Guide]]
 - ❓ [[Frequently Asked Questions]]
-- 🆘 [[Troubleshooting Guide]]
 
----
+### ◈ DEVELOPER ZONE
 
-## ⚙️ TECHNICAL DOCUMENTATION
-
-- 📚 [[Technical Manual]]
-- 💻 [[Installation Guide]]
+- 💻 [[Technical Manual]]
+- 🛠️ [[Installation Guide]]
 - 🔧 [[Environment Configuration]]
 - 📁 [[Project Structure]]
-- 🔌 [[API Documentation]]
-- 🛠️ [[Development Guidelines]]
-- 🔑 [[Authentication and Authorization]]
-- 🔒 [[Security and Privacy]]
-
----
-
-## 🌿 DEVELOPMENT WORKFLOW
-
-- 🌱 [[Git Workflow]]
+- 🌿 [[Git Workflow]]
 - 🔀 [[Branching Strategy]]
-- 📝 [[Commit Conventions]]
-- 🔍 [[Pull Request Guidelines]]
-- 🏷️ [[Versioning Strategy]]
-- 📅 [[Sprint Planning]]
+- 🧪 [[Testing Documentation]]
 
----
-
-## 🚀 DEPLOYMENT & OPERATIONS
+### ◈ DEPLOYMENT PROTOCOL
 
 - 🚀 [[Deployment Guide]]
-- 🌍 [[Production Environment]]
-- 🔐 [[Environment Variables]]
-- 📈 [[Monitoring and Maintenance]]
+- 🔐 [[Security and Privacy]]
 - 🔄 [[Backup and Recovery]]
-- 🩹 [[Troubleshooting]]
-
----
-
-## 📦 PROJECT DELIVERABLES
-
-- 📄 [[Software Requirements Specification]]
-- 🏗️ [[Architecture Documentation]]
-- 🗄️ [[Database Documentation]]
-- 🧪 [[Testing Documentation]]
-- 🎥 [[Project Demo]]
-- 📑 [[Technical Deliverables]]
-
----
-
-## 👨‍💻 PROJECT DEVELOPER
-
-**Juan Esteban Montoya Marín**
-
-🎓 ADSO — SENA
-
-💙 SaludVital
-
-- 👨‍💻 [[Meet the Developer]]
-- 🐙 [[GitHub Repository]]
+- 🩹 [[Troubleshooting Guide]]
 
 ---
 
 <div align="center">
 
-**SMART HEALTHCARE · BETTER LIVES**
+### 👨‍💻 PROJECT DEVELOPER
 
-💙 Built with dedication for SaludVital.
+**Juan Esteban Montoya Marín**
+
+`ADSO · SENA`
+
+💙 **SALUDVITAL**
+
+[🐙 GitHub Repository](https://github.com/personalProjectsDeltaG8109/saludvital)
+
+**✦ ENGINEERED FOR BETTER HEALTHCARE ✦**
 
 </div>
