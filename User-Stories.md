@@ -552,3 +552,108 @@
 | Estimable |  |  |
 | Small |  |  |
 | Verifiable |  |  |
+
+## US-ADM-04 — Create Doctor
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-04 |
+| **Name** | Create Doctor |
+| **User Story** | As an authenticated administrator, I want to register a doctor through a dedicated form so that the doctor can join SaludVital and receive access to the features authorized for their role. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can access the doctor registration page and its endpoints.<br>2. The Doctors page provides a clearly visible action that opens a dedicated registration page.<br>3. The form includes the personal, contact, and professional fields supported by the current schema and requirements.<br>4. The administrator can assign a specialty from the existing active specialty catalog.<br>5. The form allows the administrator to upload a doctor photo in a supported image format and shows a preview.<br>6. The backend validates required fields, email format, specialty eligibility, photo content, and uniqueness constraints.<br>7. Invalid submissions show understandable errors without discarding all entered information.<br>8. The doctor account and profile are created transactionally using the existing Doctor role and authentication workflow; passwords are never stored in plain text.<br>9. Successful creation shows confirmation, and the doctor appears in the directory when filters allow it.<br>10. The form is responsive, stacks fields on narrow screens, and has no horizontal overflow. |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+## US-ADM-05 — View Doctor Details
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-05 |
+| **Name** | View Doctor Details |
+| **User Story** | As an authenticated administrator, I want to view a doctor's detailed profile so that I can review the information supported by SaludVital and the doctor's schedule configuration. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can access doctor details and their endpoints.<br>2. Each doctor in the directory has an action that opens a dedicated profile view.<br>3. The profile displays the doctor's photo or initials, name, email, specialty, account status, and other supported professional information.<br>4. The profile indicates whether a schedule is configured and displays available schedule details using the existing scheduling data.<br>5. The profile provides access to the doctor's edit and status management actions.<br>6. The view does not expose passwords, verification tokens, or other sensitive authentication data.<br>7. Missing doctors return an appropriate not-found response, and errors do not expose stack traces or sensitive details.<br>8. The profile is readable and usable on desktop, tablet, and mobile screens. |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+## US-ADM-06 — Edit Doctor Information
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-06 |
+| **Name** | Edit Doctor Information |
+| **User Story** | As an authenticated administrator, I want to update a doctor's profile information so that professional and contact details remain accurate in SaludVital. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can update doctor information.<br>2. The Doctors directory and doctor profile provide an edit action that opens the existing profile editor with current information prefilled.<br>3. Administrators can update fields supported by the schema, including the doctor's name, email, professional information, and specialty.<br>4. System-managed identifiers, passwords, and verification tokens cannot be edited through profile fields.<br>5. The administrator can replace or remove the doctor's photo; the current photo remains intact if saving fails.<br>6. The backend validates required fields, email format, specialty eligibility, and uniqueness constraints.<br>7. Updates are saved transactionally, and successful changes appear in the profile and directory.<br>8. Specialty changes are validated against the existing specialty catalog, and relevant updates are audited without recording credentials.<br>9. Errors are shown without silently discarding the administrator's changes.<br>10. The editor is usable on desktop, tablet, and mobile screens. |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+## US-ADM-07 — Activate or Deactivate Doctor
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-07 |
+| **Name** | Activate or Deactivate Doctor |
+| **User Story** | As an authenticated administrator, I want to activate or deactivate a doctor's account so that I can control the doctor's access and availability according to SaludVital's operational requirements. |
+| **Acceptance Criteria** | 1. The Doctors directory and doctor profile display the current account status consistently.<br>2. Administrators can activate or deactivate a doctor through an explicit action.<br>3. Deactivation requires confirmation that explains the immediate loss of access and the effect on future appointments.<br>4. The backend prevents deactivated accounts from accessing protected functionality.<br>5. Deactivation identifies future confirmed appointments for the doctor and cancels only those eligible appointments; past, in-progress, attended, and already-cancelled appointments remain unchanged.<br>6. Each cancelled appointment retains its history, including the administrator responsible and the cancellation reason.<br>7. Patients affected by cancellations are notified through the existing notification infrastructure and their communication preferences; delivery failures follow the existing retry mechanism.<br>8. The account status, appointment cancellations, appointment history, and audit record are updated consistently in a transaction.<br>9. Reactivation restores account status according to existing authentication requirements and does not recreate cancelled appointments.<br>10. The action and confirmation interface work on desktop, tablet, and mobile screens. |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+## US-ADM-08 — Assign Specialties to Doctors
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-08 |
+| **Name** | Assign Specialties to Doctors |
+| **User Story** | As an authenticated administrator, I want to assign an eligible specialty to a doctor so that the doctor is associated with the services they provide in SaludVital. |
+| **Acceptance Criteria** | 1. Administrators can select a specialty when registering a doctor and update it through the existing doctor profile editor.<br>2. Specialty options come from the existing specialty catalog and follow its active/inactive rules.<br>3. The backend validates specialty identifiers and rejects nonexistent or ineligible assignments.<br>4. Specialty updates preserve the existing doctor-specialty relationship and database referential integrity.<br>5. The assigned specialty appears in the doctor profile and directory and is used by appointment booking.<br>6. Relevant specialty changes are recorded in the existing audit system with the previous and new specialty identifiers.<br>7. Duplicate assignments are prevented where the data model supports multiple specialties. The current doctor schema supports one specialty per doctor.<br>8. Specialty selection and display remain usable on desktop, tablet, and mobile screens. |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
