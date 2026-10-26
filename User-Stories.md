@@ -657,3 +657,91 @@
 | Estimable |  |  |
 | Small |  |  |
 | Verifiable |  |  |
+
+### US-ADM-09 — View and Search Medical Specialties
+
+| **Identifier** | **US-ADM-09** |
+|---|---|
+| **Name** | View and Search Medical Specialties |
+| **Description** | As an authenticated administrator, I want to view and search registered medical specialties in SaludVital, so that I can identify available specialties and manage their information. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can access the medical specialties section and its protected endpoints.<br>2. The system must display specialties stored in the database without using mock data.<br>3. Each specialty must display its name, description when available, and status.<br>4. The administrator must be able to search for specialties by name.<br>5. The administrator must be able to filter specialties by status when applicable.<br>6. The interface must display loading states, empty results, and errors.<br>7. Data must be retrieved from the backend and displayed correctly in Spanish.<br>8. The interface must be responsive across mobile phones, tablets, and desktop computers.<br>9. Queries must respect authorization rules and must not expose unnecessary information. |
+| **Mockups** | N/A |
+| **Author** | N/A |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+### US-ADM-10 — Create Medical Specialty
+
+| **Identifier** | **US-ADM-10** |
+|---|---|
+| **Name** | Create Medical Specialty |
+| **Description** | As an authenticated administrator, I want to register a medical specialty so that SaludVital can offer it and associate it with the corresponding doctors. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can create medical specialties.<br>2. The form must allow the administrator to enter the name and other fields supported by the existing model.<br>3. The backend must validate required fields and their formats.<br>4. The system must prevent duplicates according to the uniqueness rules defined for medical specialties.<br>5. The information must be saved to the database using the existing architecture.<br>6. If errors occur, the system must inform the administrator without unnecessarily losing the entered data.<br>7. After creation, the new specialty must appear in the catalog.<br>8. The new specialty must integrate with the existing specialty selection mechanism for doctors.<br>9. The form must work correctly on mobile phones, tablets, and desktop computers. |
+| **Mockups** | N/A |
+| **Author** | N/A |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+### US-ADM-11 — Edit Medical Specialty
+
+| **Identifier** | **US-ADM-11** |
+|---|---|
+| **Name** | Edit Medical Specialty |
+| **Description** | As an authenticated administrator, I want to modify medical specialty information so that I can keep the SaludVital catalog up to date. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can modify medical specialties.<br>2. The form must display the current information for the selected specialty.<br>3. The administrator must be able to modify the fields supported by the existing model.<br>4. The backend must validate the data and prevent duplicates when applicable.<br>5. Changes must be saved to the database and reflected in the catalog.<br>6. Editing a specialty must not improperly alter existing relationships between specialties and doctors.<br>7. Errors must be presented in an understandable manner.<br>8. Relevant changes must be recorded in the existing audit system, if that functionality is available.<br>9. The editing interface must be responsive across different screen sizes. |
+| **Mockups** | N/A |
+| **Author** | N/A |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+### US-ADM-12 — Activate or Deactivate Medical Specialty
+
+| **Identifier** | **US-ADM-12** |
+|---|---|
+| **Name** | Activate or Deactivate Medical Specialty |
+| **Description** | As an authenticated administrator, I want to activate or deactivate a medical specialty so that I can control whether it is available for future SaludVital operations without losing related historical information. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can change a medical specialty's status.<br>2. The system must display the current status of each specialty.<br>3. Deactivation must require explicit confirmation.<br>4. Deactivation must not physically delete the specialty or its historical relationships.<br>5. Inactive specialties must no longer be available for new assignments or bookings, according to existing business rules.<br>6. The backend must validate specialty status before accepting new assignments.<br>7. Reactivation must allow the specialty to be used again according to existing business rules.<br>8. Relevant changes must be recorded in the audit system when applicable.<br>9. The operation must present errors safely and work on mobile devices and desktop computers. |
+| **Mockups** | N/A |
+| **Author** | N/A |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
