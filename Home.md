@@ -91,8 +91,6 @@ Use this section as the Wiki index. **Update the page names or create the corres
 
 SaludVital is built using modern web technologies, security tools, database management solutions, and automated testing frameworks to provide a responsive, maintainable, and secure healthcare appointment management platform.
 
-> ℹ️ **Implementation note:** The technology list and commands below should be verified against the dependencies and scripts declared in `package.json` and the repository configuration. A dependency being installed does not, by itself, confirm that every related feature is implemented or configured.
-
 ### 💻 Core Technologies
 
 | **Technology** | **Purpose** |
@@ -282,8 +280,6 @@ npm test -- --runInBand
 npm run test:e2e
 git diff --check
 ```
-
-> ℹ️ Run only scripts that exist in `package.json`. If a command is not defined, review the available scripts before using it.
 
 ## 🚀 GETTING STARTED
 
