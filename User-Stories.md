@@ -1120,3 +1120,26 @@
 | Estimable |  |  |
 | Small |  |  |
 | Verifiable |  |  |
+
+### US-ADM-28 — Record Relevant System Activity
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-28 |
+| **Name** | Record Relevant System Activity |
+| **Description** | As a system administrator, I want relevant administrative and operational actions to be recorded consistently so that SaludVital maintains a reliable audit trail for authorized review. |
+| **Acceptance Criteria** | 1. The implementation must first inspect the existing audit mechanism and identify which relevant operations are already recorded.<br>2. Existing audit records and mechanisms must be reused rather than creating a duplicate audit system.<br>3. Relevant administrative actions must be recorded according to the project's existing audit requirements, including the responsible user when available, timestamp, module, action, and associated record identifier when supported.<br>4. The system must not claim that an action was audited unless the audit record was successfully persisted.<br>5. Audit events must not contain passwords, authentication tokens, credentials, clinical history, or unnecessary personal information.<br>6. Audit event descriptions must be clear and consistent with the existing data model.<br>7. The system must preserve the integrity of audit records and must not allow ordinary administrative actions to silently rewrite or delete historical events.<br>8. Audit failures must be handled according to the existing application's reliability and transaction rules; the implementation must not silently conceal failures when doing so would violate an established audit requirement.<br>9. The implementation must not create duplicate audit events for the same operation.<br>10. Relevant automated tests must verify event creation, responsible-user attribution when available, sensitive-data exclusion, and applicable failure behavior.<br>11. Existing modules must be changed only where necessary to meet the approved audit requirements.<br>12. Existing models, services, middleware, and dependencies must be reused wherever possible. Schema or dependency changes require a demonstrated technical need. |
+| **Mockups** | N/A — backend audit behavior supporting the SaludVital Audit interface. |
+| **Author** | N/A |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
