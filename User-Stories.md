@@ -988,8 +988,24 @@
 |---|---|
 | **Identifier** | US-ADM-22 |
 | **Name** | Edit Doctor Schedules |
-| **Description** | As an authenticated administrator, I want to modify an existing doctor's schedule so that working hours and availability remain accurate in SaludVital. |
-| **Acceptance Criteria** | 1. Only authenticated administrators can modify doctor schedules.<br>2. Existing schedules must provide an edit action that opens a form prefilled with their current information.<br>3. The administrator must be able to update the schedule fields supported by the existing data model.<br>4. The backend must validate working days, time ranges, appointment duration, and applicable scheduling constraints.<br>5. The system must prevent invalid or conflicting schedule intervals according to existing business rules.<br>6. Before saving, the system must compare the current and proposed schedules and list future confirmed appointments that would no longer fit the proposed availability or would overlap an active Unavailable exception.<br>7. The administrator must explicitly confirm after reviewing the affected appointments.<br>8. Saving a schedule must never cancel, delete, or reschedule an appointment. Any appointment changes must use a separately authorized workflow.<br>9. Updates must preserve data integrity and use transactions where necessary.<br>10. If saving fails, the original schedule must remain intact and an understandable error must be displayed.<br>11. Successful changes must be reflected in the schedule view and relevant availability calculations.<br>12. Relevant changes must be recorded in the existing audit system when required by current project rules.<br>13. Visible interface text and error messages must be in Spanish.<br>14. The editing interface must be responsive, keyboard accessible, and consistent with the supplied reference design.<br>15. Existing scheduling models, appointment relationships, and dependencies must be reused wherever possible. |
+| **Description** | As an authenticated administrator, I want to modify an existing doctor's schedule so that working hours and availability remain accurate in SaludVital |
+| **Acceptance Criteria** |1.Only authenticated administrators can modify doctor schedules.
+2.Existing schedules provide an edit action that opens a form prefilled with their current information.
+3.Administrators can update schedule fields supported by the existing data model.
+4.The backend validates working days, time ranges, appointment duration, and applicable scheduling constraints.
+5.The system prevents invalid or conflicting schedule intervals.
+6.Before saving, the system identifies future confirmed appointments that would no longer fit the proposed availability or would overlap an active Unavailable exception.
+7.The interface lists affected appointments and requires explicit administrator confirmation before applying the change.
+8.After confirmation, the system automatically cancels the affected future confirmed appointments using the existing Cancelled status.
+9.Appointment records and historical relationships are preserved. Appointments are not deleted, rescheduled, or changed to different times.
+10.Schedule changes, cancellations, history, audit records, and reminder cancellation use existing infrastructure and are committed transactionally.
+11.Cancellation notifications are enqueued through existing notification infrastructure and patient preferences. If delivery is disabled or no channel can be queued, the administrator is informed.
+12.If the transaction fails, the original schedule and appointments remain unchanged, and an understandable error is displayed.
+13.Successful changes appear in the schedule view and availability calculations.
+14.Relevant changes are recorded in the existing audit system.
+15.Visible interface text and errors are in Spanish.
+16.The editor is responsive, keyboard accessible, and consistent with the reference design.
+17.Existing scheduling models, appointment relationships, and dependencies are reused wherever possible. |
 | **Mockups** | Schedule editing interface following the supplied SaludVital Schedule Management reference design. |
 | **Author** | N/A |
 
