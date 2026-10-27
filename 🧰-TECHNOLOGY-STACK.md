@@ -1,5 +1,3 @@
-## 🧰 TECHNOLOGY STACK
-
 SaludVital is built using modern web technologies, security tools, database management solutions, and automated testing frameworks to provide a responsive, maintainable, and secure healthcare appointment management platform.
 
 ### 💻 Core Technologies
