@@ -1166,3 +1166,157 @@
 | Estimable |  |  |
 | Small |  |  |
 | Verifiable |  |  |
+
+
+# US-ADM-30 — View Administrator Profile
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-30 |
+| **Name** | View Administrator Profile |
+| **User Story** | As an authenticated administrator, I want to view my profile information in one place so that I can review my personal details, account status, role, and access information in SaludVital. |
+| **Acceptance Criteria** | 1. Only authenticated users can access their own profile page.<br>2. The profile page must display the authenticated administrator's current profile photo or the existing default avatar or initials when no photo is available.<br>3. The page must display the administrator's full name, email address, assigned role, and account status using persisted data.<br>4. The page must display additional information supported by the existing model, such as phone number, job title, registration date, and last access, when available.<br>5. The profile must provide the Personal Information, Security, and Preferences sections or tabs, according to the existing application architecture.<br>6. The Personal Information section must distinguish editable information from system-managed information.<br>7. The administrator's role, account identifiers, registration date, and other system-managed fields must not be editable through ordinary profile fields.<br>8. The interface must follow the supplied SaludVital profile mockup, including the existing navigation, blue-and-white visual style, spacing, cards, icons, and typography as closely as the current application permits.<br>9. The interface must be in Spanish, including dates, labels, buttons, loading messages, empty states, and errors.<br>10. The page must be responsive on mobile phones, tablets, laptops, and desktop computers, without horizontal overflow.<br>11. The interface must support keyboard navigation and accessible labels.<br>12. The backend must return only the authenticated user's permitted profile information and must not expose passwords, password hashes, tokens, or other authentication secrets.<br>13. The implementation must reuse existing models, routes, services, authentication middleware, and dependencies whenever appropriate. |
+| **Mockups** | Supplied administrator profile desktop and mobile mockup. |
+| **Author** | N/A |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+
+---
+
+# US-ADM-31 — Edit Administrator Personal Information
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-31 |
+| **Name** | Edit Administrator Personal Information |
+| **User Story** | As an authenticated administrator, I want to update my editable personal and contact information so that my profile remains accurate in SaludVital. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can update their own profile information through the protected profile functionality.<br>2. The profile must provide a clearly visible Edit action for editable personal information.<br>3. The editing interface must be prefilled with the current persisted information.<br>4. The administrator must be able to update the supported editable fields, such as full name and phone number, according to the existing schema and business rules.<br>5. Email changes must follow the application's existing email validation, uniqueness, and verification requirements. If re-verification is required by the existing authentication workflow, the new email must not be treated as verified until that process is completed.<br>6. The administrator must not be able to change their role, account status, internal identifiers, registration date, or other system-managed fields through this editor.<br>7. The backend must validate submitted data independently of frontend validation.<br>8. Invalid data must produce understandable error messages in Spanish, without unnecessarily discarding the administrator's entered information.<br>9. Changes must be persisted using the existing architecture and reflected in the profile after a successful save.<br>10. If saving fails, the interface must communicate the failure and preserve the current persisted information.<br>11. Relevant profile changes must be recorded in the existing audit system when supported by the current architecture.<br>12. The editor must work on mobile phones, tablets, laptops, and desktop computers.<br>13. The implementation must reuse existing models, validation rules, services, and dependencies whenever possible. |
+| **Mockups** | Supplied administrator profile desktop and mobile mockup. |
+| **Author** | N/A |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+
+---
+
+# US-ADM-32 — Manage Administrator Account Security
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-32 |
+| **Name** | Manage Administrator Account Security |
+| **User Story** | As an authenticated administrator, I want to review and manage the security settings supported by my account so that I can maintain secure access to SaludVital. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can access their own account security section.<br>2. The profile must provide a Security section or tab consistent with the supplied mockup and existing application architecture.<br>3. The section must display only security information and actions supported by the current application.<br>4. If password changes are supported, the administrator must be able to submit a password change through the existing secure authentication workflow.<br>5. Password changes must validate the current password when required by the existing security design and validate the new password according to the application's established password rules.<br>6. Passwords must never be stored or logged in plain text. The existing password-hashing mechanism must be reused.<br>7. Passwords, password hashes, authentication tokens, verification tokens, and other secrets must never be returned to the browser as profile data.<br>8. Invalid credentials or invalid password submissions must produce understandable error messages in Spanish.<br>9. A failed password change must not alter the existing password.<br>10. Any session invalidation or reauthentication after a password change must follow the application's existing security policy.<br>11. Relevant security changes must be recorded in the existing audit system without recording passwords, tokens, or other secrets.<br>12. If a security feature is not supported by the existing application, Codex must report the gap rather than inventing a new workflow or silently introducing unnecessary dependencies.<br>13. The interface must be responsive and usable with a keyboard. |
+| **Mockups** | Supplied administrator profile mockup; the Security tab must follow the same visual style. |
+| **Author** | N/A |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+
+---
+
+# US-ADM-33 — Upload or Remove Administrator Profile Photo
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-33 |
+| **Name** | Upload or Remove Administrator Profile Photo |
+| **User Story** | As an authenticated administrator, I want to upload, replace, or remove my profile photo using the camera icon on my avatar so that I can personalize my account without cluttering the profile page with additional photo controls. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can upload, replace, or remove their own profile photo through the protected profile functionality.<br>2. The profile photo must appear as a circular avatar in the profile header, consistent with the supplied mockup.<br>3. A camera icon must be positioned over the profile avatar and act as the only entry point for photo management.<br>4. Activating the camera icon must open an accessible menu or equivalent compact interface with the available actions: Upload or change photo, Remove photo when a photo exists, and Cancel or close.<br>5. The page must not contain a separate Photo Profile section at the bottom or duplicate Upload and Remove buttons elsewhere on the page.<br>6. Selecting Upload or change photo must open the device's file selector and allow the administrator to choose an image.<br>7. The frontend and backend must validate supported image formats and file size according to existing project rules. The supplied mockup indicates JPG and PNG with a maximum size of 2 MB; use these limits if they are compatible with the existing upload infrastructure and requirements.<br>8. The interface must show a preview of the selected image before saving when supported by the existing architecture.<br>9. The administrator must explicitly confirm removal before the current profile photo is deleted.<br>10. Uploading or replacing a photo must preserve the current photo if validation, upload, or persistence fails.<br>11. After a successful change, the new photo must appear wherever the application displays the authenticated user's profile photo, using the existing update mechanism.<br>12. After removal, the interface must display the existing default avatar or initials.<br>13. The backend must prevent users from changing another user's photo through the self-service profile endpoints.<br>14. Upload and removal errors must be presented in understandable Spanish without exposing filesystem paths, stack traces, or sensitive implementation details.<br>15. The camera control, menu, file selector, preview, and confirmation flow must be usable on mobile phones, tablets, laptops, and desktop computers, including keyboard navigation and accessible labels.<br>16. The implementation must reuse the existing file storage, upload validation, profile model, routes, services, and dependencies whenever possible. |
+| **Mockups** | Supplied administrator profile desktop and mobile mockup. The camera icon is the only entry point for photo management. |
+| **Author** | N/A |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+
+---
+
+# US-ADM-34 — Manage Administrator Profile Preferences
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-34 |
+| **Name** | Manage Administrator Profile Preferences |
+| **User Story** | As an authenticated administrator, I want to review and update the profile preferences supported by SaludVital so that I can configure my experience according to the options available in the application. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can access and modify their own profile preferences.<br>2. The profile must provide a Preferences section or tab consistent with the supplied mockup and existing application architecture.<br>3. The interface must display only preferences that are actually supported by the current application or its existing data model.<br>4. Each editable preference must display its current persisted value when one exists.<br>5. The administrator must be able to change supported preferences using controls appropriate to the type of setting.<br>6. The backend must validate submitted values and reject unsupported or invalid options.<br>7. Preferences must be persisted using the existing architecture when persistence is supported.<br>8. Saving changes must provide clear success or error feedback in Spanish.<br>9. A failed save must not falsely indicate that the preference was updated.<br>10. Preferences must not allow the administrator to change their role, authorization permissions, or other protected account properties.<br>11. If the current application does not implement profile preferences, Codex must document the gap and propose the smallest appropriate solution before introducing a new data model, dependency, or persistent setting.<br>12. The interface must be responsive, keyboard-accessible, and consistent with the SaludVital design. |
+| **Mockups** | Supplied administrator profile mockup; the Preferences tab must follow the same visual style. |
+| **Author** | N/A |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+
+---
+
+# US-ADM-35 — View Additional Administrator Account Information
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-35 |
+| **Name** | View Additional Administrator Account Information |
+| **User Story** | As an authenticated administrator, I want to review additional information associated with my account so that I can understand my account status and basic access history. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can view their own additional account information through the protected profile functionality.<br>2. The profile must display additional fields supported by the existing schema, such as phone number, job title, registration date, and last access, when available.<br>3. Each field must use persisted data rather than sample or hard-coded values.<br>4. Missing optional values must be handled gracefully, using a clear Spanish placeholder or omitting the field when appropriate.<br>5. Dates and times must be formatted consistently with the application's existing locale and timezone rules.<br>6. The page must not invent a job title, registration date, last-access timestamp, or any other missing value.<br>7. System-managed fields must be displayed as read-only and must not be editable through this section.<br>8. The backend must return only fields the authenticated administrator is authorized to view.<br>9. The response must not expose passwords, password hashes, authentication tokens, verification tokens, or unnecessary internal information.<br>10. If the existing schema does not support a particular field, the interface must not present fabricated data. Any proposed schema change must be justified before implementation.<br>11. The information must be readable and correctly arranged on mobile phones, tablets, laptops, and desktop computers.<br>12. The section must follow the supplied SaludVital profile mockup and display its visible interface text in Spanish. |
+| **Mockups** | Supplied administrator profile desktop and mobile mockup. |
+| **Author** | N/A |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
