@@ -984,30 +984,13 @@
 
 ### US-ADM-22 — Edit Doctor Schedules
 
-| **Field** | **Description** |
+| **Identifier** | **US-ADM-22** |
 |---|---|
-| **Identifier** | US-ADM-22 |
 | **Name** | Edit Doctor Schedules |
-| **Description** | As an authenticated administrator, I want to modify an existing doctor's schedule so that working hours and availability remain accurate in SaludVital |
-| **Acceptance Criteria** |1.Only authenticated administrators can modify doctor schedules.
-2.Existing schedules provide an edit action that opens a form prefilled with their current information.
-3.Administrators can update schedule fields supported by the existing data model.
-4.The backend validates working days, time ranges, appointment duration, and applicable scheduling constraints.
-5.The system prevents invalid or conflicting schedule intervals.
-6.Before saving, the system identifies future confirmed appointments that would no longer fit the proposed availability or would overlap an active Unavailable exception.
-7.The interface lists affected appointments and requires explicit administrator confirmation before applying the change.
-8.After confirmation, the system automatically cancels the affected future confirmed appointments using the existing Cancelled status.
-9.Appointment records and historical relationships are preserved. Appointments are not deleted, rescheduled, or changed to different times.
-10.Schedule changes, cancellations, history, audit records, and reminder cancellation use existing infrastructure and are committed transactionally.
-11.Cancellation notifications are enqueued through existing notification infrastructure and patient preferences. If delivery is disabled or no channel can be queued, the administrator is informed.
-12.If the transaction fails, the original schedule and appointments remain unchanged, and an understandable error is displayed.
-13.Successful changes appear in the schedule view and availability calculations.
-14.Relevant changes are recorded in the existing audit system.
-15.Visible interface text and errors are in Spanish.
-16.The editor is responsive, keyboard accessible, and consistent with the reference design.
-17.Existing scheduling models, appointment relationships, and dependencies are reused wherever possible. |
-| **Mockups** | Schedule editing interface following the supplied SaludVital Schedule Management reference design. |
-| **Author** | N/A |
+| **Description** | As an authenticated Administrator, I want to edit, add, or delete time slots in a doctor's schedule so that I can keep their working days and hours up to date and prevent new bookings when they are no longer available. |
+| **Acceptance Criteria** | 1. Only authenticated Administrators can access schedule editing, deletion, and their corresponding endpoints.<br>2. Each existing time slot provides an edit action that opens a form populated with its current data.<br>3. The Administrator can update the permitted fields and add non-overlapping time slots, including multiple slots on the same day when separated by breaks.<br>4. The Administrator can delete an existing time slot from the effective schedule.<br>5. When a time slot is deleted, it is no longer offered for future appointments; its record and historical references are preserved.<br>6. The backend validates days, effective dates, times, 30-minute limits, and all other existing scheduling constraints.<br>7. The system prevents invalid or conflicting time slots according to the existing rules.<br>8. Before applying an edit or deletion, the system identifies future confirmed appointments that would fall outside the resulting schedule or overlap with an `Unavailable` exception. The Administrator must review the affected appointments and explicitly confirm the change.<br>9. After confirmation, affected future appointments are cancelled using the existing `Cancelled` status.<br>10. Appointments and their historical relationships are preserved. Their records and scheduled times are not deleted, modified, or rescheduled.<br>11. The schedule change, appointment cancellations, history, audit records, and cancellation of pending reminders are processed transactionally using the existing infrastructure.<br>12. Cancellation notifications are queued according to the configured settings and patient preferences. If no notification can be queued, the system informs the Administrator.<br>13. If the transaction fails, the original schedule and affected appointments remain unchanged, and the system displays an understandable error message.<br>14. Schedule changes and deletions are reflected in the schedule view and availability calculations.<br>15. Relevant changes are recorded in the existing audit system.<br>16. All user-facing text, confirmations, and error messages are displayed in Spanish.<br>17. The interface is responsive, keyboard-accessible, and consistent with the reference design.<br>18. Existing scheduling models, relationships, and dependencies are reused. |
+| **Mockups** | N/A |
+| **Author** | TBD |
 
 ## Revision
 
