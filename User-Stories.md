@@ -1074,3 +1074,26 @@
 | Estimable |  |  |
 | Small |  |  |
 | Verifiable |  |  |
+
+### US-ADM-26 — Filter and Paginate Audit Logs
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-26 |
+| **Name** | Filter and Paginate Audit Logs |
+| **Description** | As an authenticated administrator, I want to filter and paginate audit records so that I can find relevant system activity efficiently. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can use audit filters and access the corresponding protected endpoints.<br>2. The administrator must be able to filter records by start date, end date, action, and module when those fields are supported by existing audit data.<br>3. The backend must validate filter values and date ranges.<br>4. The system must reject or safely handle invalid date ranges and unsupported filter values.<br>5. Applying filters must return only records matching the selected criteria.<br>6. The results must be paginated by the backend using a supported page size and a consistent ordering, with the most recent records first when the existing audit data supports reliable timestamps.<br>7. The interface must display the current page, available pagination controls, and the number of matching records when the backend can calculate it reliably.<br>8. Changing filters must reset or adjust pagination so that the interface does not request an invalid page.<br>9. The system must display an appropriate empty state when no records match the selected filters.<br>10. Filtered results must not expose sensitive information or bypass authorization rules.<br>11. Dates and visible labels must be displayed in Spanish and follow the application's established date and timezone conventions.<br>12. The filters and pagination must work on desktop, tablet, and mobile layouts without horizontal overflow.<br>13. The interface must follow the supplied reference image and support keyboard navigation.<br>14. Existing audit storage, query services, and dependencies must be reused wherever possible. |
+| **Mockups** | Audit filters and pagination shown in the supplied SaludVital Audit reference image. |
+| **Author** | N/A |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
