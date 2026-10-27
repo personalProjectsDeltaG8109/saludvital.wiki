@@ -348,16 +348,6 @@ Update these indicators according to the actual repository status. They are not 
 | Type | Healthcare management platform |
 | Repository | [saludvital](https://github.com/personalProjectsDeltaG8109/saludvital) |
 | Documentation | GitHub Wiki |
-| Team | Add team members or maintainers |
+| Team | Juan Esteban Montoya Marin (Full Stack)|
 
----
 
-<div align="center">
-
-### 💠 SALUDVITAL
-
-**Technology with purpose. Clear experiences. Connected care.**
-
-<sub>Project documentation · Keep this page up to date with the codebase.</sub>
-
-</div>
