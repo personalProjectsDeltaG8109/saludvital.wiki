@@ -1097,3 +1097,26 @@
 | Estimable |  |  |
 | Small |  |  |
 | Verifiable |  |  |
+
+### US-ADM-27 — View Audit Event Details
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-27 |
+| **Name** | View Audit Event Details |
+| **Description** | As an authenticated administrator, I want to inspect the details of an audit event so that I can understand what action occurred and identify its associated record when permitted. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can access audit event details and their protected endpoints.<br>2. An audit record must provide a clearly accessible action to open its details when the existing data supports a detail view.<br>3. The detail view must display available event information, such as timestamp, responsible user, module, action, safe description, and associated record identifier when available.<br>4. The system must not invent missing event details or imply that unavailable information was recorded.<br>5. Sensitive fields, including passwords, tokens, credentials, clinical history, and unnecessary personal data, must not be exposed.<br>6. Any before-and-after values must be displayed only when they exist in the audit record and are safe to disclose.<br>7. Missing or inaccessible events must return an appropriate response without exposing stack traces or sensitive implementation details.<br>8. The detail view must respect the same authorization rules as the audit list.<br>9. The interface must display information in Spanish and follow the existing SaludVital design system.<br>10. The detail view must be usable on desktop, tablet, and mobile screens and support keyboard navigation.<br>11. Existing audit models, services, and relationships must be reused wherever possible. |
+| **Mockups** | Audit event details view consistent with the supplied SaludVital Audit reference image. |
+| **Author** | N/A |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
