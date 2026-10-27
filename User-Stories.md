@@ -1051,3 +1051,26 @@
 | Estimable |  |  |
 | Small |  |  |
 | Verifiable |  |  |
+
+### US-ADM-25 — View and Search Audit Logs
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-25 |
+| **Name** | View and Search Audit Logs |
+| **Description** | As an authenticated administrator, I want to view audit records in SaludVital so that I can review actions performed in the system and monitor relevant operational activity. |
+| **Acceptance Criteria** | 1. Only authenticated users with the Administrator role can access the audit page and its protected endpoints.<br>2. The system must display audit records retrieved from the existing audit storage mechanism.<br>3. Each record must display the date and time, user responsible when available, module, action, and a safe summary of the event.<br>4. The system must use existing audit records and must not generate sample records to populate the interface.<br>5. Action and module labels must be displayed in Spanish when corresponding labels can be mapped from existing event data.<br>6. The system must provide loading, empty, and error states.<br>7. Audit results must be retrieved from the backend and must respect authorization rules.<br>8. The interface must not expose passwords, authentication tokens, credentials, clinical history, or unnecessary personal information.<br>9. The page must follow the supplied SaludVital Audit desktop and mobile reference image.<br>10. The desktop layout must display the records in a readable table; the mobile layout must adapt them into readable cards or another responsive presentation consistent with the reference.<br>11. The interface must not produce horizontal overflow on mobile devices, tablets, or desktop computers.<br>12. Controls must support keyboard navigation and accessible labels.<br>13. Existing models, routes, controllers, services, authorization middleware, and dependencies must be reused wherever possible.<br>14. Schema or dependency changes require a demonstrated technical need. |
+| **Mockups** | Supplied SaludVital Audit desktop and mobile reference image. |
+| **Author** | N/A |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
