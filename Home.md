@@ -173,8 +173,6 @@ SaludVital includes scripts for validating code quality, formatting, CSS generat
 | `npm run db:migrate` | Applies database migrations. |
 | `npm run db:seed` | Runs the configured database seeders. |
 
-> ⚠️ Run only commands that are actually defined in `package.json`. Confirm the available scripts and configuration in the repository before relying on them.
-
 ---
 
 ## 🏛️ ARCHITECTURE OVERVIEW
