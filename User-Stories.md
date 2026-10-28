@@ -1491,3 +1491,26 @@
 | Estimable |  |  |
 | Small |  |  |
 | Verifiable |  |  |
+
+## US-ADM-43 — Monitor WhatsApp Appointment Requests
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-43 |
+| **Name** | Monitor WhatsApp Appointment Requests |
+| **User Story** | As an authenticated administrator, I want to review appointment requests received through WhatsApp so that I can monitor their progress and identify requests that need attention. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can access the appointment request list and its protected endpoints.<br>2. The page must display appointment requests retrieved from persisted backend records.<br>3. Each row must show only the supported identifying information, such as patient name when authorized, requested specialty, request status, and creation date.<br>4. Administrators must be able to search and filter requests using fields and statuses supported by the existing application.<br>5. The list must support pagination or another bounded retrieval mechanism.<br>6. Administrators must be able to open a request's details when supported by the existing application.<br>7. The interface must distinguish a WhatsApp appointment request from an appointment that has actually been created and persisted in the appointment system.<br>8. This story is read-only. It must not create, confirm, cancel, or reschedule appointments.<br>9. Status labels must accurately reflect backend values and be presented in Spanish.<br>10. Loading, empty, and error states must be handled clearly.<br>11. The page must be responsive and support keyboard navigation.<br>12. Automated tests must cover authorization, filtering, pagination, and request details. |
+| **Mockups** | Appointment request view reference image to be supplied by the project owner. |
+| **Author** | N/A |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
