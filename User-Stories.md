@@ -1468,3 +1468,26 @@
 | Estimable |  |  |
 | Small |  |  |
 | Verifiable |  |  |
+
+## US-ADM-42 — View WhatsApp Conversations
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-42 |
+| **Name** | View WhatsApp Conversations |
+| **User Story** | As an authenticated administrator, I want to search and review WhatsApp conversations so that I can monitor interactions between patients and the chatbot. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can access the conversation list and its protected endpoints.<br>2. The page must follow the existing SaludVital administrative layout and visual style.<br>3. The conversation list must use persisted conversation records and display only the information needed to identify and review each conversation.<br>4. Administrators must be able to search and filter conversations using fields and statuses supported by the existing data model.<br>5. The list must support pagination or another bounded retrieval mechanism.<br>6. Selecting a conversation must open its detail view when the existing architecture supports it.<br>7. Conversation messages must appear in chronological order, with clear visual separation between incoming and outgoing messages.<br>8. Message timestamps must be displayed consistently using the application's date and time conventions.<br>9. The interface must not expose credentials, authentication tokens, or unnecessary patient information.<br>10. Message content must be displayed safely, without interpreting untrusted content as executable HTML or JavaScript.<br>11. Loading, empty, and error states must be handled clearly.<br>12. The interface must be responsive, accessible by keyboard, and displayed in Spanish.<br>13. Automated tests must cover authorization, search, filtering, pagination, and conversation retrieval. |
+| **Mockups** | Conversation view reference image to be supplied by the project owner. |
+| **Author** | N/A |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
