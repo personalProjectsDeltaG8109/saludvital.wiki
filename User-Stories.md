@@ -1445,3 +1445,26 @@
 | Estimable |  |  |
 | Small |  |  |
 | Verifiable |  |  |
+
+## US-ADM-41 — View WhatsApp and Chatbot Overview
+
+| **Field** | **Description** |
+|---|---|
+| **Identifier** | US-ADM-41 |
+| **Name** | View WhatsApp and Chatbot Overview |
+| **User Story** | As an authenticated administrator, I want to view a WhatsApp and chatbot overview so that I can monitor the channel's activity, appointment requests, message delivery, and service status from a single dashboard. |
+| **Acceptance Criteria** | 1. Only authenticated users with the Administrator role can access the WhatsApp and chatbot overview and its protected endpoints.<br>2. The page must display a header with the title "WhatsApp y chatbot", a description, and navigation tabs for "Resumen", "Conversaciones", "Solicitudes de citas", "Flujos del chatbot", "Plantillas de mensajes", and "Configuración".<br>3. The summary must display conversation activity, WhatsApp appointment requests, message delivery statistics, and the integration status using persisted backend data.<br>4. Summary cards must display actual counts and clearly defined comparison periods when historical data is available. The system must not invent percentages or use sample data as real information.<br>5. The conversations chart must display daily conversation activity for a selectable period using existing data. If the data does not support a comparison, the interface must not display a fabricated comparison.<br>6. The appointment request chart must summarize persisted request statuses supported by the current application. It must not invent statuses or display unsupported business states.<br>7. A recent WhatsApp appointment request section must display a limited number of records and provide a link to view all requests.<br>8. A system messages section must display relevant WhatsApp or chatbot events and provide a link to view more details when supported by existing functionality.<br>9. A chatbot status card must reflect the actual operational state when that state can be determined. The interface must distinguish an unknown status from a confirmed connection or failure.<br>10. A conversation preview must display only the minimum information needed for authorized administrative monitoring. Access to full conversations must follow the existing authorization rules.<br>11. All dashboard data must come from authorized backend endpoints and persisted records. No fabricated operational metrics may be displayed.<br>12. The layout must closely follow the supplied desktop and mobile reference image, including the sidebar, header, navigation tabs, summary cards, charts, lists, and conversation preview.<br>13. The interface must be responsive on mobile phones, tablets, laptops, and desktop computers without horizontal overflow.<br>14. All visible interface text, dates, and status labels must be in Spanish.<br>15. Loading, empty, unavailable, and error states must be handled clearly.<br>16. Existing models, services, routes, components, and dependencies must be reused where appropriate. Database schema changes or new dependencies require a demonstrated need.<br>17. Automated tests must cover authorization, backend responses, data calculations, and relevant interface behavior. |
+| **Mockups** | WhatsApp and chatbot overview reference image supplied by the project owner. |
+| **Author** | N/A |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
