@@ -1321,6 +1321,7 @@
 | Small |  |  |
 | Verifiable |  |  |
 
+---
 
 # US-ADM-36 — View Reports and Key Performance Indicators
 
@@ -1328,8 +1329,8 @@
 |---|---|
 | **Identifier** | US-ADM-36 |
 | **Name** | View Reports and Key Performance Indicators |
-| **Description** | As an authenticated administrator, I want to view a summary of SaludVital's operational indicators so that I can monitor appointment activity and understand the platform's performance. |
-| **Acceptance Criteria** | 1. Only authenticated users with the Administrator role can access the reports and indicators section and its protected endpoints.<br>2. The page must display the total number of appointments, attended appointments, cancelled appointments, and unique patients for the selected period, provided these metrics can be calculated from the existing data model.<br>3. The page must display the appointment status distribution, appointment distribution by specialty, appointment trends, and top doctors by appointment count.<br>4. The indicator summary must display average consultation duration, cancellation rate, and WhatsApp appointment requests when supported by existing data.<br>5. The new patients indicator must not be displayed.<br>6. The system must calculate values from persisted records and must not present mock or hardcoded sample values as real data.<br>7. All displayed totals, percentages, and chart values must be consistent with the underlying records and the selected period.<br>8. If a metric cannot be calculated reliably from the existing schema, the system must not fabricate a value. It must document the limitation and use an appropriate empty or unavailable state.<br>9. The interface must display dates, labels, messages, and metric names in Spanish.<br>10. The page must follow the supplied desktop and mobile reference image, remain responsive, and have no horizontal overflow.<br>11. Only the data required by the interface may be returned by the backend.<br>12. Existing models, services, dependencies, and project conventions must be reused. Schema changes or new dependencies require a demonstrated technical need. |
+| **Description** | As an authenticated administrator, I want to view a summary of SaludVital’s operational indicators so that I can monitor appointment activity and understand the platform’s performance. |
+| **Acceptance Criteria** | 1. Only authenticated users with the Administrator role can access the reports page and its protected endpoints.<br>2. The page must display the total number of appointments, attended appointments, cancelled appointments, and unique patients for the selected period, when these metrics can be calculated from persisted records.<br>3. The page must display appointment status distribution, appointment distribution by specialty, appointment trends, and the top doctors by appointment count.<br>4. The indicator summary must display average consultation duration, cancellation rate, and WhatsApp appointment requests, when reliable persisted data is available.<br>5. The page must not display a new-patients indicator.<br>6. All values must be calculated from persisted records. The system must not present mock or hardcoded sample values as real data.<br>7. Displayed totals, percentages, and chart values must agree with the underlying records and selected period.<br>8. If a metric cannot be calculated reliably, the system must not fabricate a value. It must show an appropriate empty or unavailable state.<br>9. Visible dates, labels, messages, and metric names must be in Spanish.<br>10. The page must follow the supplied desktop and mobile reference, remain responsive, and avoid horizontal overflow.<br>11. The backend must return only the data needed by the interface.<br>12. Existing models, services, dependencies, and project conventions must be reused. Schema or dependency changes require a demonstrated technical need. |
 | **Mockups** | Supplied Reports and Indicators dashboard reference image. |
 | **Author** | N/A |
 
@@ -1344,6 +1345,8 @@
 | Estimable |  |  |
 | Small |  |  |
 | Verifiable |  |  |
+
+---
 
 # US-ADM-37 — Filter Reports by Date Range
 
@@ -1351,9 +1354,9 @@
 |---|---|
 | **Identifier** | US-ADM-37 |
 | **Name** | Filter Reports by Date Range |
-| **Description** | As an authenticated administrator, I want to select a reporting period so that I can analyze SaludVital's performance over different time ranges. |
-| **Acceptance Criteria** | 1. Only authenticated administrators can retrieve reports and indicators.<br>2. The interface must provide the reporting periods supported by the project, including the last 7, 30, and 90 days when feasible.<br>3. The default period must be clearly identified and consistently applied to all period-dependent indicators and charts.<br>4. Changing the selected period must refresh all relevant metrics, charts, and rankings using the same date range.<br>5. The backend must validate the selected period and reject unsupported or invalid values safely.<br>6. Date filtering must use the project's established timezone and date-handling conventions.<br>7. The start and end dates must be handled consistently, without unintentionally excluding records that fall on the boundaries.<br>8. The interface must display the selected period in Spanish.<br>9. Loading, empty-result, and error states must be handled without displaying stale data as if it belonged to the newly selected period.<br>10. The date selector and related controls must be usable on mobile, tablet, and desktop screens and support keyboard navigation.<br>11. Existing services and dependencies must be reused whenever possible. |
-| **Mockups** | Supplied Reports and Indicators dashboard reference image. |
+| **Description** | As an authenticated administrator, I want to select a reporting period so that I can analyze SaludVital’s performance over different time ranges. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can retrieve reports and indicators.<br>2. The interface must offer the supported periods of the last 7, 30, and 90 calendar days.<br>3. The default period must be 30 days and must be clearly identified.<br>4. Changing the period must refresh all period-dependent metrics, charts, and rankings using the same selected calendar range.<br>5. The backend must validate the selected period and safely reject unsupported values.<br>6. Date filtering must follow the application’s `America/Bogota` timezone convention.<br>7. The selected start and end calendar dates must both be included in the range.<br>8. The selected period must be displayed in Spanish.<br>9. Loading, empty, and error states must not present stale data as if it belonged to the newly selected period.<br>10. The selector and related controls must support keyboard navigation and work on mobile, tablet, and desktop without horizontal overflow.<br>11. Existing services and dependencies must be reused whenever possible. |
+| **Mockups** | Audit and Reports reference image. |
 | **Author** | N/A |
 
 ## Revision
@@ -1367,6 +1370,8 @@
 | Estimable |  |  |
 | Small |  |  |
 | Verifiable |  |  |
+
+---
 
 # US-ADM-38 — Analyze Appointment Distribution and Trends
 
@@ -1375,7 +1380,7 @@
 | **Identifier** | US-ADM-38 |
 | **Name** | Analyze Appointment Distribution and Trends |
 | **Description** | As an authenticated administrator, I want to visualize appointment distribution by status and specialty, together with appointment trends over time, so that I can identify operational patterns in SaludVital. |
-| **Acceptance Criteria** | 1. Only authenticated administrators can access the appointment analytics data.<br>2. The appointment status chart must display only Confirmed, Cancelled, and Rescheduled appointments.<br>3. Pending appointments must not appear in the appointment status chart, its legend, or its displayed percentages.<br>4. The status chart's counts and percentages must be calculated from the included statuses for the selected reporting period.<br>5. The specialty chart must group appointment records by their associated specialty using existing database relationships.<br>6. Appointments without a valid specialty association must be handled consistently and must not cause incorrect totals or application errors.<br>7. The appointment trend chart must display Attended, Confirmed, and Cancelled appointments as separate series.<br>8. The trend chart must use the selected reporting period and a consistent date grouping appropriate to that period.<br>9. The visible Spanish label for completed consultations must be **Atendidas**, not Completadas, when this corresponds to the project's persisted appointment status.<br>10. Chart labels, legends, tooltips, totals, and percentages must agree with the backend data.<br>11. Charts must display appropriate empty states when no matching records exist.<br>12. The charts must remain readable on mobile, tablet, and desktop screens, without horizontal overflow.<br>13. Existing appointment statuses and relationships must be reused. No new appointment status may be introduced solely for reporting. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can access appointment analytics.<br>2. The appointment status chart must show Confirmed, Cancelled, and Rescheduled appointments only.<br>3. Pending, In Progress, and Attended appointments must not appear in the status chart, its legend, or its percentages.<br>4. Rescheduled is an appointment-history event, not a persisted appointment status. For the chart, count distinct appointments in the selected appointment-date range that are currently Confirmed and have at least one persisted Rescheduled history event. Subtract those appointments from Confirmed so each appointment appears in one category only.<br>5. Status-chart percentages must use the sum of Confirmed, Cancelled, and Rescheduled chart counts as their denominator.<br>6. The specialty chart must group persisted appointments by their existing specialty relationship. Appointments without a valid specialty must be handled consistently without causing errors or fabricated data.<br>7. The trend chart must show Attended, Confirmed, and Cancelled appointments as separate series, grouped by appointment start date.<br>8. The visible Spanish label for the persisted `Attended` status must be **Atendidas**.<br>9. Charts, labels, legends, tooltips, totals, and percentages must agree with backend results.<br>10. Charts must show appropriate empty states when there are no matching records.<br>11. All appointment charts must use the period selected in US-ADM-37 and the application’s `America/Bogota` date boundaries.<br>12. Charts must remain readable and responsive on mobile, tablet, and desktop without horizontal overflow.<br>13. Reuse existing appointment statuses and relationships. Do not create a status solely for reporting. |
 | **Mockups** | Supplied Reports and Indicators dashboard reference image. |
 | **Author** | N/A |
 
@@ -1391,6 +1396,7 @@
 | Small |  |  |
 | Verifiable |  |  |
 
+---
 # US-ADM-39 — View Top Doctors by Appointment Count
 
 | **Field** | **Description** |
@@ -1398,7 +1404,7 @@
 | **Identifier** | US-ADM-39 |
 | **Name** | View Top Doctors by Appointment Count |
 | **Description** | As an authenticated administrator, I want to view doctors ranked by appointment count so that I can understand appointment distribution across the medical team. |
-| **Acceptance Criteria** | 1. Only authenticated administrators can access the top doctors report.<br>2. The report must rank doctors according to their appointment counts for the selected reporting period.<br>3. The initial view must display up to five doctors, following the supplied reference design, unless the existing project establishes a different limit.<br>4. Each entry must show the doctor's name, appointment count, rank, and a visual indicator of the count where appropriate.<br>5. The ranking and displayed counts must be calculated from real database records.<br>6. The appointment counting rules must be clearly defined and consistent with the report. Cancelled and rescheduled appointments must not be double-counted as separate active appointments when the existing data model represents a single appointment history.<br>7. The report must respect the selected date range.<br>8. Doctors with no qualifying appointments must not appear in the ranking unless the existing reporting requirements explicitly require them.<br>9. If doctors have equal counts, the system must use a consistent secondary sort order.<br>10. The report must not expose unnecessary personal, authentication, or clinical information.<br>11. The ranking must remain readable and responsive across mobile, tablet, and desktop screens.<br>12. Existing models and services must be reused whenever possible. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can access the top-doctors report.<br>2. Rank doctors by their persisted appointment count within the selected reporting period.<br>3. Display up to five doctors in the initial ranking.<br>4. Each entry must show the doctor’s name, appointment count, rank, and a visual count indicator where appropriate.<br>5. Counts must use real database records and the selected period.<br>6. Count each persisted appointment record once. Appointment-history events, including rescheduling events, must not be counted as separate appointments.<br>7. Doctors without qualifying appointments must not appear.<br>8. Sort equal counts consistently by doctor name and then by doctor identifier.<br>9. Do not expose unnecessary personal, authentication, or clinical information.<br>10. The ranking must be readable and responsive on mobile, tablet, and desktop.<br>11. Reuse existing models and services whenever possible. |
 | **Mockups** | Supplied Reports and Indicators dashboard reference image. |
 | **Author** | N/A |
 
@@ -1414,16 +1420,19 @@
 | Small |  |  |
 | Verifiable |  |  |
 
+---
+
 # US-ADM-40 — View Operational Performance Indicators
 
 | **Field** | **Description** |
 |---|---|
 | **Identifier** | US-ADM-40 |
 | **Name** | View Operational Performance Indicators |
-| **Description** | As an authenticated administrator, I want to review consultation duration, appointment cancellation rate, and WhatsApp appointment requests so that I can evaluate SaludVital's operational performance. |
-| **Acceptance Criteria** | 1. Only authenticated administrators can access the operational indicators.<br>2. The indicator summary must display average consultation duration, appointment cancellation rate, and WhatsApp appointment requests when reliable data is available.<br>3. The average consultation duration must be calculated using existing consultation or appointment timing information. The calculation must not invent consultation durations when start and end times are unavailable.<br>4. The cancellation rate must use a documented and consistent formula based on the project's existing appointment statuses and the selected reporting period.<br>5. The WhatsApp indicator must count the relevant persisted WhatsApp appointment requests using the existing integration and data model.<br>6. The three indicators must respect the selected reporting period wherever the metric is period-dependent.<br>7. The new patients indicator must not appear in the summary, charts, or mobile layout.<br>8. Percentages and durations must be formatted clearly and consistently in Spanish.<br>9. Each indicator must display a meaningful empty or unavailable state when the required data does not exist.<br>10. The system must not use hardcoded values, mock records, or unsupported assumptions to calculate indicators.<br>11. The backend must return only the fields needed to render the indicators.<br>12. The summary must follow the supplied reference image and remain usable on mobile, tablet, and desktop screens.<br>13. Existing models, services, and dependencies must be reused. Any new dependency or schema change must be justified before implementation. |
+| **Description** | As an authenticated administrator, I want to review consultation duration, appointment cancellation rate, and WhatsApp appointment requests so that I can evaluate SaludVital’s operational performance. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can access the operational indicators.<br>2. The indicator summary must display average consultation duration, cancellation rate, and WhatsApp appointment requests using persisted data and the selected period.<br>3. Calculate average consultation duration as the arithmetic mean of persisted `duration_seconds` for `Completed` consultations with a recorded duration and an `ended_at` timestamp within the selected period. Show **Sin datos** when no qualifying consultation exists.<br>4. Calculate cancellation rate as `cancelled appointments / appointments in Confirmed, In Progress, Attended, or Cancelled status × 100`, using each appointment’s `start_at` within the selected period. Show **Sin datos** when the denominator is zero.<br>5. Count persisted WhatsApp appointment-request records by `created_at` within the selected period. Count each request once, including requests later rejected, cancelled, or expired. A count of zero must be displayed as zero.<br>6. The selected period must be one of the 7-, 30-, or 90-day ranges from US-ADM-37 and must use inclusive `America/Bogota` calendar-day boundaries.<br>7. Do not display a new-patients indicator.<br>8. Format durations, percentages, dates, labels, and unavailable states clearly in Spanish.<br>9. Do not use mock data, hardcoded values, or unsupported assumptions. Show an appropriate unavailable state when the required data is missing.<br>10. The backend must return only data needed by the interface and preserve administrator authorization.<br>11. Reuse existing models, services, and dependencies. Schema or dependency changes require a demonstrated technical need.<br>12. The indicators must follow the supplied reference and remain usable on mobile, tablet, and desktop without horizontal overflow. |
 | **Mockups** | Supplied Reports and Indicators dashboard reference image. |
 | **Author** | N/A |
+
 
 ## Revision
 
