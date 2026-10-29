@@ -498,6 +498,105 @@
 | Small |  |  |
 | Verifiable |  |  |
 
+---
+
+# US-DOC-07 — View Daily Doctor Agenda
+
+| **Identifier** | **US-DOC-07** |
+|---|---|
+| **Name** | View Daily Doctor Agenda |
+| **Description** | As an authenticated doctor, I want to view my daily agenda with scheduled appointments and administrator-defined availability, so that I can organize my workday without changing my schedule. |
+| **Acceptance Criteria** | 1. Only an authenticated user with the Doctor role can access the agenda.<br>2. The agenda loads appointments assigned exclusively to the authenticated doctor.<br>3. The daily view contains a chronological timeline representing the doctor's working hours.<br>4. Each appointment displays its start time, end time, patient name, status, and reason or consultation type when available.<br>5. Show the patient photograph when available; otherwise use a suitable avatar or initials.<br>6. Display working periods and breaks or schedule exceptions configured by administrators.<br>7. The doctor can navigate to the previous day, next day, a selected date, and today.<br>8. The current date is selected initially using the application's configured timezone rules.<br>9. Appointment and schedule data must come from the backend and database, never hardcoded mockup values.<br>10. Clicking an appointment opens its authorized details using existing functionality where available.<br>11. The doctor cannot create, edit, delete, or block working hours from this screen.<br>12. Hide all schedule configuration buttons.<br>13. Display appropriate loading, empty, and error states in Spanish.<br>14. All endpoints must enforce authorization on the server.<br>15. The interface must match the supplied mockup and be responsive and keyboard accessible. |
+| **Mockups** | Supplied doctor daily agenda mockup. |
+| **Required Branch** | `feature/doc-agenda-day` |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+---
+
+# US-DOC-08 — View Weekly and Monthly Doctor Agenda
+
+| **Identifier** | **US-DOC-08** |
+|---|---|
+| **Name** | View Weekly and Monthly Doctor Agenda |
+| **Description** | As an authenticated doctor, I want to switch between daily, weekly, and monthly agenda views, so that I can review my upcoming appointments and plan my workload. |
+| **Acceptance Criteria** | 1. The agenda offers exactly three view selectors: Día, Semana, and Mes.<br>2. The daily view reuses US-DOC-07.<br>3. The weekly view displays appointments arranged by day and time.<br>4. The monthly view displays a calendar with appointment indicators or counts for each day.<br>5. Selecting an appointment opens its authorized details.<br>6. The doctor can navigate between weeks and months without losing the selected view.<br>7. The selected period and view are visually clear.<br>8. Appointment statuses use consistent visual styles and accessible labels.<br>9. Overlapping appointments, if present in existing data, must be displayed without hiding records.<br>10. Empty dates and periods have clear Spanish messages.<br>11. Data is obtained only from appointments belonging to the authenticated doctor.<br>12. Queries must use bounded date ranges and avoid unnecessary loading of unrelated records.<br>13. Calendar controls must work by keyboard and on touch devices.<br>14. Mobile layouts must remain usable without horizontal overflow.<br>15. The doctor must not be allowed to modify administrator-managed schedules. |
+| **Mockups** | Supplied doctor agenda calendar mockup. |
+| **Required Branch** | `feature/doc-agenda-calendar-views` |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+---
+
+# US-DOC-09 — View Next Appointment and Start Consultation from Agenda
+
+| **Identifier** | **US-DOC-09** |
+|---|---|
+| **Name** | View Next Appointment and Start Consultation from Agenda |
+| **Description** | As an authenticated doctor, I want to see my next appointment from my agenda and start an eligible medical consultation, so that I can attend patients efficiently. |
+| **Acceptance Criteria** | 1. A card named Próxima cita appears in the agenda.<br>2. The next appointment is calculated from persisted records for the authenticated doctor.<br>3. Show the appointment time, patient name, consultation type, and other minimum authorized information needed to prepare for care.<br>4. Include a Ver todas action that navigates to the existing doctor appointments page.<br>5. Include an Iniciar consulta action only when the existing business rules permit it.<br>6. Reuse the consultation flow and authorization rules from US-DOC-03.<br>7. Do not create duplicate consultation routes, services, or business logic.<br>8. The backend validates doctor identity, appointment ownership, status, and eligibility.<br>9. Prevent starting a consultation for an unauthorized, cancelled, already completed, or otherwise ineligible appointment.<br>10. Prevent duplicate consultations.<br>11. Use existing status transitions and existing consultation functionality.<br>12. If no eligible upcoming appointment exists, display an appropriate empty state.<br>13. Do not expose unnecessary patient personal information in the agenda summary.<br>14. The card and its controls must match the supplied design and work on mobile and desktop.<br>15. Include automated tests for permitted and denied consultation actions. |
+| **Mockups** | Supplied doctor agenda next appointment card mockup. |
+| **Required Branch** | `feature/doc-agenda-next-appointment` |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+---
+
+# US-DOC-10 — View Doctor Availability by Day, Week, and Month
+
+| **Identifier** | **US-DOC-10** |
+|---|---|
+| **Name** | View Doctor Availability by Day, Week, and Month |
+| **Description** | As an authenticated doctor, I want to review my availability and booked appointment capacity for today, the selected week, and the selected month, so that I can understand my workload according to the schedule configured by administrators. |
+| **Acceptance Criteria** | 1. Display three information cards: Mi disponibilidad de hoy, Mi disponibilidad de la semana, and Mi disponibilidad del mes.<br>2. Read availability from the existing doctor availability records and schedule exceptions.<br>3. Read booked appointments from the existing appointment records.<br>4. Show configured working hours for the selected day or period.<br>5. Show breaks, blocked periods, days off, and other relevant administrator-defined exceptions.<br>6. Display available capacity and booked capacity when the data model supports them.<br>7. Derive appointment capacity from actual usable schedule intervals, the established appointment duration, existing bookings, and applicable exceptions.<br>8. Do not use invented totals or hardcoded examples such as 5 de 8 or 18 de 40.<br>9. Avoid counting blocked periods as available appointment slots.<br>10. Do not count cancelled appointments as occupied slots unless an existing explicit business rule requires it.<br>11. Reuse the application's established availability and appointment services where possible.<br>12. The doctor can view, but cannot modify, create, delete, or block availability.<br>13. Do not display Editar, Configurar horarios, Bloquear horario, or Solicitar ausencia buttons.<br>14. Display appropriate empty states when no schedule has been configured by an administrator.<br>15. All availability queries must be restricted to the authenticated doctor.<br>16. The cards must visually match the supplied mockup and adapt to small screens. |
+| **Mockups** | Supplied doctor availability cards mockup. |
+| **Required Branch** | Not specified. |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
 
 ## US-ADM-01 — Review Platform Activity from the Administrator Dashboard
 
