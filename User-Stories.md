@@ -508,7 +508,6 @@
 | **Description** | As an authenticated doctor, I want to view my daily agenda with scheduled appointments and administrator-defined availability, so that I can organize my workday without changing my schedule. |
 | **Acceptance Criteria** | 1. Only an authenticated user with the Doctor role can access the agenda.<br>2. The agenda loads appointments assigned exclusively to the authenticated doctor.<br>3. The daily view contains a chronological timeline representing the doctor's working hours.<br>4. Each appointment displays its start time, end time, patient name, status, and reason or consultation type when available.<br>5. Show the patient photograph when available; otherwise use a suitable avatar or initials.<br>6. Display working periods and breaks or schedule exceptions configured by administrators.<br>7. The doctor can navigate to the previous day, next day, a selected date, and today.<br>8. The current date is selected initially using the application's configured timezone rules.<br>9. Appointment and schedule data must come from the backend and database, never hardcoded mockup values.<br>10. Clicking an appointment opens its authorized details using existing functionality where available.<br>11. The doctor cannot create, edit, delete, or block working hours from this screen.<br>12. Hide all schedule configuration buttons.<br>13. Display appropriate loading, empty, and error states in Spanish.<br>14. All endpoints must enforce authorization on the server.<br>15. The interface must match the supplied mockup and be responsive and keyboard accessible. |
 | **Mockups** | Supplied doctor daily agenda mockup. |
-| **Required Branch** | `feature/doc-agenda-day` |
 | **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
@@ -533,7 +532,6 @@
 | **Description** | As an authenticated doctor, I want to switch between daily, weekly, and monthly agenda views, so that I can review my upcoming appointments and plan my workload. |
 | **Acceptance Criteria** | 1. The agenda offers exactly three view selectors: Día, Semana, and Mes.<br>2. The daily view reuses US-DOC-07.<br>3. The weekly view displays appointments arranged by day and time.<br>4. The monthly view displays a calendar with appointment indicators or counts for each day.<br>5. Selecting an appointment opens its authorized details.<br>6. The doctor can navigate between weeks and months without losing the selected view.<br>7. The selected period and view are visually clear.<br>8. Appointment statuses use consistent visual styles and accessible labels.<br>9. Overlapping appointments, if present in existing data, must be displayed without hiding records.<br>10. Empty dates and periods have clear Spanish messages.<br>11. Data is obtained only from appointments belonging to the authenticated doctor.<br>12. Queries must use bounded date ranges and avoid unnecessary loading of unrelated records.<br>13. Calendar controls must work by keyboard and on touch devices.<br>14. Mobile layouts must remain usable without horizontal overflow.<br>15. The doctor must not be allowed to modify administrator-managed schedules. |
 | **Mockups** | Supplied doctor agenda calendar mockup. |
-| **Required Branch** | `feature/doc-agenda-calendar-views` |
 | **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
@@ -558,7 +556,6 @@
 | **Description** | As an authenticated doctor, I want to see my next appointment from my agenda and start an eligible medical consultation, so that I can attend patients efficiently. |
 | **Acceptance Criteria** | 1. A card named Próxima cita appears in the agenda.<br>2. The next appointment is calculated from persisted records for the authenticated doctor.<br>3. Show the appointment time, patient name, consultation type, and other minimum authorized information needed to prepare for care.<br>4. Include a Ver todas action that navigates to the existing doctor appointments page.<br>5. Include an Iniciar consulta action only when the existing business rules permit it.<br>6. Reuse the consultation flow and authorization rules from US-DOC-03.<br>7. Do not create duplicate consultation routes, services, or business logic.<br>8. The backend validates doctor identity, appointment ownership, status, and eligibility.<br>9. Prevent starting a consultation for an unauthorized, cancelled, already completed, or otherwise ineligible appointment.<br>10. Prevent duplicate consultations.<br>11. Use existing status transitions and existing consultation functionality.<br>12. If no eligible upcoming appointment exists, display an appropriate empty state.<br>13. Do not expose unnecessary patient personal information in the agenda summary.<br>14. The card and its controls must match the supplied design and work on mobile and desktop.<br>15. Include automated tests for permitted and denied consultation actions. |
 | **Mockups** | Supplied doctor agenda next appointment card mockup. |
-| **Required Branch** | `feature/doc-agenda-next-appointment` |
 | **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
@@ -583,7 +580,6 @@
 | **Description** | As an authenticated doctor, I want to review my availability and booked appointment capacity for today, the selected week, and the selected month, so that I can understand my workload according to the schedule configured by administrators. |
 | **Acceptance Criteria** | 1. Display three information cards: Mi disponibilidad de hoy, Mi disponibilidad de la semana, and Mi disponibilidad del mes.<br>2. Read availability from the existing doctor availability records and schedule exceptions.<br>3. Read booked appointments from the existing appointment records.<br>4. Show configured working hours for the selected day or period.<br>5. Show breaks, blocked periods, days off, and other relevant administrator-defined exceptions.<br>6. Display available capacity and booked capacity when the data model supports them.<br>7. Derive appointment capacity from actual usable schedule intervals, the established appointment duration, existing bookings, and applicable exceptions.<br>8. Do not use invented totals or hardcoded examples such as 5 de 8 or 18 de 40.<br>9. Avoid counting blocked periods as available appointment slots.<br>10. Do not count cancelled appointments as occupied slots unless an existing explicit business rule requires it.<br>11. Reuse the application's established availability and appointment services where possible.<br>12. The doctor can view, but cannot modify, create, delete, or block availability.<br>13. Do not display Editar, Configurar horarios, Bloquear horario, or Solicitar ausencia buttons.<br>14. Display appropriate empty states when no schedule has been configured by an administrator.<br>15. All availability queries must be restricted to the authenticated doctor.<br>16. The cards must visually match the supplied mockup and adapt to small screens. |
 | **Mockups** | Supplied doctor availability cards mockup. |
-| **Required Branch** | Not specified. |
 | **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
@@ -597,6 +593,104 @@
 | Estimable |  |  |
 | Small |  |  |
 | Verifiable |  |  |
+
+
+
+# US-DOC-11 — View Doctor Profile
+
+| **Identifier** | **US-DOC-11** |
+|---|---|
+| **Name** | View Doctor Profile |
+| **Description** | As an authenticated doctor, I want to view my personal, professional identification, address, and contact information, so that I can review my registered information in SaludVital. |
+| **Acceptance Criteria** | 1. Only authenticated users with the Doctor role can access their own doctor profile.<br>2. The page displays the authenticated doctor's photograph, full name, medical specialty, professional registration number, and account status.<br>3. The **Datos personales** section displays first name, last name, document type, document number, professional registration or provisional professional card, medical specialty, email, primary phone number, gender, and date of birth.<br>4. The **Dirección** section displays street address, city, and department.<br>5. The **Información de contacto** section displays email, primary phone number, alternate phone number when available, and existing verification statuses.<br>6. Profile information must come from the backend and database, without hardcoded mockup data.<br>7. The profile contains only the **Información personal** navigation section.<br>8. Do not display the **Información profesional**, **Horarios y disponibilidad**, **Seguridad de la cuenta**, or **Preferencias** tabs.<br>9. Do not display the **Foto y firma** section.<br>10. The page must follow the supplied visual reference as closely as possible.<br>11. The layout must adapt to mobile, tablet, laptop, and desktop screens without horizontal overflow.<br>12. Unauthorized users cannot access another doctor's private profile.<br>13. Loading, empty, and error states must provide clear Spanish messages.<br>14. The page must support keyboard navigation and accessible labels. |
+| **Mockups** | Supplied doctor profile desktop and mobile visual reference. |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+---
+
+# US-DOC-12 — Update Doctor Contact and Address Information
+
+| **Identifier** | **US-DOC-12** |
+|---|---|
+| **Name** | Update Doctor Contact and Address Information |
+| **Description** | As an authenticated doctor, I want to update my authorized contact and address information, so that my personal contact details remain accurate without changing administrator-controlled records. |
+| **Acceptance Criteria** | 1. Only authenticated doctors can update their own authorized profile information.<br>2. The page displays an **Editar perfil** button.<br>3. Clicking **Editar perfil** enables editing only for authorized fields.<br>4. The doctor may edit the primary phone number.<br>5. The doctor may add, edit, or remove an optional alternate phone number.<br>6. The doctor may edit their street address, city, and department.<br>7. Existing validation rules for Colombian phone numbers and location fields must be reused where applicable.<br>8. The interface displays **Guardar cambios** and **Cancelar** while editing.<br>9. Selecting **Cancelar** restores the previously saved values.<br>10. Selecting **Guardar cambios** validates the input and persists permitted changes to the database.<br>11. Successful updates display a confirmation message in Spanish.<br>12. Validation and server errors display clear messages without unnecessarily discarding entered values.<br>13. The backend must reject attempts to update another doctor's profile.<br>14. Existing authentication, authorization, and session rules must remain enforced.<br>15. The edit interface must match the approved mockup and remain responsive.<br>16. Automated tests must verify successful updates, invalid input, authorization failures, and persistence. |
+| **Mockups** | Supplied doctor profile editing mockup. |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+---
+
+# US-DOC-13 — Protect Doctor Identity and Professional Information
+
+| **Identifier** | **US-DOC-13** |
+|---|---|
+| **Name** | Protect Doctor Identity and Professional Information |
+| **Description** | As a system administrator, I want doctors' identity and professional registration information to remain protected from self-service changes, so that only authorized administrators can modify these records. |
+| **Acceptance Criteria** | 1. The doctor can view their protected information but cannot modify it.<br>2. The following fields are protected from doctor self-service editing:<br>&nbsp;&nbsp;&nbsp;• First name.<br>&nbsp;&nbsp;&nbsp;• Last name.<br>&nbsp;&nbsp;&nbsp;• Document type.<br>&nbsp;&nbsp;&nbsp;• Document number.<br>&nbsp;&nbsp;&nbsp;• Professional registration number or provisional professional card.<br>&nbsp;&nbsp;&nbsp;• Medical specialty.<br>&nbsp;&nbsp;&nbsp;• Email address.<br>&nbsp;&nbsp;&nbsp;• Gender.<br>&nbsp;&nbsp;&nbsp;• Date of birth.<br>3. Protected fields are displayed in read-only controls or equivalent non-editable components.<br>4. Protected fields have visually distinguishable but accessible styling.<br>5. Where appropriate, the interface explains: **Este dato solo puede ser modificado por un administrador.**<br>6. The **Editar perfil** action never enables protected fields.<br>7. Backend validation uses an explicit allowlist of permitted doctor-editable fields.<br>8. Direct HTTP requests containing unauthorized field changes must be rejected.<br>9. Requests containing both authorized and unauthorized changes must be rejected atomically without partially persisting those changes.<br>10. The doctor cannot bypass restrictions by modifying JavaScript, Pug-generated HTML, or HTTP request payloads.<br>11. Only administrators with existing authorized permissions may modify protected fields through administrative functionality.<br>12. Existing administrator-managed doctor records and workflows must continue to function.<br>13. Administrator changes must follow existing validation and audit rules.<br>14. Automated tests must verify that every protected field remains unchanged after unauthorized update attempts.<br>15. The implementation must not introduce duplicate profile services or unnecessary database migrations. |
+| **Mockups** | Supplied doctor profile mockup with protected read-only fields. |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+---
+
+# US-DOC-14 — Update Doctor Profile Photograph
+
+| **Identifier** | **US-DOC-14** |
+|---|---|
+| **Name** | Update Doctor Profile Photograph |
+| **Description** | As an authenticated doctor, I want to update my profile photograph, so that my account displays a current professional image without changing my protected personal or professional information. |
+| **Acceptance Criteria** | 1. The doctor can view their current profile photograph.<br>2. If no photograph exists, the interface displays an appropriate avatar or initials.<br>3. The doctor can initiate a photograph update using the camera or edit control in their profile.<br>4. The photograph update uses the existing upload and storage infrastructure where available.<br>5. The backend validates the uploaded file type and maximum permitted size.<br>6. Invalid or unsafe files are rejected with a clear Spanish message.<br>7. The doctor may update only their own photograph.<br>8. Upload endpoints do not permit modification of protected profile fields.<br>9. The interface displays the updated photograph after a successful save.<br>10. The profile photograph appears correctly on desktop and mobile.<br>11. The existing doctor dashboard avatar should reflect the updated photograph where the application already supports it.<br>12. Do not implement professional signature uploading or editing.<br>13. Automated tests verify upload authorization, permitted file types, invalid files, and successful persistence. |
+| **Mockups** | Supplied doctor profile photograph editing visual reference. |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+---
 
 ## US-ADM-01 — Review Platform Activity from the Administrator Dashboard
 
