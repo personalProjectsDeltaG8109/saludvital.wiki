@@ -1707,3 +1707,69 @@
 | Estimable |  |  |
 | Small |  |  |
 | Verifiable |  |  |
+
+
+## US-ADM-44 — Monitor WhatsApp Messages and Delivery Status
+
+| **Identifier** | **US-ADM-44** |
+|---|---|
+| **Name** | Monitor WhatsApp Messages and Delivery Status |
+| **Description** | As an authenticated administrator, I want to monitor WhatsApp messages and their delivery statuses so that I can identify communication failures and evaluate the reliability of automated notifications. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can access message monitoring and its protected endpoints.<br>2. The page retrieves message records from the existing WhatsApp message storage or supported provider integration.<br>3. Summary indicators display available message counts, such as sent, delivered, read, and failed, only when the underlying data supports those states.<br>4. The system must not invent delivery confirmations or infer that a message was delivered merely because a send operation succeeded.<br>5. The message list displays relevant information such as message type, creation date, direction, recipient identification, and delivery status when available.<br>6. Recipient phone numbers and other personal identifiers are masked or minimized in summary views.<br>7. Administrators can filter messages by supported statuses and date ranges.<br>8. The list supports pagination or another bounded retrieval mechanism.<br>9. Message statuses are based on persisted events or reliable provider responses.<br>10. Provider-specific states are mapped to understandable Spanish labels without changing their underlying meaning.<br>11. Failed messages display available non-sensitive diagnostic information when the existing integration supports it.<br>12. Error details must not expose credentials, tokens, message authentication data, or unnecessary patient information.<br>13. The system distinguishes between application-level processing, provider acceptance, delivery confirmation, and read confirmation when these states are supported.<br>14. Historical message records are not modified simply by opening the monitoring page.<br>15. This story does not send, resend, edit, or delete messages.<br>16. Loading, empty, unavailable, and error states are handled clearly.<br>17. The interface follows the supplied message monitoring mockup and SaludVital's existing administrative design.<br>18. The layout is responsive and accessible on mobile phones, tablets, laptops, and desktops.<br>19. Existing message models, notification services, webhook processing, and provider integrations are reused.<br>20. Automated tests cover authorization, supported status calculations, filtering, pagination, missing delivery data, and sensitive information exclusion. |
+| **Mockups** | WhatsApp and chatbot — Messages and Delivery Status. |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
+
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+---
+
+## US-ADM-45 — View and Manage Chatbot Flows
+
+| **Identifier** | **US-ADM-45** |
+|---|---|
+| **Name** | View and Manage Chatbot Flows |
+| **Description** | As an authenticated administrator, I want to view and manage supported chatbot conversation flows so that I can understand and maintain the automated interactions available to patients. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can access chatbot flow management and its protected endpoints.<br>2. The application retrieves flow definitions from the existing chatbot configuration, services, or persisted records.<br>3. The interface displays the actual available flows rather than hard-coded examples presented as real configurations.<br>4. Each flow displays its name, description, operational status, and relevant metadata when those fields are supported.<br>5. Administrators can inspect a flow's steps and transitions when the existing implementation exposes them.<br>6. The interface clearly distinguishes read-only flow definitions from flows that can be edited.<br>7. Creating, editing, activating, or deactivating flows is available only when supported by the existing architecture and explicitly approved for implementation.<br>8. Any implemented editing operation validates required fields, supported actions, transitions, and references on the backend.<br>9. Invalid flow configurations cannot be saved or activated.<br>10. Flow updates must not leave the chatbot in a partially configured or inconsistent state.<br>11. Existing active conversations must not be silently corrupted by configuration changes.<br>12. The application must not execute a flow merely because an administrator opens its details.<br>13. The interface provides clear validation, loading, empty, unavailable, and error states.<br>14. Flow names, steps, questions, and responses are displayed safely without executing untrusted content.<br>15. All user-facing labels and messages appear in Spanish.<br>16. The design follows the supplied chatbot flow mockup and existing SaludVital administrative components.<br>17. The interface is responsive on mobile, tablet, laptop, and desktop screens.<br>18. Keyboard navigation and accessible controls are supported.<br>19. New flow tables, visual editors, or dependencies must not be introduced without demonstrating the need and obtaining approval for architectural changes.<br>20. Automated tests cover authorization, flow retrieval, configuration validation, and any implemented editing operations. |
+| **Mockups** | WhatsApp and chatbot — Chatbot Flows. |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+---
+
+## US-ADM-46 — View and Manage WhatsApp Message Templates
+
+| **Identifier** | **US-ADM-46** |
+|---|---|
+| **Name** | View and Manage WhatsApp Message Templates |
+| **Description** | As an authenticated administrator, I want to view and manage supported WhatsApp message templates so that automated patient communications remain consistent, accurate, and compliant with the messaging provider's requirements. |
+| **Acceptance Criteria** | 1. Only authenticated administrators can access message template management and its protected endpoints.<br>2. Templates are retrieved from existing application configuration, persisted template records, or supported provider APIs.<br>3. The interface displays the actual available templates without presenting fabricated templates as configured resources.<br>4. Each template displays its name, purpose, supported category, content, language, and status when those fields are available.<br>5. Administrators can search and filter templates using supported fields.<br>6. The interface distinguishes application-defined templates from templates registered with the WhatsApp provider.<br>7. Provider approval statuses are displayed only when supported by reliable integration data.<br>8. A locally saved template must not be represented as provider-approved unless that approval is confirmed.<br>9. Creating or editing templates is supported only when the existing architecture and provider integration allow those operations.<br>10. Backend validation checks required fields, supported formats, template variables, and applicable content constraints for implemented editing operations.<br>11. Template variables must be validated to prevent invalid references or incomplete message definitions.<br>12. Template content must be rendered safely without executing untrusted markup or scripts.<br>13. Template modifications must not alter previously sent messages or historical conversation records.<br>14. Provider submission and approval workflows must not be simulated.<br>15. Administrators receive understandable Spanish feedback for successful operations, validation failures, and provider errors.<br>16. Credentials, access tokens, and provider secrets are never exposed.<br>17. Loading, empty, unavailable, and error states are handled clearly.<br>18. The interface follows the supplied message template mockup and existing SaludVital visual conventions.<br>19. The layout is responsive and accessible across mobile, tablet, laptop, and desktop screens.<br>20. Automated tests cover authorization, template retrieval, supported filters, variable validation, and any implemented editing operations. |
+| **Mockups** | WhatsApp and chatbot — Message Templates. |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
