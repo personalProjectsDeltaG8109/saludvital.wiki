@@ -182,6 +182,78 @@
 | Verifiable |  |  |
 
 
+# Authentication — User Stories
+
+## US-AUTH-09 — Manage Authenticated Sessions
+
+| **Identifier** | **US-AUTH-09** |
+|---|---|
+| **Name** | Manage Authenticated Sessions |
+| **Description** | As an authenticated SaludVital user, I want my session to be handled securely and expire after the configured period of inactivity so that my account remains protected when I stop using the application. |
+| **Acceptance Criteria** | 1. After successful authentication, the application establishes a session using the existing secure authentication mechanism.<br>2. The session identifies the authenticated user and their database-assigned role.<br>3. Protected routes require a valid authenticated session.<br>4. The application enforces role-based access to protected routes.<br>5. The session expires after 180 seconds of inactivity, according to the project's current session policy.<br>6. Activity refreshes the session only through the existing authenticated activity mechanism.<br>7. Logging out invalidates the active server-side session and clears the authentication cookie.<br>8. Session cookies use the security settings configured by the application.<br>9. Authentication tokens and session identifiers are not exposed in user-facing messages or logs.<br>10. Automated tests cover session creation, protected-route access, role checks, inactivity expiration, and logout. |
+| **Mockups** | N/A — Backend authentication and session management behavior. |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+---
+
+## US-AUTH-10 — Improve Login Page UI/UX and Responsive Experience
+
+| **Identifier** | **US-AUTH-10** |
+|---|---|
+| **Name** | Improve Login Page UI/UX and Responsive Experience |
+| **Description** | As a SaludVital user, I want a modern, accessible, and responsive login interface so that I can securely access my account from desktop and mobile devices. |
+| **Acceptance Criteria** | 1. The login page follows the supplied desktop and mobile mockups.<br>2. The desktop layout displays SaludVital branding, welcoming information, medical imagery, and a clearly organized login form.<br>3. The mobile layout uses a responsive single-column design that prioritizes the login form.<br>4. The SaludVital logo and visual identity are preserved.<br>5. Users can enter their email and password using accessible, clearly labeled fields.<br>6. The password visibility control works and supports keyboard interaction.<br>7. The password recovery link opens the existing recovery flow.<br>8. The registration link opens the existing registration flow.<br>9. The WhatsApp appointment section uses the configured destination; no unverified number is hard-coded.<br>10. The page works on mobile, tablet, laptop, and desktop without horizontal overflow.<br>11. Interactive controls provide visible keyboard focus and a logical tab order.<br>12. Decorative images are hidden from assistive technology.<br>13. All user-facing text is in Spanish.<br>14. Existing authentication, validation, rate-limiting, and session behavior remain functional.<br>15. Automated tests cover the login interface, interactions, responsive layouts, and accessibility. |
+| **Mockups** | Supplied desktop and mobile login page mockups. |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
+---
+
+## US-AUTH-11 — Protect Login Against Consecutive Failed Attempts
+
+| **Identifier** | **US-AUTH-11** |
+|---|---|
+| **Name** | Protect Login Against Consecutive Failed Attempts |
+| **Description** | As a registered SaludVital user, I want repeated incorrect password attempts to trigger a temporary login lock so that my account is protected from password guessing while successful sign-ins remain unaffected. |
+| **Acceptance Criteria** | 1. The application counts consecutive incorrect-password attempts for an existing account using persistent, concurrency-safe storage.<br>2. After five consecutive failed password attempts, the account is locked for 15 minutes and further login attempts are rejected.<br>3. When the lock expires, the application resets the failed-attempt counter before processing another attempt.<br>4. Failed-attempt state is cleared only after a valid login session has been established. Logging out does not change it.<br>5. Malformed requests, correct passwords, and correct passwords for accounts requiring email verification do not count as failed password attempts.<br>6. Before the lock threshold, invalid-credential responses remain generic.<br>7. Once an account is locked, the login page displays a clear message and the remaining lock time.<br>8. While locked, the email, password, password-visibility, and submit controls are disabled. They are re-enabled when the countdown expires.<br>9. The server rejects login attempts throughout the lock, even if a user bypasses the disabled controls.<br>10. Separate IP-based protection limits repeated login requests without counting successful sign-ins against its failure allowance. When this limit is reached, the page shows the remaining time and disables the login controls.<br>11. Counters and lock timestamps are updated atomically to prevent concurrent requests from bypassing the threshold.<br>12. Passwords, authentication tokens, and unnecessary account data are never logged or returned. The locked email is not echoed.<br>13. Existing password hashing, email verification, role-based redirects, secure session handling, and inactivity expiration remain functional.<br>14. Automated tests cover the threshold, lock expiration, successful-login reset, logout, unknown accounts, concurrent attempts, disabled controls, countdown expiration, and error handling.<br>15. A reversible database migration is added when persistent lockout fields are required. |
+| **Mockups** | N/A — Login security and temporary account lockout behavior. |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
+
+## Revision
+
+| Criteria | Comment | Made by |
+|---|---|---|
+| Complete |  |  |
+| Consistent |  |  |
+| Negotiable |  |  |
+| Valuable |  |  |
+| Estimable |  |  |
+| Small |  |  |
+| Verifiable |  |  |
+
 ## US-PAT-01 — Book Medical Appointment
 
 | **Field** | **Description** |
