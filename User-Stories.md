@@ -191,29 +191,7 @@
 
 # Authentication — User Stories
 
-## US-AUTH-09 — Manage Authenticated Sessions
 
-| **Identifier** | **US-AUTH-09** |
-|---|---|
-| **Name** | Manage Authenticated Sessions |
-| **Description** | As an authenticated SaludVital user, I want my session to be handled securely and expire after the configured period of inactivity so that my account remains protected when I stop using the application. |
-| **Acceptance Criteria** | 1. After successful authentication, the application establishes a session using the existing secure authentication mechanism.<br>2. The session identifies the authenticated user and their database-assigned role.<br>3. Protected routes require a valid authenticated session.<br>4. The application enforces role-based access to protected routes.<br>5. The session expires after 180 seconds of inactivity, according to the project's current session policy.<br>6. Activity refreshes the session only through the existing authenticated activity mechanism.<br>7. Logging out invalidates the active server-side session and clears the authentication cookie.<br>8. Session cookies use the security settings configured by the application.<br>9. Authentication tokens and session identifiers are not exposed in user-facing messages or logs.<br>10. Automated tests cover session creation, protected-route access, role checks, inactivity expiration, and logout. |
-| **Mockups** | N/A — Backend authentication and session management behavior. |
-| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
-
-## Revision
-
-| Criteria | Comment | Made by |
-|---|---|---|
-| Complete |  |  |
-| Consistent |  |  |
-| Negotiable |  |  |
-| Valuable |  |  |
-| Estimable |  |  |
-| Small |  |  |
-| Verifiable |  |  |
-
----
 
 ## US-AUTH-10 — Improve Login Page UI/UX and Responsive Experience
 
