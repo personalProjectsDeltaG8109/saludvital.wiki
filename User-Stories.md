@@ -191,16 +191,15 @@
 
 # Authentication — User Stories
 
+## US-AUTH-10 — Accessible and Responsive Login Page
 
-
-## US-AUTH-10 — Improve Login Page UI/UX and Responsive Experience
-
-| **Identifier** | **US-AUTH-10** |
+| **Field** | **Description** |
 |---|---|
-| **Name** | Improve Login Page UI/UX and Responsive Experience |
-| **Description** | As a SaludVital user, I want a modern, accessible, and responsive login interface so that I can securely access my account from desktop and mobile devices. |
-| **Acceptance Criteria** | 1. The login page follows the supplied desktop and mobile mockups.<br>2. The desktop layout displays SaludVital branding, welcoming information, medical imagery, and a clearly organized login form.<br>3. The mobile layout uses a responsive single-column design that prioritizes the login form.<br>4. The SaludVital logo and visual identity are preserved.<br>5. Users can enter their email and password using accessible, clearly labeled fields.<br>6. The password visibility control works and supports keyboard interaction.<br>7. The password recovery link opens the existing recovery flow.<br>8. The registration link opens the existing registration flow.<br>9. The WhatsApp appointment section uses the configured destination; no unverified number is hard-coded.<br>10. The page works on mobile, tablet, laptop, and desktop without horizontal overflow.<br>11. Interactive controls provide visible keyboard focus and a logical tab order.<br>12. Decorative images are hidden from assistive technology.<br>13. All user-facing text is in Spanish.<br>14. Existing authentication, validation, rate-limiting, and session behavior remain functional.<br>15. Automated tests cover the login interface, interactions, responsive layouts, and accessibility. |
-| **Mockups** | Supplied desktop and mobile login page mockups. |
+| **Identifier** | US-AUTH-10 |
+| **Name** | Accessible and Responsive Login Page |
+| **User Story** | As a SaludVital user, I want a clear and accessible login page that works on my phone or computer so I can securely access my account. |
+| **Acceptance Criteria** | 1. The login page displays the SaludVital brand, a welcome message, and a clearly organized login form.<br>2. On mobile screens, the page adapts to a single-column layout that keeps the login form easy to use.<br>3. The page works on mobile, tablet, laptop, and desktop screens without horizontal overflow.<br>4. The email and password fields have visible labels and can be used with a keyboard.<br>5. The password visibility button can be operated with a keyboard and announces whether the password is shown or hidden.<br>6. The password recovery link opens the password recovery page, and the registration link opens the registration page.<br>7. The WhatsApp contact option appears only when a valid contact number is configured.<br>8. Decorative images are hidden from assistive technology, while the SaludVital logo has an accessible name.<br>9. All text shown to users is in Spanish.<br>10. Login errors are presented clearly, and the page continues to use the existing authentication, validation, rate-limiting, and session behavior. |
+| **Mockups** | <img alt="image 1" src="https://github.com/user-attachments/assets/a1301b17-3522-4a80-b94e-82720842d345" /> <img alt="image 2" src="https://github.com/user-attachments/assets/40c2fa0b-78ac-4be5-9671-7dbc293887a3" />|
 | **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
