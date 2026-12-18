@@ -239,14 +239,15 @@
 | Verifiable |  |  |
 
 
-# US-AUTH-12 — Automatically Remove Unverified Patient Registrations
+## US-AUTH-12 — Automatically Remove Unverified Patient Registrations
 
-| **Identifier** | **US-AUTH-12** |
+| **Field** | **Description** |
 |---|---|
+| **Identifier** | US-AUTH-12 |
 | **Name** | Automatically Remove Unverified Patient Registrations |
-| **Description** | As a person who registers for SaludVital, I want an unverified registration to be removed automatically after 30 minutes so that abandoned accounts do not retain personal information indefinitely and the email can be used again. |
-| **Acceptance Criteria** | 1. The retention period starts at the account's persisted registration time and defaults to 30 minutes.<br>2. A cleanup process removes only patient accounts that remain unverified after the retention period.<br>3. The cleanup rechecks verification and account age inside a database transaction before deleting anything.<br>4. Verified accounts are never removed by this process.<br>5. The cleanup removes the patient profile and registration-verification email outbox jobs only when safe and necessary for referential integrity.<br>6. The process skips accounts that have dependent appointment, clinical, notification, audit, WhatsApp, or other business records; it does not delete those records.<br>7. In-flight verification-email jobs cannot send a link for an account already eligible for cleanup.<br>8. Cleanup is idempotent, bounded per run, and safe when multiple application instances run it.<br>9. Failures are logged without exposing passwords, tokens, email contents, or unnecessary personal data.<br>10. The cleanup is started by the existing application lifecycle and does not require a separate service or dependency.<br>11. Add unit and integration tests for eligible deletion, verified-account preservation, dependency protection, concurrent verification/cleanup, retry behavior, and scheduler execution.<br>12. No credentials, passwords, verification tokens, audit history, or clinical records are stored in cleanup logs. |
-| **Mockups** | |
+| **User Story** | As someone who registers for SaludVital, I want my unverified registration to be removed after its verification period expires so that my personal information is not kept unnecessarily and I can use my email address again. |
+| **Acceptance Criteria** | 1. The verification period starts when the registration is saved. It defaults to 30 minutes and can be configured to a longer period.<br>2. The system removes a Patient registration only after the configured period has passed and the email address is still unverified.<br>3. Before deleting the account, the system checks again that the email is unverified and the registration period has expired.<br>4. Verified accounts and accounts with a pending email change are not removed by this process.<br>5. The system removes the unverified Patient account, its profile, consent record, and related verification email jobs when it is safe to do so.<br>6. The system preserves registrations linked to appointments, clinical history, notifications, audit history, WhatsApp activity, or other business records.<br>7. The system does not delete an account while its verification email is being processed, and it does not send a verification link after the link has expired.<br>8. The cleanup runs periodically as part of the application, processes a limited number of accounts per run, and remains safe if multiple application instances run it.<br>9. Cleanup failures are logged without passwords, verification tokens, email contents, or unnecessary personal information. |
+| **Mockups** | <img alt="image" src="https://github.com/user-attachments/assets/faf1ce00-5051-4a5e-ac23-ee72d8b32ad0" />|
 | **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 
