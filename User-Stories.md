@@ -332,17 +332,16 @@
 | Small |  |  |
 | Verifiable |  |  |
 
-# US-PAT-04 — Cancel Medical Appointment
+## US-PAT-04 — Cancel Medical Appointment
 
-## Acceptance Criteria
-
-| Identifier | US-PAT-04 |
+| **Field** | **Description** |
 |---|---|
+| **Identifier** | US-PAT-04 |
 | **Name** | Cancel Medical Appointment |
-| **Description** | As an authenticated Patient, I want to cancel an eligible medical appointment so that I can release the reserved time when I can no longer attend. |
-| **Acceptance Criteria** | 1. The system must display the cancellation action only for confirmed appointments scheduled at least 24 hours in the future.<br>2. The system must clearly explain that cancellations require at least 24 hours’ notice.<br>3. The patient must confirm the cancellation before the system processes it.<br>4. The backend must use the authenticated patient identity and must not trust a patient identifier supplied by the client.<br>5. The backend must verify appointment ownership, current status, eligibility, and the 24-hour cancellation deadline.<br>6. The system must reject cancellation requests made less than 24 hours before the appointment.<br>7. The system must reject cancellation of appointments that are not confirmed or are not owned by the authenticated patient.<br>8. After successful cancellation, the appointment status must become `Cancelled`.<br>9. The appointment record and its relevant history must be preserved.<br>10. The cancelled time slot must become available according to the existing booking rules.<br>11. The system must display a clear Spanish success message after cancellation.<br>12. If cancellation fails, the system must display a clear Spanish error message and must not report success.<br>13. The cancellation flow and appointment list must work on mobile, tablet, laptop, and desktop screens without horizontal overflow.<br>14. The backend must enforce cancellation rules even when a request bypasses the user interface.|
-| **Mockups** | N/A |
-| **Author** | [@DeltaG8109](https://github.com/DeltaG8109) |
+| **Description** | As an authenticated patient, I want to cancel an eligible medical appointment so that I can release the reserved time when I can no longer attend. |
+| **Acceptance Criteria** | 1. The cancel action appears only for confirmed appointments scheduled at least 24 hours in the future.<br>2. The patient must confirm the cancellation before it is processed.<br>3. The server uses the authenticated patient's identity and does not rely on a patient ID supplied by the browser.<br>4. The server checks that the appointment belongs to the patient, is confirmed, and is at least 24 hours away.<br>5. The server rejects cancellation requests for appointments that do not meet these conditions, even if the request bypasses the page.<br>6. After a successful cancellation, the appointment status changes to **Cancelled**.<br>7. The appointment record and its cancellation history are kept.<br>8. The cancelled time slot becomes available according to the existing booking rules.<br>9. After cancellation, the patient sees a success message in Spanish. If cancellation fails, the patient sees an error message and the system does not report success.<br>10. The appointment list and cancellation flow adapt to mobile, tablet, laptop, and desktop screens without horizontal overflow. |
+| **Mockups** | <img alt="gg" src="https://github.com/user-attachments/assets/352ca6f7-d987-4967-bc1c-967029e7486f" /> |
+| **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
 
