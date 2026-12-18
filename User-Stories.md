@@ -173,7 +173,7 @@
 | **Name** | Doctor Dashboard Access |
 | **User Story** | As an authenticated Doctor, I want my dashboard to show my schedule, patient follow-up, and consultation activity so I can organize my clinical work. |
 | **Acceptance Criteria** | 1. After a successful login, a Doctor is redirected to the doctor dashboard.<br>2. Only an authenticated user with the Doctor role can access the dashboard and doctor-only resources.<br>3. The dashboard shows the Doctor's appointments for today, next appointment, active patient count, consultations this week, and average consultation duration when available.<br>4. The Doctor can access patient and appointment information only when it is associated with that Doctor's account and authorized by the application.<br>5. A Doctor cannot access Administrator-only resources. Requests to unauthorized resources are denied.<br>6. Directly opening or reloading a protected dashboard URL does not bypass authentication or role checks.<br>7. If the Doctor's session expires or ends, protected information is no longer available and the Doctor must sign in again.<br>8. If the Doctor profile is missing, the system shows a clear message. If dashboard data cannot be loaded because of an unexpected error, it shows a safe error page with an option to retry and without exposing technical details.<br>9. Protected dashboard pages must not be cached. |
-| **Mockups** | Doctor dashboard showing today's schedule, activity metrics, and the next appointment. Use fictional patient data. |
+| **Mockups** |<img  alt="dashboardDoctor" src="https://github.com/user-attachments/assets/8e71967f-908b-4746-8f23-c11f20e70abd" />|
 | **Author** | [@DeltaG8109](https://github.com/personalProjectsDeltaG8109) |
 
 ## Revision
